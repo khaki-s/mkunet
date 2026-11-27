@@ -1,0 +1,166 @@
+[
+  {
+    "number": 1,
+    "title": "独立小 Generalist 与 SharedJoint LegacyV2"
+  },
+  {
+    "number": 2,
+    "title": "先把结论分成“事实”和“假说”"
+  },
+  {
+    "number": 3,
+    "title": "结构区别：独立联合估计 vs 共享主干节点"
+  },
+  {
+    "number": 4,
+    "title": "参数与实现：不只是把第五节点缩小"
+  },
+  {
+    "number": 5,
+    "title": "输入8通道：后4张图是“模态是否存在”"
+  },
+  {
+    "number": 6,
+    "title": "local → refined → fusion → final：四个位置"
+  },
+  {
+    "number": 7,
+    "title": "通信怎么发生：Q/K决定“听谁”，V传空间信息"
+  },
+  {
+    "number": 8,
+    "title": "w、β、α分别控制不同事情"
+  },
+  {
+    "number": 9,
+    "title": "相同test100：WT/TC略优，ET并非处处更优"
+  },
+  {
+    "number": 10,
+    "title": "基础区域损失 L_R：BCE减去soft Dice"
+  },
+  {
+    "number": 11,
+    "title": "main：最高层final + 主干粗尺度深监督"
+  },
+  {
+    "number": 12,
+    "title": "exclusive第一步：把嵌套概率变成互斥概率"
+  },
+  {
+    "number": 13,
+    "title": "exclusive第二步：直接监督ED / NCR / ET组成"
+  },
+  {
+    "number": 14,
+    "title": "hierarchy：惩罚原始概率违反嵌套关系"
+  },
+  {
+    "number": 15,
+    "title": "local：独立G与Shared的直接监督预算不同"
+  },
+  {
+    "number": 16,
+    "title": "fusion：混合专家本身必须具备分割能力"
+  },
+  {
+    "number": 17,
+    "title": "refined：逐节点监督通信后的分割"
+  },
+  {
+    "number": 18,
+    "title": "三阶段日程：同一batch，一个总loss反传"
+  },
+  {
+    "number": 19,
+    "title": "反向传播：Shared让J承担额外监督路径"
+  },
+  {
+    "number": 20,
+    "title": "“只监督最高分辨率”不等于只训练最后一层"
+  },
+  {
+    "number": 21,
+    "title": "全模态输出路径系数：先乘β，再看专家占比"
+  },
+  {
+    "number": 22,
+    "title": "15种模态组合：专家内部条件路由w"
+  },
+  {
+    "number": 23,
+    "title": "15种模态组合：β×w与J直接旁路"
+  },
+  {
+    "number": 24,
+    "title": "Shared的β高，并不代表忽略了主干J"
+  },
+  {
+    "number": 25,
+    "title": "可以讲的故事：把直接分割与多模态协商分工"
+  },
+  {
+    "number": 26,
+    "title": "把故事做实：五个最有信息量的受控对照"
+  },
+  {
+    "number": 27,
+    "title": "ED / ET / NCR / joint：错误来源，不是四个输出头"
+  },
+  {
+    "number": 28,
+    "title": "五个点：每轮重算错误，贪心选择最大连通域"
+  },
+  {
+    "number": 29,
+    "title": "低Dice不等于错误体素最多：joint为什么没选ET"
+  },
+  {
+    "number": 30,
+    "title": "点、框、点＋框：数量与信息量不同"
+  },
+  {
+    "number": 31,
+    "title": "没有“下降就撤回，再换一个点挑最好结果”"
+  },
+  {
+    "number": 32,
+    "title": "为什么能完全不变：单头、方向、空间与来源类约束"
+  },
+  {
+    "number": 33,
+    "title": "ΔDice=0的直接证据：预算没有分给该区域"
+  },
+  {
+    "number": 34,
+    "title": "给ET单独预算后：可以改善，也可以退步"
+  },
+  {
+    "number": 35,
+    "title": "五例病例图：固定层面、显示实际误差"
+  },
+  {
+    "number": 36,
+    "title": "BraTS2021_00043：TC改善，WT可保持不变"
+  },
+  {
+    "number": 37,
+    "title": "BraTS2021_00054：正确提示也可能退步"
+  },
+  {
+    "number": 38,
+    "title": "BraTS2021_00061：ED错误主导预算"
+  },
+  {
+    "number": 39,
+    "title": "BraTS2021_00340：WT改善，核心无需被改动"
+  },
+  {
+    "number": 40,
+    "title": "BraTS2021_00432：ET低分，但没有获得joint预算"
+  },
+  {
+    "number": 41,
+    "title": "结论：按“结构事实 → 监督路径 → 实测现象”汇报"
+  }
+]

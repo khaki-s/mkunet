@@ -1,0 +1,114 @@
+{
+  "binding": {
+    "row": {
+      "case_id": "BraTS2021_00187",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00187_0000.nii.gz",
+          "sha256": "8be05000f959ca80ea4c5842f2cffc6f9862948e42ad53786b3dc1a285ce8243"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00187_0001.nii.gz",
+          "sha256": "9f6ca673b150a8606add93fb8b5aea3a617135e1b902a71cf72c88dd6e261318"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00187_0002.nii.gz",
+          "sha256": "1c42cfe96aa1b32b72d431b479cc605fce0351d62cdbda54f5d9138c588f9bac"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00187_0003.nii.gz",
+          "sha256": "cb48b101ad90589a2dbd44328942ce162bdb4ee8964c68bd956fbaa918ac4cc4"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/shared/train320_initial_001/BraTS2021_00187.nii.gz",
+        "sha256": "dae0bc0593a9b08c72a5edbe068cc8d3cfd31bdc9d61758e55d301480a16c0a4"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gt": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/labelsTr/BraTS2021_00187.nii.gz",
+        "sha256": "d7dcbbf83b182d4fd5fb88b4ffd9fd76299eae80b471ee72b9a384005b851f84"
+      },
+      "mask_code": 15
+    },
+    "sam": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/cross_modality_support_v11/train100_val25/dense/BraTS2021_00187/sam.npz",
+      "sha256": "22ea8d95425f519793a3cbbd86558e8bbf67e689c6a8639dd61887fbb92a3109"
+    },
+    "responses": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/cross_modality_support_v11/train100_val25/responses/BraTS2021_00187/responses.npz",
+      "sha256": "998854e35c877a3156e550152c81c34a8d30bbd375e762b18dcb6c8feb2fe713"
+    },
+    "code_sha256": "8d597ca9171358bfb3d8b4b060f70cd353b37a3ba0918c62d4f2f9f1fddfbc21",
+    "features": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/cross_modality_support_v11/train100_val25/features/BraTS2021_00187/features.npz",
+      "sha256": "f60bd22a95b4bbdad5edc75b468be1046eb9cadcda61543a93a4fe0899a8fa1e"
+    },
+    "feature_schema": "paired_expert_modality_continuous_v2"
+  },
+  "coverage": {
+    "sdf/WT": {
+      "baseline_pct": 98.65146449425504,
+      "fn": 3441,
+      "fp": 1141,
+      "covered_fn": 1667,
+      "covered_fp": 0,
+      "oracle_gain_pp": 0.4948058934817201,
+      "sam_oracle_gain_pp": 0.04561636674829117
+    },
+    "sdf/TC": {
+      "baseline_pct": 98.94133797982998,
+      "fn": 431,
+      "fp": 371,
+      "covered_fn": 144,
+      "covered_fp": 67,
+      "oracle_gain_pp": 0.27931793514107683,
+      "sam_oracle_gain_pp": 0.02520329912468755
+    },
+    "sdf/ET": {
+      "baseline_pct": 97.31781290770769,
+      "fn": 956,
+      "fp": 627,
+      "covered_fn": 0,
+      "covered_fp": 118,
+      "oracle_gain_pp": 0.19496276672907875,
+      "sam_oracle_gain_pp": 0.008245315764709993
+    },
+    "weak_boundary/WT": {
+      "baseline_pct": 98.65146449425504,
+      "fn": 3441,
+      "fp": 1141,
+      "covered_fn": 1667,
+      "covered_fp": 0,
+      "oracle_gain_pp": 0.4948058934817201,
+      "sam_oracle_gain_pp": 0.04561636674829117
+    },
+    "weak_boundary/TC": {
+      "baseline_pct": 98.94133797982998,
+      "fn": 431,
+      "fp": 371,
+      "covered_fn": 144,
+      "covered_fp": 67,
+      "oracle_gain_pp": 0.27931793514107683,
+      "sam_oracle_gain_pp": 0.02520329912468755
+    },
+    "weak_boundary/ET": {
+      "baseline_pct": 97.31781290770769,
+      "fn": 956,
+      "fp": 627,
+      "covered_fn": 0,
+      "covered_fp": 118,
+      "oracle_gain_pp": 0.19496276672907875,
+      "sam_oracle_gain_pp": 0.008245315764709993
+    }
+  },
+  "arrays": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/cross_modality_support_v11/train100_val25/samples/BraTS2021_00187/samples.npz",
+    "sha256": "0dd7deb7ff9418fdb4bd32aa5d55b53c02037114f25730804ef693e125c753fe"
+  }
+}

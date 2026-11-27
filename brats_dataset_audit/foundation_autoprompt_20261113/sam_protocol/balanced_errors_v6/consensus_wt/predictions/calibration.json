@@ -1,0 +1,65 @@
+{
+  "schema": "sam_paired_consensus_wt_v1",
+  "cohort": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/balanced_errors_v6/cohort.json",
+    "sha256": "b81337b4d63a022441e38c866c8d7a436dd7d9481d33c9cf69cf9c9a916d5209"
+  },
+  "models": [
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/balanced_errors_v6/model/WT.joblib",
+      "sha256": "daac73aed210aa60ba95d072e7d349c6d12f74c557c702de135328332e26759f"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/balanced_errors_v6/model/TC.joblib",
+      "sha256": "4f9cc759542c49260b12dd0e7ec2ba0ae0acb6d6a45696eb8a86b5808731c2c7"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/balanced_errors_v6/model/ET.joblib",
+      "sha256": "d86c157cc03a7390a7a54ec2481269df73821ab57f463ddb8c71f0341a232f0e"
+    }
+  ],
+  "code": {
+    "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/sam_protocol/paired_consensus.py",
+    "sha256": "4c186f1cf17d03edeb098b2cf15f0b7a6b097e4960f1d994ee0739dd0fdcca5b"
+  },
+  "calibration": {
+    "mean": {
+      "add": null,
+      "remove": null,
+      "calibration_gain_pp": 0.0
+    },
+    "agreement": {
+      "add": 0.62,
+      "remove": 0.35,
+      "calibration_gain_pp": 0.055180220881471675
+    },
+    "downweight_single": {
+      "add": null,
+      "remove": 0.35,
+      "calibration_gain_pp": 0.021684132457391314
+    }
+  },
+  "chosen_on_train": "agreement",
+  "calibration_ids": [
+    "BraTS2021_00115",
+    "BraTS2021_00012",
+    "BraTS2021_00150",
+    "BraTS2021_00060",
+    "BraTS2021_00032",
+    "BraTS2021_00130",
+    "BraTS2021_00172",
+    "BraTS2021_00063",
+    "BraTS2021_00133",
+    "BraTS2021_00062",
+    "BraTS2021_00008",
+    "BraTS2021_00230",
+    "BraTS2021_00126",
+    "BraTS2021_00266",
+    "BraTS2021_00090",
+    "BraTS2021_00095",
+    "BraTS2021_00320",
+    "BraTS2021_00155",
+    "BraTS2021_00235",
+    "BraTS2021_00002"
+  ]
+}

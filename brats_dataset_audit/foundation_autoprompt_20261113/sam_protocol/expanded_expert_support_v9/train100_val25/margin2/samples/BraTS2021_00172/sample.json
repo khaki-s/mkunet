@@ -1,0 +1,109 @@
+{
+  "binding": {
+    "row": {
+      "case_id": "BraTS2021_00172",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00172_0000.nii.gz",
+          "sha256": "de55a045c59a5bbf01aca053aea21e79d8d38d649e57c622a4c7ad22ca4b249b"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00172_0001.nii.gz",
+          "sha256": "ffb91fbbe87c6feceb77900dca60ad3e2c61bf98953630ec1777c247e85978a9"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00172_0002.nii.gz",
+          "sha256": "b85e0f5945d49bdab601b41d088ea3fabee23d7800e4cd180601d3a77868755c"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00172_0003.nii.gz",
+          "sha256": "91c254730810c6d063384960085c9aa4828239861a513b58b183a6678bcf7edf"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/shared/train320_initial_001/BraTS2021_00172.nii.gz",
+        "sha256": "ea58650a7f647decb9a067d02f893d87738780f97a734950e5e9e55051998f2d"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gt": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/labelsTr/BraTS2021_00172.nii.gz",
+        "sha256": "0e6c5181daa8f8f720bdadd3776eb3e5b3d1372bf51e651c59f4f5ae29970d5b"
+      },
+      "mask_code": 15
+    },
+    "sam": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/dense_expanded/BraTS2021_00172/sam.npz",
+      "sha256": "b0db47c183afe37834b6d0b8e4ab5798cdc2f01b0b5f265cce4a46d23c3c042a"
+    },
+    "responses": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2/responses/BraTS2021_00172/responses.npz",
+      "sha256": "96e8a395a1f99331e86499691ff77385c303d10e74d0384752fd6148d087e7ff"
+    },
+    "code_sha256": "98ad6f21e42854a3a1d4805fe14609b298dafc7019022386623c5b2900e8c3c0"
+  },
+  "coverage": {
+    "sdf/WT": {
+      "baseline_pct": 96.0100839739379,
+      "fn": 2538,
+      "fp": 8699,
+      "covered_fn": 469,
+      "covered_fp": 442,
+      "oracle_gain_pp": 0.32381978304741876,
+      "sam_oracle_gain_pp": 0.1365409067199841
+    },
+    "sdf/TC": {
+      "baseline_pct": 93.0893690403733,
+      "fn": 551,
+      "fp": 4899,
+      "covered_fn": 32,
+      "covered_fp": 0,
+      "oracle_gain_pp": 0.04336265705114917,
+      "sam_oracle_gain_pp": 0.0
+    },
+    "sdf/ET": {
+      "baseline_pct": 89.31012485190924,
+      "fn": 1219,
+      "fp": 4646,
+      "covered_fn": 140,
+      "covered_fp": 0,
+      "oracle_gain_pp": 0.2817304339738702,
+      "sam_oracle_gain_pp": 0.0
+    },
+    "weak_boundary/WT": {
+      "baseline_pct": 96.0100839739379,
+      "fn": 2538,
+      "fp": 8699,
+      "covered_fn": 469,
+      "covered_fp": 442,
+      "oracle_gain_pp": 0.32381978304741876,
+      "sam_oracle_gain_pp": 0.1365409067199841
+    },
+    "weak_boundary/TC": {
+      "baseline_pct": 93.0893690403733,
+      "fn": 551,
+      "fp": 4899,
+      "covered_fn": 32,
+      "covered_fp": 0,
+      "oracle_gain_pp": 0.04336265705114917,
+      "sam_oracle_gain_pp": 0.0
+    },
+    "weak_boundary/ET": {
+      "baseline_pct": 89.31012485190924,
+      "fn": 1219,
+      "fp": 4646,
+      "covered_fn": 140,
+      "covered_fp": 0,
+      "oracle_gain_pp": 0.2817304339738702,
+      "sam_oracle_gain_pp": 0.0
+    }
+  },
+  "arrays": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2/samples/BraTS2021_00172/samples.npz",
+    "sha256": "cb0a55b7b35f1da9400a4aac6905e2de697813b97d91bf50b9c0b8be0feb0d20"
+  }
+}

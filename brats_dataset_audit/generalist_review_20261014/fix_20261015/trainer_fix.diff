@@ -1,0 +1,17 @@
+--- before/generalist/trainer.py
++++ after/generalist/trainer.py
+@@ -69,10 +69,13 @@
+             refined, per_refined = observed_expert_loss(parts['experts'], highest,
+                                                        parts['expert_mask'], positive_region_loss)
+             loss = loss + coefficient*refined
++        # These metrics also become train_step outputs, which nnU-Net collates
++        # at epoch end. Keep expert-name metadata in collect_step_diagnostics;
++        # tuple metadata is not supported by the epoch metric collator.
+         return loss, dict(main=float(main.detach()), expert_mean=float(expert.detach()),
+             expert_losses=per_expert, fusion=float(fusion.detach()), mix=0., mix_losses=[], mix_coefficient=0.,
+             refined_aux=float(refined.detach()), refined_aux_coefficient=coefficient,
+-            refined_aux_by_modality=per_refined, expert_names=EXPERT_NAMES)
++            refined_aux_by_modality=per_refined)
+ 
+     def collect_step_diagnostics(self, parts):
+         return generalist_summary(self.network, parts)

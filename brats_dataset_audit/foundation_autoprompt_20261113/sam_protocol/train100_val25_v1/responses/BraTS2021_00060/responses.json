@@ -1,0 +1,401 @@
+{
+  "row": {
+    "case_id": "BraTS2021_00060",
+    "modalities": {
+      "T1": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00060_0000.nii.gz",
+        "sha256": "6cdc0576d9aeb049874db859c76d30e74dacbf689bb3bb16b46e282a0ca6a95a"
+      },
+      "T1ce": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00060_0001.nii.gz",
+        "sha256": "fe26e3d2f9069d34134bc88be53462291bf1874a9868d9e93f0ee880ffccba60"
+      },
+      "T2": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00060_0002.nii.gz",
+        "sha256": "a65263c6ffa1bee1db85d702553eb527508512ee8f2632dda256e31b112a7ecb"
+      },
+      "FLAIR": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00060_0003.nii.gz",
+        "sha256": "39ba0f02c7308405f01d0df648f3c5e4ac5cb551a4a5c8aa0bb25783b84051a7"
+      }
+    },
+    "prediction": {
+      "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/shared/train320_initial_001/BraTS2021_00060.nii.gz",
+      "sha256": "27c498f276778c8fbde2ac7a1a31da79da67b335a2928909b37b79f500357319"
+    },
+    "availability": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "mask_code": 15
+  },
+  "executor": {
+    "code": "27ac99d1d746f2d9daecb03c8654e7b0e255b10901a5fb21c7948edac126a800",
+    "nninteractive_model": [
+      {
+        "path": "/data02/chujingyi/model/nnInteractive/nnInteractive_v1.0/plans.json",
+        "sha256": "64a30a430438302a692a3edadd345a207b3428bea2e5cdc125298757da21f4d4"
+      },
+      {
+        "path": "/data02/chujingyi/model/nnInteractive/nnInteractive_v1.0/dataset.json",
+        "sha256": "e090394ac539b2823b2135173658190245c462cb042d3442487e4829f08252c4"
+      },
+      {
+        "path": "/data02/chujingyi/model/nnInteractive/nnInteractive_v1.0/fold_0/checkpoint_final.pth",
+        "sha256": "b3ac4421f85457bbd1aa0d87f5e67bcb7bc8e2ce6b824b6ac45077cc5d630ea9"
+      }
+    ],
+    "input_patch": [
+      192,
+      192,
+      192
+    ]
+  },
+  "sam": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_v1/dense/BraTS2021_00060/sam.npz",
+    "sha256": "54e055e16e742ff1ab3d5ed40c2606aa840cebec4a52cee1ca92c2d0af412821"
+  },
+  "kinds": [
+    "dense",
+    "add_point_box",
+    "remove_point_box"
+  ],
+  "prompts": [
+    {
+      "variant": "sdf",
+      "head": 0,
+      "point": [
+        89,
+        102,
+        91
+      ],
+      "box": [
+        [
+          68,
+          102
+        ],
+        [
+          90,
+          124
+        ],
+        [
+          91,
+          92
+        ]
+      ],
+      "positive": true,
+      "component_voxels": 21646,
+      "span_slices": 81,
+      "appearance_distance": 0.8436853289604187
+    },
+    {
+      "variant": "sdf",
+      "head": 0,
+      "point": [
+        60,
+        156,
+        67
+      ],
+      "box": [
+        [
+          59,
+          66
+        ],
+        [
+          153,
+          167
+        ],
+        [
+          67,
+          68
+        ]
+      ],
+      "positive": false,
+      "component_voxels": 196,
+      "span_slices": 17,
+      "appearance_distance": 0.2598343789577484
+    },
+    {
+      "variant": "weak_boundary",
+      "head": 0,
+      "point": [
+        92,
+        86,
+        38
+      ],
+      "box": [
+        [
+          71,
+          107
+        ],
+        [
+          81,
+          108
+        ],
+        [
+          38,
+          39
+        ]
+      ],
+      "positive": true,
+      "component_voxels": 25046,
+      "span_slices": 81,
+      "appearance_distance": 0.8540372848510742
+    },
+    {
+      "variant": "weak_boundary",
+      "head": 0,
+      "point": [
+        59,
+        151,
+        66
+      ],
+      "box": [
+        [
+          56,
+          64
+        ],
+        [
+          147,
+          165
+        ],
+        [
+          66,
+          67
+        ]
+      ],
+      "positive": false,
+      "component_voxels": 238,
+      "span_slices": 20,
+      "appearance_distance": 0.2722567319869995
+    },
+    {
+      "variant": "sdf",
+      "head": 1,
+      "point": [
+        86,
+        90,
+        29
+      ],
+      "box": [
+        [
+          75,
+          106
+        ],
+        [
+          85,
+          112
+        ],
+        [
+          29,
+          30
+        ]
+      ],
+      "positive": true,
+      "component_voxels": 2639,
+      "span_slices": 28,
+      "appearance_distance": 0.4870748221874237
+    },
+    {
+      "variant": "sdf",
+      "head": 1,
+      "point": [
+        104,
+        156,
+        67
+      ],
+      "box": [
+        [
+          98,
+          107
+        ],
+        [
+          153,
+          162
+        ],
+        [
+          67,
+          68
+        ]
+      ],
+      "positive": false,
+      "component_voxels": 100,
+      "span_slices": 7,
+      "appearance_distance": 2.358163356781006
+    },
+    {
+      "variant": "weak_boundary",
+      "head": 1,
+      "point": [
+        95,
+        90,
+        32
+      ],
+      "box": [
+        [
+          74,
+          108
+        ],
+        [
+          85,
+          110
+        ],
+        [
+          32,
+          33
+        ]
+      ],
+      "positive": true,
+      "component_voxels": 7002,
+      "span_slices": 29,
+      "appearance_distance": 0.636734664440155
+    },
+    {
+      "variant": "weak_boundary",
+      "head": 1,
+      "point": [
+        66,
+        127,
+        53
+      ],
+      "box": [
+        [
+          64,
+          69
+        ],
+        [
+          120,
+          132
+        ],
+        [
+          53,
+          54
+        ]
+      ],
+      "positive": false,
+      "component_voxels": 220,
+      "span_slices": 10,
+      "appearance_distance": 0.8170068264007568
+    },
+    {
+      "variant": "sdf",
+      "head": 2,
+      "point": [
+        81,
+        101,
+        42
+      ],
+      "box": [
+        [
+          65,
+          100
+        ],
+        [
+          91,
+          123
+        ],
+        [
+          42,
+          43
+        ]
+      ],
+      "positive": true,
+      "component_voxels": 38181,
+      "span_slices": 66,
+      "appearance_distance": 1.6074830293655396
+    },
+    {
+      "variant": "sdf",
+      "head": 2,
+      "point": [
+        104,
+        157,
+        67
+      ],
+      "box": [
+        [
+          98,
+          107
+        ],
+        [
+          153,
+          162
+        ],
+        [
+          67,
+          68
+        ]
+      ],
+      "positive": false,
+      "component_voxels": 72,
+      "span_slices": 5,
+      "appearance_distance": 1.8329932689666748
+    },
+    {
+      "variant": "weak_boundary",
+      "head": 2,
+      "point": [
+        89,
+        109,
+        57
+      ],
+      "box": [
+        [
+          69,
+          101
+        ],
+        [
+          91,
+          131
+        ],
+        [
+          57,
+          58
+        ]
+      ],
+      "positive": true,
+      "component_voxels": 45945,
+      "span_slices": 66,
+      "appearance_distance": 1.627891182899475
+    },
+    {
+      "variant": "weak_boundary",
+      "head": 2,
+      "point": [
+        104,
+        157,
+        67
+      ],
+      "box": [
+        [
+          98,
+          107
+        ],
+        [
+          153,
+          162
+        ],
+        [
+          67,
+          68
+        ]
+      ],
+      "positive": false,
+      "component_voxels": 79,
+      "span_slices": 5,
+      "appearance_distance": 1.8020408153533936
+    }
+  ],
+  "modalities": [
+    3,
+    1,
+    1
+  ],
+  "gt_used": false,
+  "arrays": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_v1/responses/BraTS2021_00060/responses.npz",
+    "sha256": "ff8730d244c0d81383f031ced1543957dccaae4b4ecfd3a8c945c0c0a6d1c728"
+  }
+}

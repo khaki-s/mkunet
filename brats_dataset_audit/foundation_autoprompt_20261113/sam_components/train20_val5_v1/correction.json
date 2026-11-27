@@ -1,0 +1,41 @@
+{
+  "correction_protocol": {
+    "budgets": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "targets": [
+      "ED",
+      "ET",
+      "NCR",
+      "joint"
+    ],
+    "seed": 20261105,
+    "roi_size": [
+      96,
+      96,
+      96
+    ],
+    "modality_index": 1,
+    "model_folder": "/data02/chujingyi/model/nnInteractive/nnInteractive_v1.0",
+    "box_axis": 2,
+    "box_padding": 2,
+    "box_max_extent": 64,
+    "tolerance": 1e-06,
+    "correction": {
+      "full_image_context": true,
+      "radius_mm": 12.0,
+      "directional": true,
+      "same_source_class": true,
+      "modality_by_head": {
+        "WT": 3,
+        "TC": 1,
+        "ET": 1
+      },
+      "cudnn_benchmark": false
+    },
+    "conv3d_depth_tile": 16
+  }
+}

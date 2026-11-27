@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "physical_gpu": 5,
+  "argv": [
+    "predict",
+    "--manifest",
+    "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/manifests/val80.deployment.json",
+    "--checkpoints",
+    "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_full_native/pilot_train4_v1/models_mask_box_point",
+    "--output",
+    "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_full_native/pilot_train4_v1/val80_pilot4",
+    "--device",
+    "cuda:0",
+    "--limit-cases",
+    "4"
+  ],
+  "sam_encoder_resolution": 1008,
+  "fusion_input": "whole native MRI volume; no resize/crop",
+  "seconds": 401.9813739969395,
+  "free_gib_before": 24.10076904296875,
+  "peak_allocated_gib": 3.9272727966308594,
+  "peak_reserved_gib": 4.3125,
+  "result": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_full_native/pilot_train4_v1/val80_pilot4/predictions.json"
+}

@@ -1,0 +1,167 @@
+{
+  "status": "completed",
+  "date_client": "2026-11-17",
+  "method": "frozen nnInteractive dense mask prompts + Atlas FusionAdapter",
+  "nninteractive_patch_size": [
+    192,
+    192,
+    192
+  ],
+  "patch_override_removed": true,
+  "retired_executable_files": [
+    "config_point_legacy128_v3.json",
+    "config_point_modality128_v3.json",
+    "verification/code_audit_20261117/train_one_head_gpu.py",
+    "verification/code_audit_20261117/evaluate_dense_train4.py",
+    "verification/code_audit_20261117/documented_commands.sh"
+  ],
+  "historical_results_preserved": true,
+  "primary_validation_goal": "WT mean Dice improvement; TC/ET secondary",
+  "validation_criterion_option": "wt-primary (default) or all-three",
+  "gpu_collection_shards": [
+    {
+      "status": "completed",
+      "physical_gpu": 4,
+      "command": [
+        "collect",
+        "--manifest",
+        "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/manifests/train320.json",
+        "--output",
+        "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/pairs/shard0",
+        "--device",
+        "cuda:0",
+        "--num-shards",
+        "2",
+        "--shard-index",
+        "0",
+        "--limit-cases",
+        "4"
+      ],
+      "nninteractive_patch_size": [
+        192,
+        192,
+        192
+      ],
+      "seconds": 58.43512456002645,
+      "free_gib_before": 26.16278076171875,
+      "peak_allocated_gib": 3.8070569038391113,
+      "peak_reserved_gib": 6.052734375,
+      "result": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/pairs/shard0/adapter_pairs.json"
+    },
+    {
+      "status": "completed",
+      "physical_gpu": 2,
+      "command": [
+        "collect",
+        "--manifest",
+        "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/manifests/train320.json",
+        "--output",
+        "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/pairs/shard1",
+        "--device",
+        "cuda:0",
+        "--num-shards",
+        "2",
+        "--shard-index",
+        "1",
+        "--limit-cases",
+        "4"
+      ],
+      "nninteractive_patch_size": [
+        192,
+        192,
+        192
+      ],
+      "seconds": 59.60964061319828,
+      "free_gib_before": 22.52484130859375,
+      "peak_allocated_gib": 3.8070569038391113,
+      "peak_reserved_gib": 6.052734375,
+      "result": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/pairs/shard1/adapter_pairs.json"
+    }
+  ],
+  "fixed_train_cases": 4,
+  "validation_cases_used": 0,
+  "test_cases_used": 0,
+  "full_train320_started": false,
+  "train4_default_4_steps_gains_pp": {
+    "WT": 0.49832295540045735,
+    "TC": 0.012294397098528975,
+    "ET": -0.01753955384853967,
+    "ED": 0.6742337658797126,
+    "NCR": -0.4024483067544935
+  },
+  "train4_16_steps_gains_pp": {
+    "WT": 0.5648223864716257,
+    "TC": 0.011658939098420973,
+    "ET": 0.07071619370638516,
+    "ED": 0.7321198491564651,
+    "NCR": -0.005733849829532289
+  },
+  "selected_pilot_checkpoint": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_steps16_20261117/adapter/checkpoint_last.pth",
+    "sha256": "0ab13dc6f9078fcb588582905347d7d4a391c8f16fabacdae541296c4c8b6eab"
+  },
+  "selected_pilot_epochs": 30,
+  "selected_pilot_steps_per_epoch": 16,
+  "formal_train320_recipe": {
+    "epochs": 30,
+    "steps_per_epoch": 1280,
+    "cache_pairs": 4,
+    "adapter_training_crop": [
+      64,
+      64,
+      64
+    ]
+  },
+  "tests": {
+    "foundation": {
+      "passed": true,
+      "tests": 12,
+      "log": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/logs/tests_foundation.log"
+    },
+    "local_backend": {
+      "passed": true,
+      "tests": 9,
+      "log": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/logs/tests_local_backend.log"
+    },
+    "sam3": {
+      "passed": true,
+      "tests": 5,
+      "log": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/logs/tests_sam3.log"
+    },
+    "launcher": {
+      "passed": true,
+      "tests": 1,
+      "log": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/logs/tests_launcher.log"
+    }
+  },
+  "total_cpu_tests": 27,
+  "source_contracts_match_saved_192_runs": true,
+  "completed_head_resume_verified": true,
+  "bash_syntax_passed": true,
+  "edited_code_identity": [
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/inference_runtime.py",
+      "sha256": "38920764c1b83f423eb904c47bc0544bf2385844620445697f93f1eede60da26"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/backends.py",
+      "sha256": "0973997549af6b44c365e41c79c22d92883f01234680a49eff0a96602f32bdb4"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/cli.py",
+      "sha256": "9aaf305cbbc62e4a2d5050f87e3f87ef6706a798a813dc755623545e9824a7ad"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/atlas_pipeline.py",
+      "sha256": "ab9fae372b09a2b7056a6bae2cfc6e3b50e3fe0fc3a130a2f6107ef442c5d505"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/run_atlas192.py",
+      "sha256": "f30eb7b9165ef8cac1a9c07b37ea5052e72133a6ad8ccb8f3bf3619cfe5bd117"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/evaluate_atlas_train_pairs.py",
+      "sha256": "75fc0f400dd2498e339c44fce9de92d89de44a6401384a28e473fde399e02ddc"
+    }
+  ]
+}

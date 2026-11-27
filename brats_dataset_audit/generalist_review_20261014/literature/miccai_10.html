@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Begin Jekyll SEO tag v2.7.1 -->
+<title>CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association | MICCAI 2026 - Open Access</title>
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association" />
+<meta name="author" content="Li, Zuoou AND Zhao, Wenlong AND Yu, Kelly AND Zhang, Weitong AND Matthews, Paul M. AND Bai, Wenjia AND Kainz, Bernhard AND Qiao, Mengyun" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Abstract Identifying robust associations between cardiac imaging phenotypes and clinical diseases is fundamental to population-scale cardiovascular research and reliable risk stratification. However, current phenome-wide association studies rely on pre-defined, single-variable phenotypes or expert-crafted features, which limits their ability to capture clinically meaningful non-linear effects and cross-phenotype interactions. To address this, we propose CPAgent, an iterative phenotype-Composition framework for cardiovascular Phenome-wide association study (PheWAS) that automatically constructs and validates interpretable composite phenotypes (e.g., polynomial, ratio, and interaction forms) from base imaging features. Specifically, our system coordinates three agents: (i) an Analyst that identifies statistical pathologies and nominates candidate transformations; (ii) a Proposer that generates constrained, medically and statistically motivated expressions under numerical safety rules; and (iii) a Verifier that evaluates candidates using multi-stage criteria and produces transparent evidence trails for accepted phenotypes. Evaluated on a population-scale cardiac imaging cohort, the discovered composite phenotypes markedly improve disease discrimination: across 72 classifier–disease–metric combinations, our variants achieve the top rank in 56 cases versus 18 for baselines, with gains observed across all nine clinical disease categories. Our framework yields compact, clinically interpretable phenotype formulas with transparent evidence trails, enabling scalable discovery of stronger phenotype-disease associations beyond expert-driven feature selection. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/0092_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository https://github.com/LumaLabAI/CPAgents Link to the Dataset(s) UK Biobank: http://www.ukbiobank.ac.uk/register-apply BibTex @InProceedings{LiZuo_CPAgents_MICCAI2026,         author = { Li, Zuoou AND Zhao, Wenlong AND Yu, Kelly AND Zhang, Weitong AND Matthews, Paul M. AND Bai, Wenjia AND Kainz, Bernhard AND Qiao, Mengyun},         title = { { CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16882},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper introduces CPAgents, an agentic framework for automatically constructing interpretable composite phenotypes from cardiac imaging data. By integrating statistical profiling, LLM-guided feature generation, and multi-stage validation, it discovers clinically meaningful feature combinations that improve disease association analysis and classification performance compared to expert-defined and prior automated approaches in large-scale cohorts. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The paper’s key strengths are its structured agentic framework for feature discovery, combining statistical analysis with LLM-guided generation, and its focus on interpretable, closed-form phenotypes. It includes a robust multi-stage validation process and a comprehensive evaluation across diseases and models, demonstrating consistent performance gains and practical relevance on large-scale clinical data. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. A key weakness is limited conceptual novelty. The overall pipeline closely resembles prior work on LLM-driven feature engineering and symbolic composition, such as LLM-FE (Abhyankar et al. , 2025) and agent-based systems like MESHAgents (Zhang et al. , 2025). The Analyst–Proposer–Verifier loop is intuitive but not clearly differentiated from existing multi-agent or symbolic regression frameworks. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html CPAgents presents a compelling agentic framework for cardiac phenotype discovery with strong empirical results. The three-agent design is well-motivated, though broader dataset validation and computational cost analysis would strengthen the contribution. Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? CPAgents uses three AI agents to automatically discover interpretable composite cardiac phenotypes, outperforming expert-defined features across nine diseases.​​​​​​​​​​​​​​​​ Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #2 Please describe the contribution of the paper The paper proposes CPAgents, a three-agent LLM framework for automated composite phenotype discovery in cardiovascular PheWAS. An Analyst profiles statistical properties of base features, a Proposer generates closed-form candidate transformations over a constrained AST operator set, and a Verifier filters them via ΔAUC, ElasticNet stability, and SHAP ranking. Candidates are accepted through a cross-classifier ensemble rule with early stopping. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. 1.The analyse–propose–verify decomposition is clean and better scoped than most LLM-FE work. Grounding the Proposer with Analyst statistics (ΔAIC, MI, ICC) is a meaningful design choice. 2.The evaluation is large-scale and leakage-aware. A 6:2:2 split with discovery restricted to train+val, five seeds, and bootstrap stability selection show care. 3.The 72-configuration ranking analysis avoids cherry-picking. The silhouette score, association heatmap, and agent-level ablation triangulate the core claim well. Which deserves credit. 4.The sex-stratified allometric LVM Z-score example is a convincing demonstration that LLM medical priors can surface genuinely clinical constants. This is really intuitive. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. I would like to have few clarifications from the authors regarding- 1.Gains are small and often within overlapping standard deviations. SVM Hypertension is 0.759±0.006 vs 0.755±0.007.No paired significance tests (DeLong, bootstrap, Wilcoxon) are reported to back the 56 vs 18 ranking claim. Can you do the paired-significance tests and report the results in your rebuttal? 2.I think a compariosn with non-LLM AutoFE methods (OpenFE, AutoFeat, featuretools) or a random search over the same operator set O could be really intuitive to observe. Without these, the LLM’s contribution cannot be isolated from the AST pipeline itself. The ablation already removes agents but never the LLM. 3.LLM reproducibility is unclear. Results use DeepSeek-V3.2 and GPT-5.1 at default temperature. The five-seed averaging does not isolate LLM stochasticity from classifier seed variance. A temperature-0 run would help. While working on LLMs, I think this is necessary to report in the results table. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? Method is strong and well written but the absolute gains are often within one standard deviation, the baseline set omits standard non-LLM AutoFE methods needed to credit the LLM specifically, and no paired significance tests back the ranking claim. The iterative accept rule is a multiple-testing procedure that is not characterized. If authors resolve the queries mentioned in the weakness section, I will be happy to make this an ‘accept’. Good luck. Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The rebuttal satisfactorily addresses my main concern on statistical validation and partially addresses the AutoFE baseline gap through an OpenFE comparison. However, the LLM-specific contribution and reproducibility are still not fully isolated, so I lean toward a weak accept rather than a strong accept. Review #3 Please describe the contribution of the paper This paper proposes a novel agent‑based framework for cardiovascular phenome‑wide analysis that automatically constructs and validates interpretable composite phenotypes from base cardiac imaging features. The key contribution lies in decomposing phenome construction into three interacting agents—an Analyst that identifies statistical pathologies, a generator of statistically motivated phenotype expressions, and a Verifier that evaluates candidates and provides transparent evidence trails. Together, these components aim to produce robust, interpretable, and reproducible phenotypes suitable for large‑scale cardiovascular studies and downstream association analyses. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. A major strength of the paper is its emphasis on interpretable composite phenotypes, moving beyond single imaging measurements toward higher‑level constructs that better reflect cardiovascular disease complexity. This aligns well with clinical reasoning and phenome‑wide study objectives. A second strength is the agent‑based formulation, where analysis, synthesis, and verification are explicitly separated, providing built‑in quality control and reducing manual, ad‑hoc feature engineering. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The is the use of the term “phenome‑wide association study” without performing any actual association analysis, particularly genetic associations, which may lead to conceptual ambiguity under traditional PheWAS definitions. Second, the framework operates exclusively on pre‑extracted imaging features, inheriting any biases or limitations of upstream steps. Third, while statistically well motivated, the proposed criteria for phenotype construction are not explicitly grounded in pathophysiological or clinical priors, leaving the clinical meaningfulness of some composite phenotypes to be inferred rather than demonstrated. Please rate the clarity and organization of this paper Poor Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not provide sufficient information for reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The work reflects a solid and novel methodological contribution with clear strengths in interpretability. While the paper does not fully realize a traditional PheWAS and has limitations related to scope, these issues are largely clarifications rather than fundamental flaws. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. N/A Author Feedback We thank the reviewers for their constructive feedback. We are pleased that the reviewers recognised CPAgents as a compelling framework for clinical reasoning, highlighting its “clean analyse-propose-verify decomposition” (R1, R2), “interpretable composite phenotypes” (R1, R3), “robust leakage-aware validation” (R1, R2), and “comprehensive evaluation” (R1, R2). &lt; Statistical validation of performance gains (R2-W1, Meta) &gt; To statistically validate the reported gains, we performed paired Wilcoxon signed-rank tests for the overall matched AUC comparisons and paired DeLong tests for disease-level AUC comparisons against MESHAgents under matched evaluation settings. Both our DeepSeek-V3.2-based and GPT-5.1-based agents show significant improvements over MESHAgents, with p less than 0.05 in all tests. We will explicitly clarify the statistical significance of these comparisons in the revised version. &lt; Additional baselines against AutoFE and novelty (R1, R2-W2, Meta) &gt; We agree AutoFE methods such as OpenFE [Zhang et al., 2023] are useful references. However, CPAgents are designed with a different objective from conventional AutoFE pipelines, which typically search shallow algebraic combinations to maximize predictive accuracy on a fixed target. CPAgents are motivated by the construction of clinically interpretable composite phenotypes under explicit validity constraints. Candidate phenotypes are generated within a constrained closed-form operator space and are then filtered through verifier-based checks for physiological plausibility, statistical stability, and cross-classifier consistency. In our evaluation, OpenFE underperformed both baselines, indicating that unconstrained feature generation alone is insufficient for this setting. Directly applying unconstrained algebraic feature search may require additional filtering to ensure unit consistency and valid value ranges for downstream classification. We will make this distinction clearer in the revised version and position AutoFE methods as useful comparative references. &lt; LLM reproducibility (R2-W3)&gt; We agree that unconstrained LLM generation can raise reproducibility concerns. In our framework, however, the LLM is not used as a raw stochastic generator whose outputs are directly evaluated. Instead, it proposes candidate features within a predefined feature space, and each candidate must pass deterministic structural, unit-consistency, and value-range checks before downstream evaluation. Under this fixed validation and evaluation protocol, we report results averaged over five independent seeds, covering both LLM-generation stochasticity and classifier seed variance. The non-zero temperature is used only to diversify candidate proposals, while the retained candidates are governed by the fixed constraints and validation protocol. We will emphasize this constrained generation-and-validation design in the revised version. &lt; Clarification of PheWAS scope, feature dependency, and clinical grounding. (R3-W1/W2/W3) &gt; First, we agree that “PheWAS study” may be ambiguous under the traditional genetic PheWAS definition. Our work does not perform genetic association analysis but a PheWAS-inspired, disease-wide association analysis between cardiovascular imaging-derived phenotypes and clinical outcomes. To avoid confusion, we will revise the terminology to “phenome-wide imaging phenotype association analysis”. Second, we acknowledge that CPAgents operates on pre-extracted imaging-derived features, which is an intentional design choice to ensure interpretability, unit-level validity and fair comparison under a shared feature space. Third, we agree that clinical grounding should be made more explicit. The LLM component is intended to support exploratory hypothesis generation rather than to serve as a standalone source of clinical evidence. We will clarify the current scope and discuss external evidence grounding through curated biomedical literature or clinical guidelines as a future work. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper received a mixed review. The key strengths of the paper include a well-structured agentic framework, strong clinical interpretability and translational potential, rigorous and large-scale evaluation design, as well as clinical relevance to cardiac imaging. At the same time, following weakness has been identified by the reviewers, including limited conceptual novelty relative to existing pipeline, insufficient statistical validation of performance gain, and missing critical baseline comparisons. I would recommend an invite for rebuttal such that the authors can address concerns raised by reviewers. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed All Reviewers’ criticisms, suggestions and observations. It is recommended, however, that the authors incorporate the statistical analysis performed, in the final version of the paper, as well as the clarifications needed, which authors acknowledged. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The rebuttal addressed the non-LLM AutoFE baseline difference and speculated about the stat significance testing. This addresses some of the serious critiques from the review round. I think the actuality of this paper and the sota agentic methods place this one above the threshold and recommend accept. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed the concerns raised in the original reviews. Though some of the comments could have used additional justification (as raised by R2), the contributions are strong, and the paper deserves to be published in the current form. back to top" />
+<meta property="og:description" content="Abstract Identifying robust associations between cardiac imaging phenotypes and clinical diseases is fundamental to population-scale cardiovascular research and reliable risk stratification. However, current phenome-wide association studies rely on pre-defined, single-variable phenotypes or expert-crafted features, which limits their ability to capture clinically meaningful non-linear effects and cross-phenotype interactions. To address this, we propose CPAgent, an iterative phenotype-Composition framework for cardiovascular Phenome-wide association study (PheWAS) that automatically constructs and validates interpretable composite phenotypes (e.g., polynomial, ratio, and interaction forms) from base imaging features. Specifically, our system coordinates three agents: (i) an Analyst that identifies statistical pathologies and nominates candidate transformations; (ii) a Proposer that generates constrained, medically and statistically motivated expressions under numerical safety rules; and (iii) a Verifier that evaluates candidates using multi-stage criteria and produces transparent evidence trails for accepted phenotypes. Evaluated on a population-scale cardiac imaging cohort, the discovered composite phenotypes markedly improve disease discrimination: across 72 classifier–disease–metric combinations, our variants achieve the top rank in 56 cases versus 18 for baselines, with gains observed across all nine clinical disease categories. Our framework yields compact, clinically interpretable phenotype formulas with transparent evidence trails, enabling scalable discovery of stronger phenotype-disease associations beyond expert-driven feature selection. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/0092_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository https://github.com/LumaLabAI/CPAgents Link to the Dataset(s) UK Biobank: http://www.ukbiobank.ac.uk/register-apply BibTex @InProceedings{LiZuo_CPAgents_MICCAI2026,         author = { Li, Zuoou AND Zhao, Wenlong AND Yu, Kelly AND Zhang, Weitong AND Matthews, Paul M. AND Bai, Wenjia AND Kainz, Bernhard AND Qiao, Mengyun},         title = { { CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16882},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper introduces CPAgents, an agentic framework for automatically constructing interpretable composite phenotypes from cardiac imaging data. By integrating statistical profiling, LLM-guided feature generation, and multi-stage validation, it discovers clinically meaningful feature combinations that improve disease association analysis and classification performance compared to expert-defined and prior automated approaches in large-scale cohorts. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The paper’s key strengths are its structured agentic framework for feature discovery, combining statistical analysis with LLM-guided generation, and its focus on interpretable, closed-form phenotypes. It includes a robust multi-stage validation process and a comprehensive evaluation across diseases and models, demonstrating consistent performance gains and practical relevance on large-scale clinical data. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. A key weakness is limited conceptual novelty. The overall pipeline closely resembles prior work on LLM-driven feature engineering and symbolic composition, such as LLM-FE (Abhyankar et al. , 2025) and agent-based systems like MESHAgents (Zhang et al. , 2025). The Analyst–Proposer–Verifier loop is intuitive but not clearly differentiated from existing multi-agent or symbolic regression frameworks. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html CPAgents presents a compelling agentic framework for cardiac phenotype discovery with strong empirical results. The three-agent design is well-motivated, though broader dataset validation and computational cost analysis would strengthen the contribution. Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? CPAgents uses three AI agents to automatically discover interpretable composite cardiac phenotypes, outperforming expert-defined features across nine diseases.​​​​​​​​​​​​​​​​ Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #2 Please describe the contribution of the paper The paper proposes CPAgents, a three-agent LLM framework for automated composite phenotype discovery in cardiovascular PheWAS. An Analyst profiles statistical properties of base features, a Proposer generates closed-form candidate transformations over a constrained AST operator set, and a Verifier filters them via ΔAUC, ElasticNet stability, and SHAP ranking. Candidates are accepted through a cross-classifier ensemble rule with early stopping. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. 1.The analyse–propose–verify decomposition is clean and better scoped than most LLM-FE work. Grounding the Proposer with Analyst statistics (ΔAIC, MI, ICC) is a meaningful design choice. 2.The evaluation is large-scale and leakage-aware. A 6:2:2 split with discovery restricted to train+val, five seeds, and bootstrap stability selection show care. 3.The 72-configuration ranking analysis avoids cherry-picking. The silhouette score, association heatmap, and agent-level ablation triangulate the core claim well. Which deserves credit. 4.The sex-stratified allometric LVM Z-score example is a convincing demonstration that LLM medical priors can surface genuinely clinical constants. This is really intuitive. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. I would like to have few clarifications from the authors regarding- 1.Gains are small and often within overlapping standard deviations. SVM Hypertension is 0.759±0.006 vs 0.755±0.007.No paired significance tests (DeLong, bootstrap, Wilcoxon) are reported to back the 56 vs 18 ranking claim. Can you do the paired-significance tests and report the results in your rebuttal? 2.I think a compariosn with non-LLM AutoFE methods (OpenFE, AutoFeat, featuretools) or a random search over the same operator set O could be really intuitive to observe. Without these, the LLM’s contribution cannot be isolated from the AST pipeline itself. The ablation already removes agents but never the LLM. 3.LLM reproducibility is unclear. Results use DeepSeek-V3.2 and GPT-5.1 at default temperature. The five-seed averaging does not isolate LLM stochasticity from classifier seed variance. A temperature-0 run would help. While working on LLMs, I think this is necessary to report in the results table. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? Method is strong and well written but the absolute gains are often within one standard deviation, the baseline set omits standard non-LLM AutoFE methods needed to credit the LLM specifically, and no paired significance tests back the ranking claim. The iterative accept rule is a multiple-testing procedure that is not characterized. If authors resolve the queries mentioned in the weakness section, I will be happy to make this an ‘accept’. Good luck. Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The rebuttal satisfactorily addresses my main concern on statistical validation and partially addresses the AutoFE baseline gap through an OpenFE comparison. However, the LLM-specific contribution and reproducibility are still not fully isolated, so I lean toward a weak accept rather than a strong accept. Review #3 Please describe the contribution of the paper This paper proposes a novel agent‑based framework for cardiovascular phenome‑wide analysis that automatically constructs and validates interpretable composite phenotypes from base cardiac imaging features. The key contribution lies in decomposing phenome construction into three interacting agents—an Analyst that identifies statistical pathologies, a generator of statistically motivated phenotype expressions, and a Verifier that evaluates candidates and provides transparent evidence trails. Together, these components aim to produce robust, interpretable, and reproducible phenotypes suitable for large‑scale cardiovascular studies and downstream association analyses. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. A major strength of the paper is its emphasis on interpretable composite phenotypes, moving beyond single imaging measurements toward higher‑level constructs that better reflect cardiovascular disease complexity. This aligns well with clinical reasoning and phenome‑wide study objectives. A second strength is the agent‑based formulation, where analysis, synthesis, and verification are explicitly separated, providing built‑in quality control and reducing manual, ad‑hoc feature engineering. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The is the use of the term “phenome‑wide association study” without performing any actual association analysis, particularly genetic associations, which may lead to conceptual ambiguity under traditional PheWAS definitions. Second, the framework operates exclusively on pre‑extracted imaging features, inheriting any biases or limitations of upstream steps. Third, while statistically well motivated, the proposed criteria for phenotype construction are not explicitly grounded in pathophysiological or clinical priors, leaving the clinical meaningfulness of some composite phenotypes to be inferred rather than demonstrated. Please rate the clarity and organization of this paper Poor Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not provide sufficient information for reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The work reflects a solid and novel methodological contribution with clear strengths in interpretability. While the paper does not fully realize a traditional PheWAS and has limitations related to scope, these issues are largely clarifications rather than fundamental flaws. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. N/A Author Feedback We thank the reviewers for their constructive feedback. We are pleased that the reviewers recognised CPAgents as a compelling framework for clinical reasoning, highlighting its “clean analyse-propose-verify decomposition” (R1, R2), “interpretable composite phenotypes” (R1, R3), “robust leakage-aware validation” (R1, R2), and “comprehensive evaluation” (R1, R2). &lt; Statistical validation of performance gains (R2-W1, Meta) &gt; To statistically validate the reported gains, we performed paired Wilcoxon signed-rank tests for the overall matched AUC comparisons and paired DeLong tests for disease-level AUC comparisons against MESHAgents under matched evaluation settings. Both our DeepSeek-V3.2-based and GPT-5.1-based agents show significant improvements over MESHAgents, with p less than 0.05 in all tests. We will explicitly clarify the statistical significance of these comparisons in the revised version. &lt; Additional baselines against AutoFE and novelty (R1, R2-W2, Meta) &gt; We agree AutoFE methods such as OpenFE [Zhang et al., 2023] are useful references. However, CPAgents are designed with a different objective from conventional AutoFE pipelines, which typically search shallow algebraic combinations to maximize predictive accuracy on a fixed target. CPAgents are motivated by the construction of clinically interpretable composite phenotypes under explicit validity constraints. Candidate phenotypes are generated within a constrained closed-form operator space and are then filtered through verifier-based checks for physiological plausibility, statistical stability, and cross-classifier consistency. In our evaluation, OpenFE underperformed both baselines, indicating that unconstrained feature generation alone is insufficient for this setting. Directly applying unconstrained algebraic feature search may require additional filtering to ensure unit consistency and valid value ranges for downstream classification. We will make this distinction clearer in the revised version and position AutoFE methods as useful comparative references. &lt; LLM reproducibility (R2-W3)&gt; We agree that unconstrained LLM generation can raise reproducibility concerns. In our framework, however, the LLM is not used as a raw stochastic generator whose outputs are directly evaluated. Instead, it proposes candidate features within a predefined feature space, and each candidate must pass deterministic structural, unit-consistency, and value-range checks before downstream evaluation. Under this fixed validation and evaluation protocol, we report results averaged over five independent seeds, covering both LLM-generation stochasticity and classifier seed variance. The non-zero temperature is used only to diversify candidate proposals, while the retained candidates are governed by the fixed constraints and validation protocol. We will emphasize this constrained generation-and-validation design in the revised version. &lt; Clarification of PheWAS scope, feature dependency, and clinical grounding. (R3-W1/W2/W3) &gt; First, we agree that “PheWAS study” may be ambiguous under the traditional genetic PheWAS definition. Our work does not perform genetic association analysis but a PheWAS-inspired, disease-wide association analysis between cardiovascular imaging-derived phenotypes and clinical outcomes. To avoid confusion, we will revise the terminology to “phenome-wide imaging phenotype association analysis”. Second, we acknowledge that CPAgents operates on pre-extracted imaging-derived features, which is an intentional design choice to ensure interpretability, unit-level validity and fair comparison under a shared feature space. Third, we agree that clinical grounding should be made more explicit. The LLM component is intended to support exploratory hypothesis generation rather than to serve as a standalone source of clinical evidence. We will clarify the current scope and discuss external evidence grounding through curated biomedical literature or clinical guidelines as a future work. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper received a mixed review. The key strengths of the paper include a well-structured agentic framework, strong clinical interpretability and translational potential, rigorous and large-scale evaluation design, as well as clinical relevance to cardiac imaging. At the same time, following weakness has been identified by the reviewers, including limited conceptual novelty relative to existing pipeline, insufficient statistical validation of performance gain, and missing critical baseline comparisons. I would recommend an invite for rebuttal such that the authors can address concerns raised by reviewers. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed All Reviewers’ criticisms, suggestions and observations. It is recommended, however, that the authors incorporate the statistical analysis performed, in the final version of the paper, as well as the clarifications needed, which authors acknowledged. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The rebuttal addressed the non-LLM AutoFE baseline difference and speculated about the stat significance testing. This addresses some of the serious critiques from the review round. I think the actuality of this paper and the sota agentic methods place this one above the threshold and recommend accept. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed the concerns raised in the original reviews. Though some of the comments could have used additional justification (as raised by R2), the contributions are strong, and the paper deserves to be published in the current form. back to top" />
+<link rel="canonical" href="https://papers.miccai.org/miccai-2026/0212-Paper0092" />
+<meta property="og:url" content="https://papers.miccai.org/miccai-2026/0212-Paper0092" />
+<meta property="og:site_name" content="MICCAI 2026 - Open Access" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-09-21T00:00:00-04:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association" />
+<script type="application/ld+json">
+{"@type":"BlogPosting","headline":"CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association","dateModified":"2026-09-21T00:00:00-04:00","datePublished":"2026-09-21T00:00:00-04:00","url":"https://papers.miccai.org/miccai-2026/0212-Paper0092","mainEntityOfPage":{"@type":"WebPage","@id":"https://papers.miccai.org/miccai-2026/0212-Paper0092"},"author":{"@type":"Person","name":"Li, Zuoou AND Zhao, Wenlong AND Yu, Kelly AND Zhang, Weitong AND Matthews, Paul M. AND Bai, Wenjia AND Kainz, Bernhard AND Qiao, Mengyun"},"description":"Abstract Identifying robust associations between cardiac imaging phenotypes and clinical diseases is fundamental to population-scale cardiovascular research and reliable risk stratification. However, current phenome-wide association studies rely on pre-defined, single-variable phenotypes or expert-crafted features, which limits their ability to capture clinically meaningful non-linear effects and cross-phenotype interactions. To address this, we propose CPAgent, an iterative phenotype-Composition framework for cardiovascular Phenome-wide association study (PheWAS) that automatically constructs and validates interpretable composite phenotypes (e.g., polynomial, ratio, and interaction forms) from base imaging features. Specifically, our system coordinates three agents: (i) an Analyst that identifies statistical pathologies and nominates candidate transformations; (ii) a Proposer that generates constrained, medically and statistically motivated expressions under numerical safety rules; and (iii) a Verifier that evaluates candidates using multi-stage criteria and produces transparent evidence trails for accepted phenotypes. Evaluated on a population-scale cardiac imaging cohort, the discovered composite phenotypes markedly improve disease discrimination: across 72 classifier–disease–metric combinations, our variants achieve the top rank in 56 cases versus 18 for baselines, with gains observed across all nine clinical disease categories. Our framework yields compact, clinically interpretable phenotype formulas with transparent evidence trails, enabling scalable discovery of stronger phenotype-disease associations beyond expert-driven feature selection. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/0092_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository https://github.com/LumaLabAI/CPAgents Link to the Dataset(s) UK Biobank: http://www.ukbiobank.ac.uk/register-apply BibTex @InProceedings{LiZuo_CPAgents_MICCAI2026,         author = { Li, Zuoou AND Zhao, Wenlong AND Yu, Kelly AND Zhang, Weitong AND Matthews, Paul M. AND Bai, Wenjia AND Kainz, Bernhard AND Qiao, Mengyun},         title = { { CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16882},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper introduces CPAgents, an agentic framework for automatically constructing interpretable composite phenotypes from cardiac imaging data. By integrating statistical profiling, LLM-guided feature generation, and multi-stage validation, it discovers clinically meaningful feature combinations that improve disease association analysis and classification performance compared to expert-defined and prior automated approaches in large-scale cohorts. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The paper’s key strengths are its structured agentic framework for feature discovery, combining statistical analysis with LLM-guided generation, and its focus on interpretable, closed-form phenotypes. It includes a robust multi-stage validation process and a comprehensive evaluation across diseases and models, demonstrating consistent performance gains and practical relevance on large-scale clinical data. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. A key weakness is limited conceptual novelty. The overall pipeline closely resembles prior work on LLM-driven feature engineering and symbolic composition, such as LLM-FE (Abhyankar et al. , 2025) and agent-based systems like MESHAgents (Zhang et al. , 2025). The Analyst–Proposer–Verifier loop is intuitive but not clearly differentiated from existing multi-agent or symbolic regression frameworks. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html CPAgents presents a compelling agentic framework for cardiac phenotype discovery with strong empirical results. The three-agent design is well-motivated, though broader dataset validation and computational cost analysis would strengthen the contribution. Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? CPAgents uses three AI agents to automatically discover interpretable composite cardiac phenotypes, outperforming expert-defined features across nine diseases.​​​​​​​​​​​​​​​​ Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #2 Please describe the contribution of the paper The paper proposes CPAgents, a three-agent LLM framework for automated composite phenotype discovery in cardiovascular PheWAS. An Analyst profiles statistical properties of base features, a Proposer generates closed-form candidate transformations over a constrained AST operator set, and a Verifier filters them via ΔAUC, ElasticNet stability, and SHAP ranking. Candidates are accepted through a cross-classifier ensemble rule with early stopping. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. 1.The analyse–propose–verify decomposition is clean and better scoped than most LLM-FE work. Grounding the Proposer with Analyst statistics (ΔAIC, MI, ICC) is a meaningful design choice. 2.The evaluation is large-scale and leakage-aware. A 6:2:2 split with discovery restricted to train+val, five seeds, and bootstrap stability selection show care. 3.The 72-configuration ranking analysis avoids cherry-picking. The silhouette score, association heatmap, and agent-level ablation triangulate the core claim well. Which deserves credit. 4.The sex-stratified allometric LVM Z-score example is a convincing demonstration that LLM medical priors can surface genuinely clinical constants. This is really intuitive. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. I would like to have few clarifications from the authors regarding- 1.Gains are small and often within overlapping standard deviations. SVM Hypertension is 0.759±0.006 vs 0.755±0.007.No paired significance tests (DeLong, bootstrap, Wilcoxon) are reported to back the 56 vs 18 ranking claim. Can you do the paired-significance tests and report the results in your rebuttal? 2.I think a compariosn with non-LLM AutoFE methods (OpenFE, AutoFeat, featuretools) or a random search over the same operator set O could be really intuitive to observe. Without these, the LLM’s contribution cannot be isolated from the AST pipeline itself. The ablation already removes agents but never the LLM. 3.LLM reproducibility is unclear. Results use DeepSeek-V3.2 and GPT-5.1 at default temperature. The five-seed averaging does not isolate LLM stochasticity from classifier seed variance. A temperature-0 run would help. While working on LLMs, I think this is necessary to report in the results table. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? Method is strong and well written but the absolute gains are often within one standard deviation, the baseline set omits standard non-LLM AutoFE methods needed to credit the LLM specifically, and no paired significance tests back the ranking claim. The iterative accept rule is a multiple-testing procedure that is not characterized. If authors resolve the queries mentioned in the weakness section, I will be happy to make this an ‘accept’. Good luck. Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The rebuttal satisfactorily addresses my main concern on statistical validation and partially addresses the AutoFE baseline gap through an OpenFE comparison. However, the LLM-specific contribution and reproducibility are still not fully isolated, so I lean toward a weak accept rather than a strong accept. Review #3 Please describe the contribution of the paper This paper proposes a novel agent‑based framework for cardiovascular phenome‑wide analysis that automatically constructs and validates interpretable composite phenotypes from base cardiac imaging features. The key contribution lies in decomposing phenome construction into three interacting agents—an Analyst that identifies statistical pathologies, a generator of statistically motivated phenotype expressions, and a Verifier that evaluates candidates and provides transparent evidence trails. Together, these components aim to produce robust, interpretable, and reproducible phenotypes suitable for large‑scale cardiovascular studies and downstream association analyses. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. A major strength of the paper is its emphasis on interpretable composite phenotypes, moving beyond single imaging measurements toward higher‑level constructs that better reflect cardiovascular disease complexity. This aligns well with clinical reasoning and phenome‑wide study objectives. A second strength is the agent‑based formulation, where analysis, synthesis, and verification are explicitly separated, providing built‑in quality control and reducing manual, ad‑hoc feature engineering. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The is the use of the term “phenome‑wide association study” without performing any actual association analysis, particularly genetic associations, which may lead to conceptual ambiguity under traditional PheWAS definitions. Second, the framework operates exclusively on pre‑extracted imaging features, inheriting any biases or limitations of upstream steps. Third, while statistically well motivated, the proposed criteria for phenotype construction are not explicitly grounded in pathophysiological or clinical priors, leaving the clinical meaningfulness of some composite phenotypes to be inferred rather than demonstrated. Please rate the clarity and organization of this paper Poor Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not provide sufficient information for reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The work reflects a solid and novel methodological contribution with clear strengths in interpretability. While the paper does not fully realize a traditional PheWAS and has limitations related to scope, these issues are largely clarifications rather than fundamental flaws. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. N/A Author Feedback We thank the reviewers for their constructive feedback. We are pleased that the reviewers recognised CPAgents as a compelling framework for clinical reasoning, highlighting its “clean analyse-propose-verify decomposition” (R1, R2), “interpretable composite phenotypes” (R1, R3), “robust leakage-aware validation” (R1, R2), and “comprehensive evaluation” (R1, R2). &lt; Statistical validation of performance gains (R2-W1, Meta) &gt; To statistically validate the reported gains, we performed paired Wilcoxon signed-rank tests for the overall matched AUC comparisons and paired DeLong tests for disease-level AUC comparisons against MESHAgents under matched evaluation settings. Both our DeepSeek-V3.2-based and GPT-5.1-based agents show significant improvements over MESHAgents, with p less than 0.05 in all tests. We will explicitly clarify the statistical significance of these comparisons in the revised version. &lt; Additional baselines against AutoFE and novelty (R1, R2-W2, Meta) &gt; We agree AutoFE methods such as OpenFE [Zhang et al., 2023] are useful references. However, CPAgents are designed with a different objective from conventional AutoFE pipelines, which typically search shallow algebraic combinations to maximize predictive accuracy on a fixed target. CPAgents are motivated by the construction of clinically interpretable composite phenotypes under explicit validity constraints. Candidate phenotypes are generated within a constrained closed-form operator space and are then filtered through verifier-based checks for physiological plausibility, statistical stability, and cross-classifier consistency. In our evaluation, OpenFE underperformed both baselines, indicating that unconstrained feature generation alone is insufficient for this setting. Directly applying unconstrained algebraic feature search may require additional filtering to ensure unit consistency and valid value ranges for downstream classification. We will make this distinction clearer in the revised version and position AutoFE methods as useful comparative references. &lt; LLM reproducibility (R2-W3)&gt; We agree that unconstrained LLM generation can raise reproducibility concerns. In our framework, however, the LLM is not used as a raw stochastic generator whose outputs are directly evaluated. Instead, it proposes candidate features within a predefined feature space, and each candidate must pass deterministic structural, unit-consistency, and value-range checks before downstream evaluation. Under this fixed validation and evaluation protocol, we report results averaged over five independent seeds, covering both LLM-generation stochasticity and classifier seed variance. The non-zero temperature is used only to diversify candidate proposals, while the retained candidates are governed by the fixed constraints and validation protocol. We will emphasize this constrained generation-and-validation design in the revised version. &lt; Clarification of PheWAS scope, feature dependency, and clinical grounding. (R3-W1/W2/W3) &gt; First, we agree that “PheWAS study” may be ambiguous under the traditional genetic PheWAS definition. Our work does not perform genetic association analysis but a PheWAS-inspired, disease-wide association analysis between cardiovascular imaging-derived phenotypes and clinical outcomes. To avoid confusion, we will revise the terminology to “phenome-wide imaging phenotype association analysis”. Second, we acknowledge that CPAgents operates on pre-extracted imaging-derived features, which is an intentional design choice to ensure interpretability, unit-level validity and fair comparison under a shared feature space. Third, we agree that clinical grounding should be made more explicit. The LLM component is intended to support exploratory hypothesis generation rather than to serve as a standalone source of clinical evidence. We will clarify the current scope and discuss external evidence grounding through curated biomedical literature or clinical guidelines as a future work. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper received a mixed review. The key strengths of the paper include a well-structured agentic framework, strong clinical interpretability and translational potential, rigorous and large-scale evaluation design, as well as clinical relevance to cardiac imaging. At the same time, following weakness has been identified by the reviewers, including limited conceptual novelty relative to existing pipeline, insufficient statistical validation of performance gain, and missing critical baseline comparisons. I would recommend an invite for rebuttal such that the authors can address concerns raised by reviewers. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed All Reviewers’ criticisms, suggestions and observations. It is recommended, however, that the authors incorporate the statistical analysis performed, in the final version of the paper, as well as the clarifications needed, which authors acknowledged. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The rebuttal addressed the non-LLM AutoFE baseline difference and speculated about the stat significance testing. This addresses some of the serious critiques from the review round. I think the actuality of this paper and the sota agentic methods place this one above the threshold and recommend accept. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed the concerns raised in the original reviews. Though some of the comments could have used additional justification (as raised by R2), the contributions are strong, and the paper deserves to be published in the current form. back to top","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<meta
+  name="keywords"
+  content="Li, Zuoou,Zhao, Wenlong,Yu, Kelly,Zhang, Weitong,Matthews, Paul M.,Bai, Wenjia,Kainz, Bernhard,Qiao, Mengyun" />
+
+
+<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+
+<link rel="apple-touch-icon" sizes="57x57" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-57x57.png"/>
+<link rel="apple-touch-icon" sizes="60x60" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-60x60.png"/>
+<link rel="apple-touch-icon" sizes="72x72" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-72x72.png"/>
+<link rel="apple-touch-icon" sizes="76x76" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-76x76.png"/>
+<link rel="apple-touch-icon" sizes="114x114" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-114x114.png"/>
+<link rel="apple-touch-icon" sizes="120x120" href=".https://conferences.miccai.org/2026/files/images/favicon/apple-icon-120x120.png"/>
+<link rel="apple-touch-icon" sizes="144x144" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-144x144.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-180x180.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="https://conferences.miccai.org/2026/files/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="96x96" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-96x96.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-16x16.png"/>
+
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="MICCAI 2026 - Open Access - "
+  href="/miccai-2026/feed.xml" />
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="/miccai-2026/assets/css/base.css" />
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="/miccai-2026/assets/css/highlight.css" />
+
+<!--[if lt IE 9]>
+  <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+<!--<script
+
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async>
+</script>
+
+-->
+
+<!-- <script src="/assets/scripts/jekyllpaper.js" async></script> -->
+<script src="/miccai-2026/assets/scripts/jekyllpaper.js" async></script>
+<script
+  src="https://unpkg.com/mermaid@8.5.1/dist/mermaid.min.js"
+  onload="javascript:loadMermaid();"
+  async>
+</script>
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$', '$'], ["\\(", "\\)"] ],
+      displayMath: [ ['$$', '$$'], ["\\[", "\\]"] ],
+      processEscapes: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+    //,
+    //displayAlign: "left",
+    //displayIndent: "2em"
+  });
+</script>
+<!--<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML" type="text/javascript"></script> -->
+
+  </head>
+  <body>
+    <div class="container-wrapper">
+      <header class="container-header">
+        <div class="header-info">
+
+  <p style="text-align:center;"><img src="/miccai-2026/assets/images/miccai2026-banner.png" alt="MICCAI banner" width="100%"></p>
+  <br><br>
+  <span class="header-info-name">MICCAI 2026 - Open Access</span>
+  <span class="header-info-desc"></span>
+  <br><br>
+  <span>
+<!--
+<h2><i><font color="green">This page contains the open access versions of the MICCAI 2026 papers, provided by the MICCAI Society in agreement with Springer. 
+  These versions have a content identical to the accepted versions, and only differ in the format and added watermark; the final published version of the proceedings is available on <a href="https://conferences.miccai.org/2026/en/PROCEEDINGS.html" target="_blank">SpringerLink</a>.
+  They are made available here to facilitate timely dissemination of research work, in line with the MICCAI Society's commitment to open science. Copyright and all rights therein are retained by authors or by other copyright holders. Anyone copying this material is expected to adhere to the terms and conditions invoked by each author's copyright.
+</i></h2></font>
+-->
+<h2><i><font color="green">This page contains the open access versions of the MICCAI 2026 papers, provided by the MICCAI Society in agreement with Springer. 
+  These versions have a content identical to the accepted versions, and only differ in the format and added watermark; the final published version of the proceedings is available on <a href="https://link.springer.com/book/10.1007/978-3-032-38059-3" target=_blank">SpringerLink</a>.
+  They are made available here to facilitate timely dissemination of research work, in line with the MICCAI Society's commitment to open science. Copyright and all rights therein are retained by authors or by other copyright holders. Anyone copying this material is expected to adhere to the terms and conditions invoked by each author's copyright.
+</i></h2></font>
+
+<br>
+</span>
+</div>
+<!--
+
+<nav class="header-nav">
+  <ul class="header-main-nav">
+    <h2> 
+    
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/"> 
+        
+          <b>List of Papers</b> |
+        
+      </a>
+    </li>
+      
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/categories"> 
+        
+          <b>Browse by Subject Areas</b> |
+        
+      </a>
+    </li>
+      
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/tags"> 
+        
+          <b>Author List</b> |
+        
+      </a>
+    </li>
+      
+    </h2>
+  </ul>
+</nav>
+-->
+      </header>
+      <main class="container-main">
+        <!-- <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script> -->
+
+<article class="container-post">
+  <div class="post-title">
+    <h1><span style="color:#1040a7"><b>CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association</b></span></h1>
+  </div>
+  
+  <div class="post-author print-post-author">
+    <span>Kitty K. Wong</span>
+  </div>
+  <div class="post-tags">
+    <!--<span>Author List</span>-->
+    <span><b> <h2>Author(s): </h2></b></span>
+    
+    <a href="/miccai-2026/tags#Li, Zuoou"
+      class="post-category">
+      Li, Zuoou
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Zhao, Wenlong"
+      class="post-category">
+      Zhao, Wenlong
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Yu, Kelly"
+      class="post-category">
+      Yu, Kelly
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Zhang, Weitong"
+      class="post-category">
+      Zhang, Weitong
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Matthews, Paul M."
+      class="post-category">
+      Matthews, Paul M.
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Bai, Wenjia"
+      class="post-category">
+      Bai, Wenjia
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Kainz, Bernhard"
+      class="post-category">
+      Kainz, Bernhard
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Qiao, Mengyun"
+      class="post-category">
+      Qiao, Mengyun
+    </a> |  
+    
+  </div>
+  
+
+  <hr>
+    
+   
+  <div class="post-content">
+    <!--
+    <div class="post-categories">
+      <h2><span style="color:#1040a7">Paper Topic(s):</span></h2> 
+      
+      
+      <a 
+        href="/miccai-2026/categories#Body -> Cardiac"
+        class="post-category">
+        Body -> Cardiac
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> Electronic Health Records"
+        class="post-category">
+        Modalities -> Electronic Health Records
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> MRI"
+        class="post-category">
+        Modalities -> MRI
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Outcome Prediction / Prognosis / Longitudinal Modeling"
+        class="post-category">
+        Applications -> Outcome Prediction / Prognosis / Longitudinal Modeling
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Multimodal Models / LLMs / VLMs"
+        class="post-category">
+        Machine Learning -> Multimodal Models / LLMs / VLMs
+      </a>
+      
+    
+    </div>
+    <div class="post-tags">
+      
+      <h2><span style="color:#1040a7">Author(s):</span></h2> 
+      
+      <a href="/miccai-2026/tags#Li, Zuoou"
+        class="post-tags">
+        Li, Zuoou
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhao, Wenlong"
+        class="post-tags">
+        Zhao, Wenlong
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Yu, Kelly"
+        class="post-tags">
+        Yu, Kelly
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhang, Weitong"
+        class="post-tags">
+        Zhang, Weitong
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Matthews, Paul M."
+        class="post-tags">
+        Matthews, Paul M.
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Bai, Wenjia"
+        class="post-tags">
+        Bai, Wenjia
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Kainz, Bernhard"
+        class="post-tags">
+        Kainz, Bernhard
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Qiao, Mengyun"
+        class="post-tags">
+        Qiao, Mengyun
+      </a> |  
+      
+    </div>
+  -->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+
+    .sidenav {
+      width: 200px;
+      position: fixed;
+      z-index: 1;
+      top: 350px;
+      left: 0px;
+      background: #eee;
+      overflow-x: hidden;
+      padding: 0px 0;
+    }
+  
+    .sidenav a {
+      padding: 6px 8px 6px 16px;
+      text-decoration: none;
+      font-size: 16px;
+      color: #2196F3;
+      color: #FF4500;
+      display: block;
+    }
+  
+    .sidenav a:hover {
+      color: #064579;
+    }
+    </style>
+  </head>
+
+  <div class="sidenav">
+    <a href="#abstract-id">Paper Info</a>
+    <a href="#review-id">Reviews</a>
+    <a href="#authorFeedback-id">Author Feedback</a>
+    <a href="#metareview-id">Meta-Review</a>
+    <!-- <a href="#postrebuttal-id">Post-rebuttal Meta-Reviews</a> -->
+    <a href="">Back to top</a>
+    <hr style="height:1px;border-width:0;color:#FF4500;background-color:gray">
+    
+      <a href="/miccai-2026/"> 
+        
+          List of Papers
+        
+      </a>
+      
+      <a href="/miccai-2026/categories"> 
+        
+          Browse by Subject Areas
+        
+      </a>
+      
+      <a href="/miccai-2026/tags"> 
+        
+          Author List
+        
+      </a>
+      
+    
+
+  </div>
+
+    <h1 id="abstract-id">Abstract</h1>
+<p>Identifying robust associations between cardiac imaging phenotypes and clinical diseases is fundamental to population-scale cardiovascular research and reliable risk stratification. However, current phenome-wide association studies rely on pre-defined, single-variable phenotypes or expert-crafted features, which limits their ability to capture clinically meaningful non-linear effects and cross-phenotype interactions. To address this, we propose CPAgent, an iterative phenotype-Composition framework for cardiovascular Phenome-wide association study (PheWAS) that automatically constructs and validates interpretable composite phenotypes (e.g., polynomial, ratio, and interaction forms) from base imaging features. Specifically, our system coordinates three agents: (i) an Analyst that identifies statistical pathologies and nominates candidate transformations; (ii) a Proposer that generates constrained, medically and statistically motivated expressions under numerical safety rules; and (iii) a Verifier that evaluates candidates using multi-stage criteria and produces transparent evidence trails for accepted phenotypes. Evaluated on a population-scale cardiac imaging cohort, the discovered composite phenotypes markedly improve disease discrimination: across 72 classifier–disease–metric combinations, our variants achieve the top rank in 56 cases versus 18 for baselines, with gains observed across all nine clinical disease categories. Our framework yields compact, clinically interpretable phenotype formulas with transparent evidence trails, enabling scalable discovery of stronger phenotype-disease associations beyond expert-driven feature selection.
+<br /><br /></p>
+
+<h1 id="link-id">Links to Paper and Supplementary Materials</h1>
+<p>Main Paper (Open Access Version): <a href="https://papers.miccai.org/miccai-2026/paper/0092_paper.pdf" target="_blank">https://papers.miccai.org/miccai-2026/paper/0092_paper.pdf</a></p>
+
+<p>SharedIt Link: Not yet available</p>
+
+<p>SpringerLink (DOI): Not yet available</p>
+
+<p>Supplementary Material: Not Submitted
+<br /><br /></p>
+
+<h1 id="code-id">Link to the Code Repository</h1>
+<p><a href="https://github.com/LumaLabAI/CPAgents">https://github.com/LumaLabAI/CPAgents</a>
+<br /><br /></p>
+
+<h1 id="dataset-id">Link to the Dataset(s)</h1>
+<p>UK Biobank: <a href="http://www.ukbiobank.ac.uk/register-apply">http://www.ukbiobank.ac.uk/register-apply</a>
+<br /><br /></p>
+
+<h1 id="bibtex-id">BibTex</h1>
+<pre><code class="language-{verbatim}">@InProceedings{LiZuo_CPAgents_MICCAI2026,
+        author = { Li, Zuoou AND Zhao, Wenlong AND Yu, Kelly AND Zhang, Weitong AND Matthews, Paul M. AND Bai, Wenjia AND Kainz, Bernhard AND Qiao, Mengyun},
+        title = { { CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association } },
+        booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+        year = {2026},
+        publisher = {Springer Nature Switzerland},
+        volume = {LNCS 16882},
+        month = {September},
+        page = {pending}
+}
+
+</code></pre>
+
+<hr />
+<h1 id="review-id">Reviews</h1>
+
+<h3 id="review-1">Review #1</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The paper introduces CPAgents, an agentic framework for automatically constructing interpretable composite phenotypes from cardiac imaging data. By integrating statistical profiling, LLM-guided feature generation, and multi-stage validation, it discovers clinically meaningful feature combinations that improve disease association analysis and classification performance compared to expert-defined and prior automated approaches in large-scale cohorts.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>The paper’s key strengths are its structured agentic framework for feature discovery, combining statistical analysis with LLM-guided generation, and its focus on interpretable, closed-form phenotypes. It includes a robust multi-stage validation process and a comprehensive evaluation across diseases and models, demonstrating consistent performance gains and practical relevance on large-scale clinical data.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>A key weakness is limited conceptual novelty. The overall pipeline closely resembles prior work on LLM-driven feature engineering and symbolic composition, such as LLM-FE (Abhyankar et al. , 2025) and agent-based systems like MESHAgents (Zhang et al. , 2025). The Analyst–Proposer–Verifier loop is intuitive but not clearly differentiated from existing multi-agent or symbolic regression frameworks.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Good</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission has provided an anonymized link to the source code, dataset, or any other dependencies.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>CPAgents presents a compelling agentic framework for cardiac phenotype discovery with strong empirical results. The three-agent design is well-motivated, though broader dataset validation and computational cost analysis would strengthen the contribution.</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(5) Accept — should be accepted, independent of rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>CPAgents uses three AI agents to automatically discover interpretable composite cardiac phenotypes, outperforming expert-defined features across nine diseases.​​​​​​​​​​​​​​​​</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Very confident (4)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h3 id="review-2">Review #2</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The paper proposes CPAgents, a three-agent LLM framework for automated composite phenotype discovery in cardiovascular PheWAS. An Analyst profiles statistical properties of base features, a Proposer generates closed-form candidate transformations over a constrained AST operator set, and a Verifier filters them via ΔAUC, ElasticNet stability, and SHAP ranking. Candidates are accepted through a cross-classifier ensemble rule with early stopping.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>1.The analyse–propose–verify decomposition is clean and better scoped than most LLM-FE work. Grounding the Proposer with Analyst statistics (ΔAIC, MI, ICC) is a meaningful design choice.
+2.The evaluation is large-scale and leakage-aware. A 6:2:2 split with discovery restricted to train+val, five seeds, and bootstrap stability selection show care.
+3.The 72-configuration ranking analysis avoids cherry-picking. The silhouette score, association heatmap, and agent-level ablation triangulate the core claim well. Which deserves credit.
+4.The sex-stratified allometric LVM Z-score example is a convincing demonstration that LLM medical priors can surface genuinely clinical constants. This is really intuitive.</p>
+
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>I would like to have few clarifications from the authors regarding-
+1.Gains are small and often within overlapping standard deviations. SVM Hypertension is 0.759±0.006 vs 0.755±0.007.No paired significance tests (DeLong, bootstrap, Wilcoxon) are reported to back the 56 vs 18 ranking claim. Can you do the paired-significance tests and report the results in your rebuttal?
+2.I think a compariosn with non-LLM AutoFE methods (OpenFE, AutoFeat, featuretools) or a random search over the same operator set O could be really intuitive to observe. Without these, the LLM’s contribution cannot be isolated from the AST pipeline itself. The ablation already removes agents but never the LLM.
+3.LLM reproducibility is unclear. Results use DeepSeek-V3.2 and GPT-5.1 at default temperature. The five-seed averaging does not isolate LLM stochasticity from classifier seed variance. A temperature-0 run would help. While working on LLMs, I think this is necessary to report in the results table.</p>
+
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Satisfactory</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>Method is strong and well written but the absolute gains are often within one standard deviation, the baseline set omits standard non-LLM AutoFE methods needed to credit the LLM specifically, and no paired significance tests back the ranking claim. The iterative accept rule is a multiple-testing procedure that is not characterized. If authors resolve the queries mentioned in the weakness section, I will be happy to make this an ‘accept’. Good luck.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Very confident (4)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>The rebuttal satisfactorily addresses my main concern on statistical validation and partially addresses the AutoFE baseline gap through an OpenFE comparison. However, the LLM-specific contribution and reproducibility are still not fully isolated, so I lean toward a weak accept rather than a strong accept.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h3 id="review-3">Review #3</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>This paper proposes a novel agent‑based framework for cardiovascular phenome‑wide analysis that automatically constructs and validates interpretable composite phenotypes from base cardiac imaging features. The key contribution lies in decomposing phenome construction into three interacting agents—an Analyst that identifies statistical pathologies, a generator of statistically motivated phenotype expressions, and a Verifier that evaluates candidates and provides transparent evidence trails. Together, these components aim to produce robust, interpretable, and reproducible phenotypes suitable for large‑scale cardiovascular studies and downstream association analyses.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>A major strength of the paper is its emphasis on interpretable composite phenotypes, moving beyond single imaging measurements toward higher‑level constructs that better reflect cardiovascular disease complexity. This aligns well with clinical reasoning and phenome‑wide study objectives. A second strength is the agent‑based formulation, where analysis, synthesis, and verification are explicitly separated, providing built‑in quality control and reducing manual, ad‑hoc feature engineering.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>The is the use of the term “phenome‑wide association study” without performing any actual association analysis, particularly genetic associations, which may lead to conceptual ambiguity under traditional PheWAS definitions. Second, the framework operates exclusively on pre‑extracted imaging features, inheriting any biases or limitations of upstream steps. Third, while statistically well motivated, the proposed criteria for phenotype construction are not explicitly grounded in pathophysiological or clinical priors, leaving the clinical meaningfulness of some composite phenotypes to be inferred rather than demonstrated.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Poor</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission does not provide sufficient information for reproducibility.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>The work reflects a solid and novel methodological contribution with clear strengths in interpretability. While the paper does not fully realize a traditional PheWAS and has limitations related to scope, these issues are largely clarifications rather than fundamental flaws.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Somewhat confident (2)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+</ul>
+
+<h2><br /><br /></h2>
+<h1 id="authorFeedback-id">Author Feedback</h1>
+<blockquote>
+  <p>We thank the reviewers for their constructive feedback. We are pleased that the reviewers recognised CPAgents as a compelling framework for clinical reasoning, highlighting its “clean analyse-propose-verify decomposition” (R1, R2), “interpretable composite phenotypes” (R1, R3), “robust leakage-aware validation” (R1, R2), and “comprehensive evaluation” (R1, R2).</p>
+
+  <p>&lt; Statistical validation of performance gains (R2-W1, Meta) &gt;
+To statistically validate the reported gains, we performed paired Wilcoxon signed-rank tests for the overall matched AUC comparisons and paired DeLong tests for disease-level AUC comparisons against MESHAgents under matched evaluation settings. Both our DeepSeek-V3.2-based and GPT-5.1-based agents show significant improvements over MESHAgents, with p less than 0.05 in all tests. We will explicitly clarify the statistical significance of these comparisons in the revised version.</p>
+
+  <p>&lt; Additional baselines against AutoFE and novelty (R1, R2-W2, Meta) &gt;
+We agree AutoFE methods such as OpenFE [Zhang et al., 2023] are useful references. However, CPAgents are designed with a different objective from conventional AutoFE pipelines, which typically search shallow algebraic combinations to maximize predictive accuracy on a fixed target. CPAgents are motivated by the construction of clinically interpretable composite phenotypes under explicit validity constraints. Candidate phenotypes are generated within a constrained closed-form operator space and are then filtered through verifier-based checks for physiological plausibility, statistical stability, and cross-classifier consistency. In our evaluation, OpenFE underperformed both baselines, indicating that unconstrained feature generation alone is insufficient for this setting. Directly applying unconstrained algebraic feature search may require additional filtering to ensure unit consistency and valid value ranges for downstream classification. We will make this distinction clearer in the revised version and position AutoFE methods as useful comparative references.</p>
+
+  <p>&lt; LLM reproducibility (R2-W3)&gt;
+We agree that unconstrained LLM generation can raise reproducibility concerns. In our framework, however, the LLM is not used as a raw stochastic generator whose outputs are directly evaluated. Instead, it proposes candidate features within a predefined feature space, and each candidate must pass deterministic structural, unit-consistency, and value-range checks before downstream evaluation. Under this fixed validation and evaluation protocol, we report results averaged over five independent seeds, covering both LLM-generation stochasticity and classifier seed variance. The non-zero temperature is used only to diversify candidate proposals, while the retained candidates are governed by the fixed constraints and validation protocol. We will emphasize this constrained generation-and-validation design in the revised version.</p>
+
+  <p>&lt; Clarification of PheWAS scope, feature dependency, and clinical grounding. (R3-W1/W2/W3) &gt;
+First, we agree that “PheWAS study” may be ambiguous under the traditional genetic PheWAS definition. Our work does not perform genetic association analysis but a PheWAS-inspired, disease-wide association analysis between cardiovascular imaging-derived phenotypes and clinical outcomes. To avoid confusion, we will revise the terminology to “phenome-wide imaging phenotype association analysis”. Second, we acknowledge that CPAgents operates on pre-extracted imaging-derived features, which is an intentional design choice to ensure interpretability, unit-level validity and fair comparison under a shared feature space. Third, we agree that clinical grounding should be made more explicit. The LLM component is intended to support exploratory hypothesis generation rather than to serve as a standalone source of clinical evidence. We will clarify the current scope and discuss external evidence grounding through curated biomedical literature or clinical guidelines as a future work.</p>
+</blockquote>
+
+<p><br /><br /></p>
+
+<hr />
+<h1 id="metareview-id">Meta-Review</h1>
+
+<h2 id="meta-review-1">Meta-review #1</h2>
+<ul>
+  <li><strong>Your recommendation</strong>
+    <blockquote>
+      <p>Invite for Rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your decision.  In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal.</strong>
+    <blockquote>
+      <p>The paper received a mixed review. The key strengths of the paper include a well-structured agentic framework, strong clinical interpretability and translational potential, rigorous and large-scale evaluation design, as well as clinical relevance to cardiac imaging. At the same time, following weakness has been identified by the reviewers, including limited conceptual novelty relative to existing pipeline, insufficient statistical validation of performance gain, and missing critical baseline comparisons. I would recommend an invite for rebuttal such that the authors can address concerns raised by reviewers.</p>
+    </blockquote>
+  </li>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>The authors have satisfactorily addressed All Reviewers’ criticisms, suggestions and observations. It is recommended, however, that the authors incorporate the statistical analysis performed, in the final version of the paper, as well as the clarifications needed, which authors acknowledged.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h2 id="meta-review-2">Meta-review #2</h2>
+<ul>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>The rebuttal addressed the non-LLM AutoFE baseline difference and speculated about the stat significance testing. This addresses some of the serious critiques from the review round. I think the actuality of this paper and the sota agentic methods place this one above the threshold and recommend accept.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h2 id="meta-review-3">Meta-review #3</h2>
+<ul>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>The authors have satisfactorily addressed the concerns raised in the original reviews. Though some of the comments could have used additional justification (as raised by R2), the contributions are strong, and the paper deserves to be published in the current form.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br />
+<a href=""><b>back to top</b></a></p>
+
+<hr />
+
+
+  </div>
+
+  <div class="post-info">
+    <!--
+    <div class="post-date">
+      Poster presentation date:  
+      2026-09-21
+      -->
+      <!--
+      
+        ,
+        updated at 
+        2026-09-21
+      
+      .
+      
+    </div>
+    -->
+    <!--
+    
+    <div class="post-author">
+      Author: Kitty K. Wong
+    </div>
+    
+    -->
+    <div class="post-categories">
+      <span><b>Topic(s): </b></span>
+      
+      <a 
+        href="/miccai-2026/categories#Body -> Cardiac"
+        class="post-category">
+        Body -> Cardiac
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> Electronic Health Records"
+        class="post-category">
+        Modalities -> Electronic Health Records
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> MRI"
+        class="post-category">
+        Modalities -> MRI
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Outcome Prediction / Prognosis / Longitudinal Modeling"
+        class="post-category">
+        Applications -> Outcome Prediction / Prognosis / Longitudinal Modeling
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Multimodal Models / LLMs / VLMs"
+        class="post-category">
+        Machine Learning -> Multimodal Models / LLMs / VLMs
+      </a> |
+      
+    </div>
+    <div class="post-tags">
+      <!--<span>Author List</span>-->
+      <span><b> Author(s): </b></span>
+      
+      <a href="/miccai-2026/tags#Li, Zuoou"
+        class="post-category">
+        Li, Zuoou
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhao, Wenlong"
+        class="post-category">
+        Zhao, Wenlong
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Yu, Kelly"
+        class="post-category">
+        Yu, Kelly
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhang, Weitong"
+        class="post-category">
+        Zhang, Weitong
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Matthews, Paul M."
+        class="post-category">
+        Matthews, Paul M.
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Bai, Wenjia"
+        class="post-category">
+        Bai, Wenjia
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Kainz, Bernhard"
+        class="post-category">
+        Kainz, Bernhard
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Qiao, Mengyun"
+        class="post-category">
+        Qiao, Mengyun
+      </a> |  
+      
+    </div>
+    <div class="post-other">
+      
+      <div>
+        <span><b>
+          Next paper: 
+        </b>
+        </span>
+        <a href="/miccai-2026/0213-Paper3366.html">
+          CPR: Chained Perceptual Refinement for Coarse-to-Fine Medical Image Classification
+        </a>
+      </div>
+      
+      
+      <div>
+        <span><b>
+          Previous paper: 
+        </b>
+        </span>
+        <a href="/miccai-2026/0211-Paper5911.html">
+          Counterfactual Stress-Testing for Fixing Lung Cancer Segmentation Models
+        </a>
+      </div>
+      
+    </div>
+    
+  </div>
+</article>
+
+      </main>
+      <footer class="container-footer">
+        <div class="footer-copyright">
+  <span class="footer-copyright-text float-left">
+    Copyright &copy; 2026. The MICCAI Society
+  </span>
+  
+  <span class="footer-copyright-text float-right">
+    MICCAI 2026 Open Access</a>.
+  </span>
+
+</div>
+
+
+      </footer>
+    </div>
+  </body>
+</html>

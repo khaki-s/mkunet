@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "synthetic_only": true,
+  "actual_patient_training": false,
+  "gpu_used": false,
+  "actual_upstream_adapter_optimized": true,
+  "fake_foundation_model": true,
+  "checks": [
+    "collect/train/predict/score/lock complete integration",
+    "hash resume without duplicate calls",
+    "GT deployment input rejected",
+    "validation cannot become training",
+    "incomplete val80 lock rejected",
+    "test without lock rejected",
+    "tampered saved output rejected",
+    "per-case engine released"
+  ],
+  "synthetic_result_not_performance_evidence": {
+    "WT": {
+      "n": 1,
+      "total_cases": 1,
+      "baseline_pct": 99.95002498750625,
+      "final_pct": 100.0,
+      "mean_gain_pp": 0.04997501249375258,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "secondary_empty_as_one_mean_gain_pp": 0.04997501249375258,
+      "secondary_empty_as_one_improved_fraction": 1.0,
+      "secondary_empty_as_one_worsened_fraction": 0.0,
+      "empty_gt_new_fp_voxels": 0,
+      "empty_gt_new_fp_case_count": 0
+    },
+    "TC": {
+      "n": 1,
+      "total_cases": 1,
+      "baseline_pct": 100.0,
+      "final_pct": 100.0,
+      "mean_gain_pp": 0.0,
+      "improved_fraction": 0.0,
+      "worsened_fraction": 0.0,
+      "secondary_empty_as_one_mean_gain_pp": 0.0,
+      "secondary_empty_as_one_improved_fraction": 0.0,
+      "secondary_empty_as_one_worsened_fraction": 0.0,
+      "empty_gt_new_fp_voxels": 0,
+      "empty_gt_new_fp_case_count": 0
+    },
+    "ET": {
+      "n": 1,
+      "total_cases": 1,
+      "baseline_pct": 66.66666666666666,
+      "final_pct": 100.0,
+      "mean_gain_pp": 33.333333333333336,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "secondary_empty_as_one_mean_gain_pp": 33.333333333333336,
+      "secondary_empty_as_one_improved_fraction": 1.0,
+      "secondary_empty_as_one_worsened_fraction": 0.0,
+      "empty_gt_new_fp_voxels": 0,
+      "empty_gt_new_fp_case_count": 0
+    },
+    "ED": {
+      "n": 1,
+      "total_cases": 1,
+      "baseline_pct": 99.92395437262357,
+      "final_pct": 100.0,
+      "mean_gain_pp": 0.07604562737643095,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "secondary_empty_as_one_mean_gain_pp": 0.07604562737643095,
+      "secondary_empty_as_one_improved_fraction": 1.0,
+      "secondary_empty_as_one_worsened_fraction": 0.0,
+      "empty_gt_new_fp_voxels": 0,
+      "empty_gt_new_fp_case_count": 0
+    },
+    "NCR": {
+      "n": 1,
+      "total_cases": 1,
+      "baseline_pct": 94.57627118644068,
+      "final_pct": 100.0,
+      "mean_gain_pp": 5.423728813559325,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "secondary_empty_as_one_mean_gain_pp": 5.423728813559325,
+      "secondary_empty_as_one_improved_fraction": 1.0,
+      "secondary_empty_as_one_worsened_fraction": 0.0,
+      "empty_gt_new_fp_voxels": 0,
+      "empty_gt_new_fp_case_count": 0
+    }
+  }
+}

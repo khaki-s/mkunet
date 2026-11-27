@@ -1,0 +1,622 @@
+{
+  "binding": {
+    "case": "BraTS2021_00078",
+    "row": {
+      "case_id": "BraTS2021_00078",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00078_0000.nii.gz",
+          "sha256": "29dd0d12dbafd5e25a1fe93f2fa211e0ea12b2142cb9ab2340c25d9780ff999d"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00078_0001.nii.gz",
+          "sha256": "925c6d5a18e020edf35b0e73f4eb5e815737e710b69a770eeebc885458514108"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00078_0002.nii.gz",
+          "sha256": "cf602ec1f91c6218e97ffa6e852e23f011a7a79d31f5b697fd8f4686e7b780a4"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00078_0003.nii.gz",
+          "sha256": "4cb3415ca64230d3de62f29338f767abd93463f89a2c77f30586563617a89006"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/interactive_val80_protocol_20261105/legacy_best_val80_mask15/predictions/mask_15/BraTS2021_00078.nii.gz",
+        "sha256": "4631315f961e7464caec93ff4c53c6ab7f912a88997e0e44aec3fb272f263a2a"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "policy": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/policy.joblib",
+      "sha256": "0be9cf357496ecde83c4a9bb3f48868572f48b9fbf6a028aec4fa0aa99699814"
+    },
+    "features": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/features_validation/BraTS2021_00078/features.npz",
+      "sha256": "96fa8b7f4c467ea341e9da870e63799477e74fb18f5375cf141f348557f2f2cd"
+    }
+  },
+  "files": [
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/predictions/BraTS2021_00078/final.nii.gz",
+      "sha256": "75cb4b353143a951df7c22f131f6e773be7bcb9c604f3699a0bc3a9a5535b20f"
+    }
+  ],
+  "selected": [
+    {
+      "head": "WT",
+      "stop": true
+    },
+    {
+      "head": "TC",
+      "stop": true
+    },
+    {
+      "head": "ET",
+      "stop": true
+    }
+  ],
+  "evaluated": [
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "WT",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          115,
+          171,
+          124
+        ],
+        "anchor": [
+          115,
+          171,
+          124
+        ],
+        "box_start": [
+          104,
+          160,
+          124
+        ],
+        "box_stop": [
+          117,
+          173,
+          125
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 1,
+        "group": 0,
+        "component_voxels": 5879,
+        "component_slices": 35,
+        "anchor_probability": 0.8625952005386353
+      },
+      "raw_edited_voxels": 29,
+      "options": 4
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "WT",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          96,
+          149,
+          78
+        ],
+        "anchor": [
+          96,
+          149,
+          78
+        ],
+        "box_start": [
+          95,
+          138,
+          78
+        ],
+        "box_stop": [
+          100,
+          151,
+          79
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 48,
+        "group": 0,
+        "component_voxels": 1088,
+        "component_slices": 15,
+        "anchor_probability": 0.7284968495368958
+      },
+      "raw_edited_voxels": 205,
+      "options": 3
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "WT",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          101,
+          169,
+          124
+        ],
+        "anchor": [
+          101,
+          169,
+          124
+        ],
+        "box_start": [
+          100,
+          168,
+          124
+        ],
+        "box_stop": [
+          103,
+          171,
+          125
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 120,
+        "group": 0,
+        "component_voxels": 89,
+        "component_slices": 3,
+        "anchor_probability": 0.6328153014183044
+      },
+      "raw_edited_voxels": 50,
+      "options": 1
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "WT",
+        "positive": false,
+        "operation": "exclude",
+        "voxel": [
+          83,
+          180,
+          107
+        ],
+        "anchor": [
+          83,
+          180,
+          107
+        ],
+        "box_start": [
+          82,
+          179,
+          107
+        ],
+        "box_stop": [
+          85,
+          182,
+          108
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 42,
+        "group": 1,
+        "component_voxels": 42,
+        "component_slices": 6,
+        "anchor_probability": 0.45078355073928833
+      },
+      "raw_edited_voxels": 326,
+      "options": 0
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "WT",
+        "positive": false,
+        "operation": "exclude",
+        "voxel": [
+          87,
+          170,
+          91
+        ],
+        "anchor": [
+          87,
+          170,
+          91
+        ],
+        "box_start": [
+          86,
+          169,
+          91
+        ],
+        "box_stop": [
+          89,
+          172,
+          92
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 56,
+        "group": 1,
+        "component_voxels": 40,
+        "component_slices": 5,
+        "anchor_probability": 0.3285898268222809
+      },
+      "raw_edited_voxels": 291,
+      "options": 0
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "WT",
+        "positive": false,
+        "operation": "exclude",
+        "voxel": [
+          75,
+          144,
+          96
+        ],
+        "anchor": [
+          75,
+          144,
+          96
+        ],
+        "box_start": [
+          74,
+          143,
+          96
+        ],
+        "box_stop": [
+          77,
+          146,
+          97
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 3,
+        "group": 1,
+        "component_voxels": 35,
+        "component_slices": 1,
+        "anchor_probability": 0.31253382563591003
+      },
+      "raw_edited_voxels": 154,
+      "options": 0
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "TC",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          100,
+          156,
+          89
+        ],
+        "anchor": [
+          100,
+          156,
+          89
+        ],
+        "box_start": [
+          99,
+          154,
+          89
+        ],
+        "box_stop": [
+          102,
+          158,
+          90
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 145,
+        "group": 2,
+        "component_voxels": 253,
+        "component_slices": 5,
+        "anchor_probability": 0.8401105403900146
+      },
+      "raw_edited_voxels": 280,
+      "options": 3
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "TC",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          93,
+          169,
+          124
+        ],
+        "anchor": [
+          93,
+          169,
+          124
+        ],
+        "box_start": [
+          92,
+          166,
+          124
+        ],
+        "box_stop": [
+          96,
+          172,
+          125
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 99,
+        "group": 2,
+        "component_voxels": 179,
+        "component_slices": 8,
+        "anchor_probability": 0.7841262817382812
+      },
+      "raw_edited_voxels": 281,
+      "options": 4
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "TC",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          110,
+          166,
+          103
+        ],
+        "anchor": [
+          110,
+          166,
+          103
+        ],
+        "box_start": [
+          109,
+          165,
+          103
+        ],
+        "box_stop": [
+          112,
+          168,
+          104
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 429,
+        "group": 2,
+        "component_voxels": 7,
+        "component_slices": 5,
+        "anchor_probability": 0.7128947377204895
+      },
+      "raw_edited_voxels": 169,
+      "options": 2
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "ET",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          80,
+          159,
+          100
+        ],
+        "anchor": [
+          80,
+          159,
+          100
+        ],
+        "box_start": [
+          78,
+          156,
+          100
+        ],
+        "box_stop": [
+          82,
+          161,
+          101
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 1,
+        "group": 4,
+        "component_voxels": 377,
+        "component_slices": 10,
+        "anchor_probability": 0.6184933185577393
+      },
+      "raw_edited_voxels": 515,
+      "options": 2
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "ET",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          88,
+          164,
+          121
+        ],
+        "anchor": [
+          88,
+          164,
+          121
+        ],
+        "box_start": [
+          87,
+          159,
+          121
+        ],
+        "box_stop": [
+          91,
+          166,
+          122
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 8,
+        "group": 4,
+        "component_voxels": 2823,
+        "component_slices": 19,
+        "anchor_probability": 0.6424649357795715
+      },
+      "raw_edited_voxels": 569,
+      "options": 1
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "ET",
+        "positive": true,
+        "operation": "include",
+        "voxel": [
+          83,
+          155,
+          105
+        ],
+        "anchor": [
+          83,
+          155,
+          105
+        ],
+        "box_start": [
+          82,
+          152,
+          105
+        ],
+        "box_stop": [
+          85,
+          160,
+          106
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 5,
+        "group": 4,
+        "component_voxels": 102,
+        "component_slices": 10,
+        "anchor_probability": 0.5084355473518372
+      },
+      "raw_edited_voxels": 853,
+      "options": 1
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "ET",
+        "positive": false,
+        "operation": "exclude",
+        "voxel": [
+          69,
+          152,
+          105
+        ],
+        "anchor": [
+          69,
+          152,
+          105
+        ],
+        "box_start": [
+          68,
+          150,
+          105
+        ],
+        "box_stop": [
+          71,
+          156,
+          106
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 1,
+        "group": 5,
+        "component_voxels": 7,
+        "component_slices": 3,
+        "anchor_probability": 0.8683154582977295
+      },
+      "raw_edited_voxels": 149,
+      "options": 4
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "ET",
+        "positive": false,
+        "operation": "exclude",
+        "voxel": [
+          92,
+          144,
+          108
+        ],
+        "anchor": [
+          92,
+          144,
+          108
+        ],
+        "box_start": [
+          91,
+          143,
+          108
+        ],
+        "box_stop": [
+          94,
+          146,
+          109
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 27,
+        "group": 5,
+        "component_voxels": 21,
+        "component_slices": 6,
+        "anchor_probability": 0.7851661443710327
+      },
+      "raw_edited_voxels": 106,
+      "options": 3
+    },
+    {
+      "prompt": {
+        "kind": "point_box",
+        "head": "ET",
+        "positive": false,
+        "operation": "exclude",
+        "voxel": [
+          89,
+          173,
+          117
+        ],
+        "anchor": [
+          89,
+          173,
+          117
+        ],
+        "box_start": [
+          88,
+          172,
+          117
+        ],
+        "box_stop": [
+          91,
+          175,
+          118
+        ],
+        "box_axis": 2,
+        "source": "SAM3_3d_disagreement",
+        "component": 22,
+        "group": 5,
+        "component_voxels": 5,
+        "component_slices": 5,
+        "anchor_probability": 0.7011207938194275
+      },
+      "raw_edited_voxels": 194,
+      "options": 3
+    }
+  ],
+  "gt_used": false
+}

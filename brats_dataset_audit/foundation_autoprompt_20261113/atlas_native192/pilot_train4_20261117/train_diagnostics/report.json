@@ -1,0 +1,246 @@
+{
+  "training_cases": 4,
+  "patients_seen_in_training": true,
+  "validation_cases": 0,
+  "test_cases": 0,
+  "not_generalization_evidence": true,
+  "nninteractive_patch_size": [
+    192,
+    192,
+    192
+  ],
+  "adapter_training_crop": [
+    64,
+    64,
+    64
+  ],
+  "checkpoint": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/adapter/checkpoint_last.pth",
+    "sha256": "51adf77f503837a80e2b074789a47a28a487fb7fe4739e42814aef0c0809b1a7"
+  },
+  "pairs": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/pairs/merged/adapter_pairs.json",
+    "sha256": "cce3fa790c651ee166958d7c2c33f9d55b43ba75cef2b75376c50c11b3259d87"
+  },
+  "prediction_files": [
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/train_diagnostics/BraTS2021_00002/final.nii.gz",
+      "sha256": "5fe8ba1d9ed7f6648c93e3a9a85819e639057e15c1b73337fe8e3fc6885554a9"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/train_diagnostics/BraTS2021_00006/final.nii.gz",
+      "sha256": "7444a08e725537d70b87c6f37f312ddc8cb35324dde0c9eda631548a59e17734"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/train_diagnostics/BraTS2021_00005/final.nii.gz",
+      "sha256": "a2f28bdee6c30d25b720ff497009bb639738b57779c1cfc459d70769203b4c12"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/atlas_native192/pilot_train4_20261117/train_diagnostics/BraTS2021_00008/final.nii.gz",
+      "sha256": "2ffcf0810784637f17baff126245a40e0a3910e056ec14f88131ac2ae65ed674"
+    }
+  ],
+  "regions": {
+    "WT": {
+      "baseline_pct": 94.81613413090226,
+      "candidate_pct": 94.86219275947133,
+      "oracle_pct": 96.20007471768231,
+      "fused_pct": 95.31445708630271,
+      "gain_pp": 0.49832295540045735
+    },
+    "TC": {
+      "baseline_pct": 91.5667749380636,
+      "candidate_pct": 91.05094191619769,
+      "oracle_pct": 91.91686118896034,
+      "fused_pct": 91.57906933516213,
+      "gain_pp": 0.012294397098528975
+    },
+    "ET": {
+      "baseline_pct": 87.3766004382866,
+      "candidate_pct": 84.67298229647872,
+      "oracle_pct": 88.32509710192254,
+      "fused_pct": 87.35906088443807,
+      "gain_pp": -0.01753955384853967
+    },
+    "ED": {
+      "baseline_pct": 92.36366984956507,
+      "fused_pct": 93.03790361544478,
+      "gain_pp": 0.6742337658797126
+    },
+    "NCR": {
+      "baseline_pct": 71.77975985333094,
+      "fused_pct": 71.37731154657644,
+      "gain_pp": -0.4024483067544935
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "BraTS2021_00002",
+      "region": "WT",
+      "baseline_pct": 90.69604980809855,
+      "candidate_pct": 92.37279570178471,
+      "oracle_pct": 94.11688437976079,
+      "fused_pct": 92.38973846011666,
+      "gain_pp": 1.6936886520181105
+    },
+    {
+      "case_id": "BraTS2021_00002",
+      "region": "TC",
+      "baseline_pct": 93.44598637904996,
+      "candidate_pct": 93.20525579449901,
+      "oracle_pct": 94.16774193548387,
+      "fused_pct": 93.48644793152638,
+      "gain_pp": 0.040461552476429574
+    },
+    {
+      "case_id": "BraTS2021_00002",
+      "region": "ET",
+      "baseline_pct": 86.55317049099432,
+      "candidate_pct": 84.3472673975023,
+      "oracle_pct": 88.56983953694358,
+      "fused_pct": 86.4135407136322,
+      "gain_pp": -0.13962977736211712
+    },
+    {
+      "case_id": "BraTS2021_00002",
+      "region": "ED",
+      "baseline_pct": 86.85531262862618,
+      "fused_pct": 89.06977212741523,
+      "gain_pp": 2.2144594987890542
+    },
+    {
+      "case_id": "BraTS2021_00002",
+      "region": "NCR",
+      "baseline_pct": 90.34802784222738,
+      "fused_pct": 88.83133406034169,
+      "gain_pp": -1.5166937818856923
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "region": "WT",
+      "baseline_pct": 98.15665331226931,
+      "candidate_pct": 97.67127272727272,
+      "oracle_pct": 98.87393793530978,
+      "fused_pct": 98.34889148191365,
+      "gain_pp": 0.19223816964434093
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "region": "TC",
+      "baseline_pct": 98.19008039771624,
+      "candidate_pct": 97.43599815384012,
+      "oracle_pct": 98.44493070751277,
+      "fused_pct": 98.20358117889378,
+      "gain_pp": 0.013500781177540944
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "region": "ET",
+      "baseline_pct": 95.0786305420611,
+      "candidate_pct": 91.44075882584049,
+      "oracle_pct": 95.89424274355781,
+      "fused_pct": 95.13969060263219,
+      "gain_pp": 0.061060060571080044
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "region": "ED",
+      "baseline_pct": 96.05666809946358,
+      "fused_pct": 96.39782153134905,
+      "gain_pp": 0.3411534318854734
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "region": "NCR",
+      "baseline_pct": 98.61124752008486,
+      "fused_pct": 98.52222549308213,
+      "gain_pp": -0.0890220270027271
+    },
+    {
+      "case_id": "BraTS2021_00005",
+      "region": "WT",
+      "baseline_pct": 96.83512855365333,
+      "candidate_pct": 96.14103401394074,
+      "oracle_pct": 97.3726137475989,
+      "fused_pct": 96.89124912277822,
+      "gain_pp": 0.05612056912488583
+    },
+    {
+      "case_id": "BraTS2021_00005",
+      "region": "TC",
+      "baseline_pct": 97.4526097389737,
+      "candidate_pct": 97.16415082422787,
+      "oracle_pct": 97.70670581450217,
+      "fused_pct": 97.44782499371385,
+      "gain_pp": -0.004784745259854617
+    },
+    {
+      "case_id": "BraTS2021_00005",
+      "region": "ET",
+      "baseline_pct": 93.47573226181665,
+      "candidate_pct": 89.26373559855531,
+      "oracle_pct": 94.26003494074807,
+      "fused_pct": 93.48414376321352,
+      "gain_pp": 0.008411501396878407
+    },
+    {
+      "case_id": "BraTS2021_00005",
+      "region": "ED",
+      "baseline_pct": 93.5321367313588,
+      "fused_pct": 93.62092579223986,
+      "gain_pp": 0.08878906088105509
+    },
+    {
+      "case_id": "BraTS2021_00005",
+      "region": "NCR",
+      "baseline_pct": 98.1597640510115,
+      "fused_pct": 98.15568663288195,
+      "gain_pp": -0.004077418129554644
+    },
+    {
+      "case_id": "BraTS2021_00008",
+      "region": "WT",
+      "baseline_pct": 93.57670484958784,
+      "candidate_pct": 93.26366859488711,
+      "oracle_pct": 94.43686280805973,
+      "fused_pct": 93.62794928040233,
+      "gain_pp": 0.05124443081449215
+    },
+    {
+      "case_id": "BraTS2021_00008",
+      "region": "TC",
+      "baseline_pct": 77.17842323651452,
+      "candidate_pct": 76.39836289222374,
+      "oracle_pct": 77.34806629834254,
+      "fused_pct": 77.17842323651452,
+      "gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00008",
+      "region": "ET",
+      "baseline_pct": 74.39886845827439,
+      "candidate_pct": 73.64016736401673,
+      "oracle_pct": 74.57627118644068,
+      "fused_pct": 74.39886845827439,
+      "gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00008",
+      "region": "ED",
+      "baseline_pct": 93.01056193881172,
+      "fused_pct": 93.06309501077499,
+      "gain_pp": 0.05253307196326773
+    },
+    {
+      "case_id": "BraTS2021_00008",
+      "region": "NCR",
+      "baseline_pct": 0.0,
+      "fused_pct": 0.0,
+      "gain_pp": 0.0
+    }
+  ],
+  "seconds": 171.07448491104878,
+  "both_empty_policy": "100 percent for train diagnostics; WT/TC/ET in train4 are nonempty",
+  "peak_allocated_gib": 0.06502151489257812,
+  "peak_reserved_gib": 0.09765625
+}

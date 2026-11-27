@@ -1,0 +1,128 @@
+{
+  "binding": {
+    "row": {
+      "case_id": "BraTS2021_00591",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00591_0000.nii.gz",
+          "sha256": "41635169f1b1b6925d8ade87df502d52e02787060c922f280f18f997ac7f21a7"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00591_0001.nii.gz",
+          "sha256": "0ad324bd62c57d89965b215d895faa55d4e1d2b3a8b27c898a35226df833ad70"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00591_0002.nii.gz",
+          "sha256": "32f770575f10eded1089643aeb4405a2182361359216144dbb8bfa6575ef224a"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00591_0003.nii.gz",
+          "sha256": "3d6e1fa655a8f9375723aa2b175f608349015aff97101f5ef8090454ff383d6c"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/interactive_val80_protocol_20261105/legacy_best_val80_mask15/predictions/mask_15/BraTS2021_00591.nii.gz",
+        "sha256": "ebc226cbb0b8e9005b678420f1c75cc16367b9af9b99f42a3c477d274efe8323"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mask_code": 15
+    },
+    "models": [
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/directional_readout/models/WT.joblib",
+        "sha256": "a921cba2fdbd1be9b9c2b8d71c4723c9e7bdad1c2b9560889a2f6c49a0992767"
+      },
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/directional_readout/models/TC.joblib",
+        "sha256": "927e6abf6abd8b52a4b9751be391239dbff047bff27b274e16300ba74f2a6b1d"
+      },
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/directional_readout/models/ET.joblib",
+        "sha256": "01d866131392373bd4917b7deeb630f8c2865164b14c59315d025756deb9df4a"
+      }
+    ],
+    "sam": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/dense_expanded/BraTS2021_00591/sam.npz",
+      "sha256": "028ee89bc37a5e1975a9107be86b6763da511534868d900b3cb406f9f4ec05f3"
+    },
+    "responses": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2/responses/BraTS2021_00591/responses.npz",
+      "sha256": "fc4c27212a0685fdbeaeaab24dc46851281e9bced1593f6c7eb779256e0da06c"
+    },
+    "selected": "sdf",
+    "variants": [
+      "sdf",
+      "weak_boundary"
+    ],
+    "features": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/continuous_readout/features/BraTS2021_00591/features.npz",
+      "sha256": "047990ef550e5e4ca331f458b0176f00ed6b0148659a0283c1b392f7137a78bb"
+    }
+  },
+  "result": {
+    "sdf": {
+      "mask": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/directional_readout/validation/BraTS2021_00591/sdf.nii.gz",
+        "sha256": "34b5a660d1cf2c38a35444fe5f6b87e90f2f1ec67432070c322b9ab556ba3b07"
+      },
+      "edits": [
+        {
+          "head": "WT",
+          "available": 6222,
+          "added": 2562,
+          "removed": 2013,
+          "stopped": false
+        },
+        {
+          "head": "TC",
+          "available": 797,
+          "added": 378,
+          "removed": 388,
+          "stopped": false
+        },
+        {
+          "head": "ET",
+          "available": 400,
+          "added": 377,
+          "removed": 0,
+          "stopped": false
+        }
+      ]
+    },
+    "weak_boundary": {
+      "mask": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/directional_readout/validation/BraTS2021_00591/weak_boundary.nii.gz",
+        "sha256": "6ee34a15e01455eb253cc9014268db094b291faffaef9cdf7cb813b173b90a04"
+      },
+      "edits": [
+        {
+          "head": "WT",
+          "available": 5020,
+          "added": 2447,
+          "removed": 1187,
+          "stopped": false
+        },
+        {
+          "head": "TC",
+          "available": 403,
+          "added": 320,
+          "removed": 0,
+          "stopped": false
+        },
+        {
+          "head": "ET",
+          "available": 400,
+          "added": 363,
+          "removed": 0,
+          "stopped": false
+        }
+      ]
+    }
+  },
+  "gt_used": false
+}

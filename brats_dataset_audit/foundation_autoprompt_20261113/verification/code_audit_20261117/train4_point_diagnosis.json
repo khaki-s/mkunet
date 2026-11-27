@@ -1,0 +1,494 @@
+{
+  "inputs": [
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/verification/real_train4_feedback/dataset.json",
+      "sha256": "150b58f0e3a7603e8b71ed2aa2586ac1ac103e811806f96a930f938cd035a825"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/manifests/train320.json",
+      "sha256": "dfee385f113fd7ee5a99765573c9e83e52d696e2372640ef15b2be8281c0ad98"
+    },
+    {
+      "path": "/data02/chujingyi/data/nnUNet_preprocessed/Dataset137_BraTS2021/splits_final.json",
+      "sha256": "c6d3de7939efe37e2974407f7ef22e756283fa976b7c7045a3ed04e5169dcc28"
+    }
+  ],
+  "train_only": true,
+  "gpu_used": false,
+  "models_trained": false,
+  "summary": {
+    "cases": 4,
+    "points": 20,
+    "correct_points": 7,
+    "best_macro_gain_mean_pp": 0.05658418661914766,
+    "states_above_default_margin_0_1": 0
+  },
+  "slots": {
+    "WT+": {
+      "count": 4,
+      "correct_points": 3,
+      "positive_gain_count": 3,
+      "mean_macro_gain_pp": -0.09957443200983107
+    },
+    "WT-": {
+      "count": 4,
+      "correct_points": 3,
+      "positive_gain_count": 1,
+      "mean_macro_gain_pp": 0.00849789334461093
+    },
+    "TC+": {
+      "count": 4,
+      "correct_points": 0,
+      "positive_gain_count": 0,
+      "mean_macro_gain_pp": -1.1513800285756588
+    },
+    "TC-": {
+      "count": 3,
+      "correct_points": 1,
+      "positive_gain_count": 0,
+      "mean_macro_gain_pp": -0.12343018998702367
+    },
+    "ET+": {
+      "count": 4,
+      "correct_points": 0,
+      "positive_gain_count": 0,
+      "mean_macro_gain_pp": -2.0372230783104897
+    },
+    "ET-": {
+      "count": 1,
+      "correct_points": 0,
+      "positive_gain_count": 0,
+      "mean_macro_gain_pp": -0.00029599133995361626
+    }
+  },
+  "cases": [
+    {
+      "case_id": "BraTS2021_00002",
+      "turn": 0,
+      "best_macro_gain_pp": 0.07824064791202545,
+      "has_candidate_above_default_margin_0_1": false,
+      "points": [
+        {
+          "slot": "WT+",
+          "modality": "T2",
+          "coordinate": [
+            119,
+            79,
+            76
+          ],
+          "gt_label": 1,
+          "annotation_correct": true,
+          "macro_gain_pp": 0.07824064791202545,
+          "region_delta_pp": {
+            "WT": 0.17292582988739014,
+            "TC": 0.0,
+            "ET": 0.0,
+            "ED": 0.21827739477157593,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "WT-",
+          "modality": "T2",
+          "coordinate": [
+            127,
+            48,
+            76
+          ],
+          "gt_label": 0,
+          "annotation_correct": true,
+          "macro_gain_pp": -0.006808020174503326,
+          "region_delta_pp": {
+            "WT": -0.014632130041718483,
+            "TC": 0.0,
+            "ET": 0.0,
+            "ED": -0.01940797083079815,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "TC+",
+          "modality": "T1",
+          "coordinate": [
+            161,
+            103,
+            82
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.9069634675979614,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -0.9777148365974426,
+            "ET": 0.0,
+            "ED": -0.295893132686615,
+            "NCR": -3.261209487915039
+          }
+        },
+        {
+          "slot": "TC-",
+          "modality": "FLAIR",
+          "coordinate": [
+            149,
+            74,
+            82
+          ],
+          "gt_label": 3,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.06326909363269806,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -0.11531602591276169,
+            "ET": -0.17914119362831116,
+            "ED": -0.021888239309191704,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "ET+",
+          "modality": "T2",
+          "coordinate": [
+            156,
+            119,
+            73
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -1.1107569932937622,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -2.122077226638794,
+            "ET": -2.7785985469818115,
+            "ED": -0.6531092524528503,
+            "NCR": 0.0
+          }
+        }
+      ],
+      "gt": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/labelsTr/BraTS2021_00002.nii.gz",
+        "sha256": "45bdb516212007256f24b4a0a3a8822db28b6f8672021b03d1d2d917fb05f61c"
+      }
+    },
+    {
+      "case_id": "BraTS2021_00005",
+      "turn": 0,
+      "best_macro_gain_pp": 0.06903668493032455,
+      "has_candidate_above_default_margin_0_1": false,
+      "points": [
+        {
+          "slot": "WT+",
+          "modality": "T2",
+          "coordinate": [
+            164,
+            136,
+            98
+          ],
+          "gt_label": 1,
+          "annotation_correct": true,
+          "macro_gain_pp": 0.06903668493032455,
+          "region_delta_pp": {
+            "WT": 0.1277833729982376,
+            "TC": 0.0,
+            "ET": 0.0,
+            "ED": 0.21740005910396576,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "WT-",
+          "modality": "T2",
+          "coordinate": [
+            123,
+            183,
+            98
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.017649710178375244,
+          "region_delta_pp": {
+            "WT": -0.03268355876207352,
+            "TC": 0.0,
+            "ET": 0.0,
+            "ED": -0.055564992129802704,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "TC+",
+          "modality": "T1",
+          "coordinate": [
+            140,
+            178,
+            110
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.8078234195709229,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -0.9994873404502869,
+            "ET": 0.0,
+            "ED": -0.7283252477645874,
+            "NCR": -2.3113043308258057
+          }
+        },
+        {
+          "slot": "TC-",
+          "modality": "T2",
+          "coordinate": [
+            154,
+            132,
+            110
+          ],
+          "gt_label": 1,
+          "annotation_correct": true,
+          "macro_gain_pp": -0.021508343517780304,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -0.028338689357042313,
+            "ET": -0.07053789496421814,
+            "ED": -0.008665134198963642,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "ET+",
+          "modality": "FLAIR",
+          "coordinate": [
+            139,
+            123,
+            113
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -1.5243909358978271,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -2.103104829788208,
+            "ET": -3.983506917953491,
+            "ED": -1.5353426933288574,
+            "NCR": 0.0
+          }
+        }
+      ],
+      "gt": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/labelsTr/BraTS2021_00005.nii.gz",
+        "sha256": "ac2da518c522a0075cc4547b0ee3d5e68abb806542128a020c68a9268e534bcb"
+      }
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "turn": 0,
+      "best_macro_gain_pp": 0.001942894421517849,
+      "has_candidate_above_default_margin_0_1": false,
+      "points": [
+        {
+          "slot": "WT+",
+          "modality": "FLAIR",
+          "coordinate": [
+            94,
+            85,
+            69
+          ],
+          "gt_label": 1,
+          "annotation_correct": true,
+          "macro_gain_pp": 0.001942894421517849,
+          "region_delta_pp": {
+            "WT": 0.002945785177871585,
+            "TC": 0.0,
+            "ET": 0.0,
+            "ED": 0.006768687162548304,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "WT-",
+          "modality": "FLAIR",
+          "coordinate": [
+            120,
+            38,
+            69
+          ],
+          "gt_label": 0,
+          "annotation_correct": true,
+          "macro_gain_pp": -0.01866721548140049,
+          "region_delta_pp": {
+            "WT": -0.03525384142994881,
+            "TC": 0.0,
+            "ET": 0.0,
+            "ED": -0.05808223411440849,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "TC+",
+          "modality": "T1ce",
+          "coordinate": [
+            148,
+            71,
+            68
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.14392970502376556,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -0.15466365218162537,
+            "ET": 0.0,
+            "ED": -0.10228373110294342,
+            "NCR": -0.46270111203193665
+          }
+        },
+        {
+          "slot": "TC-",
+          "modality": "T1",
+          "coordinate": [
+            146,
+            75,
+            68
+          ],
+          "gt_label": 3,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.28551313281059265,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -0.39497366547584534,
+            "ET": -0.8080088496208191,
+            "ED": -0.22458308935165405,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "ET+",
+          "modality": "T1ce",
+          "coordinate": [
+            138,
+            49,
+            63
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.17385676503181458,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -0.2459958791732788,
+            "ET": -0.46885859966278076,
+            "ED": -0.15442931652069092,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "ET-",
+          "modality": "T1ce",
+          "coordinate": [
+            124,
+            54,
+            63
+          ],
+          "gt_label": 3,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.00029599133995361626,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": 0.0,
+            "ET": -0.002079837955534458,
+            "ED": 0.0,
+            "NCR": 0.0005998812848702073
+          }
+        }
+      ],
+      "gt": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/labelsTr/BraTS2021_00006.nii.gz",
+        "sha256": "9b912c0acbc4bfdee165a505a5a206de2b45de5fc08978196c08d408b1255431"
+      }
+    },
+    {
+      "case_id": "BraTS2021_00008",
+      "turn": 0,
+      "best_macro_gain_pp": 0.07711651921272278,
+      "has_candidate_above_default_margin_0_1": false,
+      "points": [
+        {
+          "slot": "WT+",
+          "modality": "T2",
+          "coordinate": [
+            63,
+            143,
+            72
+          ],
+          "gt_label": 0,
+          "annotation_correct": false,
+          "macro_gain_pp": -0.5475179553031921,
+          "region_delta_pp": {
+            "WT": -1.3598729372024536,
+            "TC": 0.0,
+            "ET": 0.0,
+            "ED": -1.3777168989181519,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "WT-",
+          "modality": "T1",
+          "coordinate": [
+            55,
+            144,
+            72
+          ],
+          "gt_label": 0,
+          "annotation_correct": true,
+          "macro_gain_pp": 0.07711651921272278,
+          "region_delta_pp": {
+            "WT": 0.1915704905986786,
+            "TC": 0.0,
+            "ET": 0.0,
+            "ED": 0.1940121203660965,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "TC+",
+          "modality": "FLAIR",
+          "coordinate": [
+            66,
+            160,
+            64
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -2.7468035221099854,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -13.26780891418457,
+            "ET": 0.0,
+            "ED": -0.46620920300483704,
+            "NCR": 0.0
+          }
+        },
+        {
+          "slot": "ET+",
+          "modality": "FLAIR",
+          "coordinate": [
+            66,
+            160,
+            64
+          ],
+          "gt_label": 1,
+          "annotation_correct": false,
+          "macro_gain_pp": -5.339887619018555,
+          "region_delta_pp": {
+            "WT": 0.0,
+            "TC": -13.26780891418457,
+            "ET": -12.965421676635742,
+            "ED": -0.46620920300483704,
+            "NCR": 0.0
+          }
+        }
+      ],
+      "gt": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/labelsTr/BraTS2021_00008.nii.gz",
+        "sha256": "c08c8670982356c46304e24389fdfe6359bd9e4d1ba9dffaa89aff793797dc18"
+      }
+    }
+  ]
+}

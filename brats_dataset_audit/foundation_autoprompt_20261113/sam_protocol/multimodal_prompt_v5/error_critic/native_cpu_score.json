@@ -1,0 +1,654 @@
+{
+  "schema": "sam_signed_error_critic_train_ablation_v1",
+  "split": "training patients excluded from critic fitting",
+  "n_cases": 12,
+  "model": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/multimodal_prompt_v5/error_critic/critic.joblib",
+    "sha256": "cf5b857f8a38ccd9330af51b433ed90cc8b5ccd7c68d843e32c1dd128a4d4b8e"
+  },
+  "mean": {
+    "critic_mask_gain_pp": -0.0380720528028012,
+    "actual_192_gain_pp": -0.7128826275660956,
+    "actual_192_gated_gain_pp": -0.000650287289133189
+  },
+  "proposal_only": false,
+  "execution_device": "cpu",
+  "per_case": [
+    {
+      "case_id": "BraTS2021_00002",
+      "prompts": [
+        {
+          "point": [
+            119,
+            75,
+            93
+          ],
+          "box": [
+            [
+              116,
+              123
+            ],
+            [
+              72,
+              79
+            ],
+            [
+              93,
+              94
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 285,
+          "span_slices": 18,
+          "appearance_distance": 0.20790378749370575
+        },
+        {
+          "point": [
+            105,
+            104,
+            66
+          ],
+          "box": [
+            [
+              104,
+              107
+            ],
+            [
+              102,
+              106
+            ],
+            [
+              66,
+              67
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 40,
+          "span_slices": 4,
+          "appearance_distance": 0.47766321897506714
+        }
+      ],
+      "point_is_error": [
+        false,
+        true
+      ],
+      "baseline_WT_pct": 90.69604980809855,
+      "critic_mask_gain_pp": -0.03700652412291561,
+      "actual_192_gain_pp": -0.3535805932677647,
+      "actual_192_gated_gain_pp": 0.0015792832155483438
+    },
+    {
+      "case_id": "BraTS2021_00018",
+      "prompts": [
+        {
+          "point": [
+            140,
+            170,
+            100
+          ],
+          "box": [
+            [
+              138,
+              143
+            ],
+            [
+              169,
+              173
+            ],
+            [
+              100,
+              101
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 89,
+          "span_slices": 13,
+          "appearance_distance": 0.5953678488731384
+        },
+        null
+      ],
+      "point_is_error": [
+        true,
+        null
+      ],
+      "baseline_WT_pct": 97.17559058845808,
+      "critic_mask_gain_pp": -0.00075958734088033,
+      "actual_192_gain_pp": 0.0,
+      "actual_192_gated_gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00044",
+      "prompts": [
+        null,
+        null
+      ],
+      "point_is_error": [
+        null,
+        null
+      ],
+      "baseline_WT_pct": 97.62393314895769,
+      "critic_mask_gain_pp": -0.00042403263158519167,
+      "actual_192_gain_pp": 0.0,
+      "actual_192_gated_gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00063",
+      "prompts": [
+        {
+          "point": [
+            106,
+            135,
+            98
+          ],
+          "box": [
+            [
+              103,
+              109
+            ],
+            [
+              129,
+              141
+            ],
+            [
+              98,
+              99
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 52,
+          "span_slices": 5,
+          "appearance_distance": 0.3453689217567444
+        },
+        {
+          "point": [
+            101,
+            122,
+            117
+          ],
+          "box": [
+            [
+              99,
+              103
+            ],
+            [
+              121,
+              124
+            ],
+            [
+              117,
+              118
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 8,
+          "span_slices": 5,
+          "appearance_distance": 0.7653061151504517
+        }
+      ],
+      "point_is_error": [
+        true,
+        false
+      ],
+      "baseline_WT_pct": 90.92215568862275,
+      "critic_mask_gain_pp": -0.0170245796411308,
+      "actual_192_gain_pp": -2.326508085124729,
+      "actual_192_gated_gain_pp": -0.1792736116073712
+    },
+    {
+      "case_id": "BraTS2021_00088",
+      "prompts": [
+        {
+          "point": [
+            107,
+            171,
+            103
+          ],
+          "box": [
+            [
+              105,
+              111
+            ],
+            [
+              169,
+              174
+            ],
+            [
+              103,
+              104
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 39,
+          "span_slices": 5,
+          "appearance_distance": 0.5655737519264221
+        },
+        {
+          "point": [
+            130,
+            146,
+            78
+          ],
+          "box": [
+            [
+              129,
+              135
+            ],
+            [
+              142,
+              149
+            ],
+            [
+              78,
+              79
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 32,
+          "span_slices": 5,
+          "appearance_distance": 0.5806010961532593
+        }
+      ],
+      "point_is_error": [
+        true,
+        true
+      ],
+      "baseline_WT_pct": 96.8739200611474,
+      "critic_mask_gain_pp": 0.06191135479795662,
+      "actual_192_gain_pp": -1.8228674537655678,
+      "actual_192_gated_gain_pp": 0.008729970977654489
+    },
+    {
+      "case_id": "BraTS2021_00115",
+      "prompts": [
+        {
+          "point": [
+            94,
+            184,
+            109
+          ],
+          "box": [
+            [
+              93,
+              96
+            ],
+            [
+              180,
+              186
+            ],
+            [
+              109,
+              110
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 14,
+          "span_slices": 5,
+          "appearance_distance": 0.7122302055358887
+        },
+        {
+          "point": [
+            102,
+            164,
+            80
+          ],
+          "box": [
+            [
+              101,
+              104
+            ],
+            [
+              162,
+              171
+            ],
+            [
+              80,
+              81
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 25,
+          "span_slices": 4,
+          "appearance_distance": 1.3165467977523804
+        }
+      ],
+      "point_is_error": [
+        false,
+        true
+      ],
+      "baseline_WT_pct": 97.53129000765809,
+      "critic_mask_gain_pp": 0.0072974572623962786,
+      "actual_192_gain_pp": -0.9367634718097406,
+      "actual_192_gated_gain_pp": 0.0020522988863120872
+    },
+    {
+      "case_id": "BraTS2021_00130",
+      "prompts": [
+        {
+          "point": [
+            104,
+            148,
+            81
+          ],
+          "box": [
+            [
+              102,
+              106
+            ],
+            [
+              147,
+              151
+            ],
+            [
+              81,
+              82
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 33,
+          "span_slices": 15,
+          "appearance_distance": 0.658730149269104
+        },
+        {
+          "point": [
+            57,
+            155,
+            74
+          ],
+          "box": [
+            [
+              56,
+              59
+            ],
+            [
+              154,
+              157
+            ],
+            [
+              74,
+              75
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 35,
+          "span_slices": 13,
+          "appearance_distance": 1.6904761791229248
+        }
+      ],
+      "point_is_error": [
+        false,
+        false
+      ],
+      "baseline_WT_pct": 95.97389628649961,
+      "critic_mask_gain_pp": 0.006071996615318653,
+      "actual_192_gain_pp": -0.9004687820789457,
+      "actual_192_gated_gain_pp": 0.04771044688587267
+    },
+    {
+      "case_id": "BraTS2021_00146",
+      "prompts": [
+        {
+          "point": [
+            105,
+            115,
+            98
+          ],
+          "box": [
+            [
+              104,
+              109
+            ],
+            [
+              113,
+              118
+            ],
+            [
+              98,
+              99
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 11,
+          "span_slices": 3,
+          "appearance_distance": 0.1689189225435257
+        },
+        {
+          "point": [
+            107,
+            84,
+            87
+          ],
+          "box": [
+            [
+              104,
+              110
+            ],
+            [
+              82,
+              86
+            ],
+            [
+              87,
+              88
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 20,
+          "span_slices": 7,
+          "appearance_distance": 0.07094594836235046
+        }
+      ],
+      "point_is_error": [
+        false,
+        false
+      ],
+      "baseline_WT_pct": 94.65924208245916,
+      "critic_mask_gain_pp": 0.03553950605497391,
+      "actual_192_gain_pp": -0.2346164442817269,
+      "actual_192_gated_gain_pp": 0.10087556583989965
+    },
+    {
+      "case_id": "BraTS2021_00155",
+      "prompts": [
+        {
+          "point": [
+            119,
+            125,
+            56
+          ],
+          "box": [
+            [
+              117,
+              121
+            ],
+            [
+              124,
+              127
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 15,
+          "span_slices": 6,
+          "appearance_distance": 0.5043478012084961
+        },
+        null
+      ],
+      "point_is_error": [
+        true,
+        null
+      ],
+      "baseline_WT_pct": 91.52816822219724,
+      "critic_mask_gain_pp": 0.0,
+      "actual_192_gain_pp": 0.0,
+      "actual_192_gated_gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00170",
+      "prompts": [
+        {
+          "point": [
+            120,
+            126,
+            122
+          ],
+          "box": [
+            [
+              119,
+              122
+            ],
+            [
+              125,
+              131
+            ],
+            [
+              122,
+              123
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 22,
+          "span_slices": 9,
+          "appearance_distance": 0.20522388815879822
+        },
+        null
+      ],
+      "point_is_error": [
+        false,
+        null
+      ],
+      "baseline_WT_pct": 97.1444319603146,
+      "critic_mask_gain_pp": 0.0,
+      "actual_192_gain_pp": 0.0,
+      "actual_192_gated_gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00193",
+      "prompts": [
+        {
+          "point": [
+            98,
+            140,
+            28
+          ],
+          "box": [
+            [
+              96,
+              103
+            ],
+            [
+              137,
+              157
+            ],
+            [
+              28,
+              29
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 216,
+          "span_slices": 8,
+          "appearance_distance": 0.7425742745399475
+        },
+        {
+          "point": [
+            117,
+            124,
+            74
+          ],
+          "box": [
+            [
+              114,
+              119
+            ],
+            [
+              121,
+              127
+            ],
+            [
+              74,
+              75
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 8,
+          "span_slices": 1,
+          "appearance_distance": 1.52970290184021
+        }
+      ],
+      "point_is_error": [
+        false,
+        true
+      ],
+      "baseline_WT_pct": 97.16683259849239,
+      "critic_mask_gain_pp": -0.5037887391508065,
+      "actual_192_gain_pp": -0.8290160399335775,
+      "actual_192_gated_gain_pp": 0.00691037853627563
+    },
+    {
+      "case_id": "BraTS2021_00211",
+      "prompts": [
+        {
+          "point": [
+            136,
+            126,
+            92
+          ],
+          "box": [
+            [
+              134,
+              139
+            ],
+            [
+              124,
+              131
+            ],
+            [
+              92,
+              93
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 70,
+          "span_slices": 9,
+          "appearance_distance": 0.7971698045730591
+        },
+        {
+          "point": [
+            132,
+            141,
+            80
+          ],
+          "box": [
+            [
+              130,
+              134
+            ],
+            [
+              140,
+              143
+            ],
+            [
+              80,
+              81
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 8,
+          "span_slices": 4,
+          "appearance_distance": 2.212264060974121
+        }
+      ],
+      "point_is_error": [
+        false,
+        true
+      ],
+      "baseline_WT_pct": 98.61141641486869,
+      "critic_mask_gain_pp": -0.008681485476941475,
+      "actual_192_gain_pp": -1.1507706605310943,
+      "actual_192_gated_gain_pp": 0.00361221979621007
+    }
+  ]
+}

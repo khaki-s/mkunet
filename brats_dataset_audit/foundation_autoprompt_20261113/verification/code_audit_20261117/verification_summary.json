@@ -1,0 +1,103 @@
+{
+  "date_client": "2026-11-17",
+  "tests": {
+    "foundation": {
+      "tests": 11,
+      "seconds": 6.019,
+      "passed": true,
+      "log": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/verification/code_audit_20261117/tests_foundation.log"
+    },
+    "local_backend": {
+      "tests": 9,
+      "seconds": 0.691,
+      "passed": true,
+      "log": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/verification/code_audit_20261117/tests_local_backend.log"
+    },
+    "sam3": {
+      "tests": 5,
+      "seconds": 0.455,
+      "passed": true,
+      "log": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/verification/code_audit_20261117/tests_sam3.log"
+    }
+  },
+  "total_cpu_tests": 25,
+  "actual_nninteractive_checkpoint_loaded_on_cpu_and_gpu": true,
+  "serial_vs_cached_separate_head_training_parameters_identical_cpu_fixture": true,
+  "new_gpu_inference_and_training_executed": true,
+  "gpu_access": "sandbox cannot see GPU; approved execution outside sandbox sees 6 V100 cards",
+  "initialization_oom_reproduced_before_fix": true,
+  "final_dense_train4_and_point_train4_completed_without_oom": true,
+  "three_heads_trained_30_epochs_on_gpus": [
+    1,
+    2,
+    5
+  ],
+  "final_source_contracts_match_saved_dense_and_point_runs": true,
+  "validation_cases_used": 0,
+  "test_cases_used": 0,
+  "real_patient_validation_dice_improvement_verified": false,
+  "train4_fusion_gain_pp": {
+    "WT": 0.6054731643495614,
+    "TC": 0.015145996570307574,
+    "ET": 0.017998799613707206,
+    "ED": 0.7866765851807536,
+    "NCR": -0.017696189452724553
+  },
+  "python_syntax_passed": true,
+  "documented_bash_syntax_passed": true,
+  "original_feedback_dataset_sha256": "150b58f0e3a7603e8b71ed2aa2586ac1ac103e811806f96a930f938cd035a825",
+  "edited_code_files": [
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/backends.py",
+      "sha256": "8bab20b0ee539deb408412f58d70f87fe2e47930220024c5e7ac60a843fd9231"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/inference_runtime.py",
+      "sha256": "b915d3af59e20dc13545463671590da1a8507102500df712c7e789d513fa8cfe"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/common.py",
+      "sha256": "3222edf886b597de3d36692054e16f305749d2ecde5e91d45765864ba8b0cb68"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/cli.py",
+      "sha256": "78acee5343816ab8e96ed705f689866f3226bfbc193b7b8801c8942e300543f5"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/pipeline.py",
+      "sha256": "0b224d7462c277924ab20e6c623c51e6a39a014d46a9ced9b888bb26ab781776"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/sam3_candidates.py",
+      "sha256": "12e1d5344b3c89f5032fedc39ec3fb72a3a7be5c9fb2df8ef85900741c5b3879"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/atlas_pipeline.py",
+      "sha256": "10181b79105f1c3ebe48caca6020e9b329231a034c4179f76994c3c47e480dc1"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/atlas_adapter.py",
+      "sha256": "5208e49a972b09c18cf8526ca7945037d1462a24d2138787f7aed7c88ba0095c"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/parallel.py",
+      "sha256": "d10ee7abe9439bb2717ec6968ff4db6506c7e4296b53c6177cf25e2badce9b0f"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interactive/test_foundation_runtime.py",
+      "sha256": "c54e2e523803f2454a596d4809d6ae56ad8a7f3a948717707b3d3b8affb7ae6e"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interactive/test_foundation_prompt.py",
+      "sha256": "3cc0006410295bc954452ac0efaf2380f8b739e9f940b4d2266530cd818fbf55"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interactive/test_foundation_atlas.py",
+      "sha256": "7a8344daf5882e84d56caee74fa2ec7ae8aa2194a3ca547328132872d1837095"
+    },
+    {
+      "path": "/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interactive/test_sam3_candidates.py",
+      "sha256": "dcd742575bbb2be4af2f4aeb2e6c34746612881f30304c3d702f2b9414d635a1"
+    }
+  ]
+}

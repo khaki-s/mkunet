@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "device": "cuda",
+  "torch": "2.0.1+cu118",
+  "full_patch": {
+    "patch": [
+      128,
+      160,
+      112
+    ],
+    "batch_size": 2,
+    "modalities": "all four",
+    "amp": true,
+    "deterministic": true,
+    "losses": {
+      "main": 0.4371514916419983,
+      "expert_mean": 0.2621404230594635,
+      "expert_losses": [
+        0.2796323895454407,
+        0.17294713854789734,
+        0.325877845287323,
+        0.2701043486595154
+      ],
+      "fusion": 0.22605374455451965,
+      "mix": 1.273668885231018,
+      "mix_losses": [
+        1.3333234786987305,
+        1.2423629760742188,
+        1.2453200817108154
+      ],
+      "mix_coefficient": 0.10000000149011612
+    },
+    "peak_allocated_GiB": 6.702985763549805,
+    "peak_reserved_GiB": 10.408203125,
+    "seconds": 1.891510497778654,
+    "real_checkpoint_migration": {
+      "source_sha256": "ebd8cccd039c8c9e2aad805dd50be1d7c2daa35a9d47e7a4d7c88f5cee2576c0",
+      "max_abs_output_difference": 0.0
+    },
+    "real_single_file": {
+      "input": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00537_0002.nii.gz",
+      "output": "/data02/chujingyi/brats_dataset_audit/agent_full_patch_20260923/real_single_file/real_single_T2_check.nii.gz",
+      "geometry_preserved": true,
+      "modality_mask": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "tta_axes": [
+        0
+      ],
+      "n_window_tta_forwards": 16,
+      "purpose": "technical smoke check, not missing-modality-trained result"
+    }
+  }
+}

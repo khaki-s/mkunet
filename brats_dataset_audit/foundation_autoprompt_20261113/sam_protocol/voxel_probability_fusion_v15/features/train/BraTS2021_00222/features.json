@@ -1,0 +1,87 @@
+{
+  "binding": {
+    "row": {
+      "case_id": "BraTS2021_00222",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00222_0000.nii.gz",
+          "sha256": "942616b47bf4452a182fe51d4e5c82ec4ea4a294933d8d0a022a8f8753aa1126"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00222_0001.nii.gz",
+          "sha256": "f5974e09f07263c748a0e364d3a359c45dac740fae67e70d6fe635b0bffdd67a"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00222_0002.nii.gz",
+          "sha256": "1396463c31632c60648d4e88925ceb8f550ca13006e3539b16482f0ba9305b61"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00222_0003.nii.gz",
+          "sha256": "83aa67aaacd66ffc57fd540d6044d44c50e11a0d74c88be0fbeb3c283f9602f8"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/shared/train320_initial_001/BraTS2021_00222.nii.gz",
+        "sha256": "33596fafd184c90db17e9a3f777afb47e27b2aa2eba9c48ebea27a65c4168cda"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gt": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/labelsTr/BraTS2021_00222.nii.gz",
+        "sha256": "c668d72d7784fb5e0d5e648a415287f8bf5a5e6697cc47b2075e50edee42f054"
+      },
+      "mask_code": 15
+    },
+    "code": {
+      "path": "/data02/chujingyi/nnUNet/nnunetv2/utilities/brats2021_audit_v2/interactive/foundation_prompt_v2/sam_protocol/probability_features.py",
+      "sha256": "e1516f170f87ac7d0bcf811342b22c1eec47bd1d537180b869af7803a3ba1ee4"
+    },
+    "volume": {
+      "path": "/tmp/brats-v12-native-cases.bckHvL/train/BraTS2021_00222/volume.json",
+      "sha256": "e77863f0cc41b6b42c9fc1e18b59a450c766b77314b948fac7cfedae60de1538"
+    },
+    "probability_receipts": {
+      "baseline": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/voxel_probability_fusion_v15/probabilities/baseline/train/predictions/mask_15/BraTS2021_00222.json",
+        "sha256": "d1ff28a74a395474add1acfe4d1b0d840a0bb41f3504de74572f87d2f0dfc75c"
+      },
+      "audit": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/voxel_probability_fusion_v15/probabilities/audit/train/BraTS2021_00222.json",
+        "sha256": "1a21a09ec7383b825861cbc6bcfec864f0109b34e851aa444acfd74afa443551"
+      },
+      "moe": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/voxel_probability_fusion_v15/probabilities/moe/train/BraTS2021_00222.json",
+        "sha256": "f7414d5b25d5ed05e919ee3b10a888ede33b50d32a1aab90bad6af152362064f"
+      }
+    },
+    "candidate_receipts": {
+      "dense": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/cross_modality_support_v11/train100_val25/dense/BraTS2021_00222/sam.json",
+        "sha256": "4fff1b67d6bb9115f61bee82efad78bf632ed5cf2e19efc576296b0e835bc026"
+      },
+      "responses": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/cross_modality_support_v11/train100_val25/responses/BraTS2021_00222/responses.json",
+        "sha256": "714b68a437d6311f158c78e91fe4ca63cbef437f9842ac2a4c4418576458c656"
+      },
+      "features": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/cross_modality_support_v11/train100_val25/features/BraTS2021_00222/features.json",
+        "sha256": "2234061b6f1dd86b9bcb3fc8eff390ace1ab8d9024ba2cdfc4e28fb99042765b"
+      }
+    }
+  },
+  "arrays": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/voxel_probability_fusion_v15/features/train/BraTS2021_00222/features.npz",
+    "sha256": "5022b245b6effe6f82e6601306660b36580e0cdeef4d656f5bf004e813048e7d"
+  },
+  "labeled": true,
+  "rerun_baseline_disagreement": 0,
+  "native_shape": [
+    240,
+    240,
+    155
+  ]
+}

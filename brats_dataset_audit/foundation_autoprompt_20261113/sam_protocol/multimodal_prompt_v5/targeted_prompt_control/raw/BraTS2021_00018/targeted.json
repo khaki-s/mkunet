@@ -1,0 +1,50 @@
+{
+  "binding": {
+    "schema": "targeted_wt_background_ablation_v1",
+    "rows": {
+      "case_id": "BraTS2021_00018",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00018_0000.nii.gz",
+          "sha256": "eea76480f7913ea77520f47dc92d858e2fd715e25da119f90ca652a5c7ba122b"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00018_0001.nii.gz",
+          "sha256": "f0998db9ca4d9908df011ce7b01e88baf68cc867d1e6d809ae8baf6a00422a3b"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00018_0002.nii.gz",
+          "sha256": "906ffcf9babb192cebc941fb49049a2b89489349f5c6c4c13302f386142c35ee"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00018_0003.nii.gz",
+          "sha256": "b02a4c6bcc4721cecbdb91be4b1fe6e9a506dcc3cc7dc4f4ef4bda1e15d548ba"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/shared/train320_initial_001/BraTS2021_00018.nii.gz",
+        "sha256": "b311d1208b13e0d89ceae9b73743e20f1bbc4b31cab6fd42458f533c1b07d5a9"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mask_code": 15
+    },
+    "previous_sam": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_v1/dense/BraTS2021_00018/sam.npz",
+      "sha256": "fe3224fd1d5977aa3e77704a424a55c1b9d27d81895d455b0bb1457d16b92b4c"
+    },
+    "code": "be3daf13f340013b22985a1a518dedf55b000beb108a5d3c4baab088d7e6ad47",
+    "point_box": "same original FLAIR; add background points"
+  },
+  "gt_used": false,
+  "arrays": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/multimodal_prompt_v5/targeted_prompt_control/raw/BraTS2021_00018/targeted.npz",
+    "sha256": "6ce1313d33181f5d030281ba770e872be3d1cb9e41906a6f5486700a12d26950"
+  },
+  "changed_slices": 38,
+  "negative_points": 89
+}

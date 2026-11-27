@@ -1,0 +1,267 @@
+{
+  "records": [
+    {
+      "case_id": "BraTS2021_00012",
+      "step": 0,
+      "native_shape": [
+        240,
+        240,
+        155
+      ],
+      "affine": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          239.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mri_grid": "BraTS2021_00012/mri_grid.npy",
+      "state": "BraTS2021_00012/state_00.npz",
+      "mri_identity": {
+        "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/runs/quick_point_e10_r1_09bfbee739/teacher/train320/BraTS2021_00012/mri_grid.npy",
+        "sha256": "714d67fe8c6803c163990086b0dce8614321cfe3ccdde8ac2614e86c6963c5ec"
+      },
+      "state_identity": {
+        "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/runs/quick_point_e10_r1_09bfbee739/teacher/train320/BraTS2021_00012/state_00.npz",
+        "sha256": "ac00ffe0efc7fa03e3df0dcf5d75d302f3cfd8008551a5a7264a4979b0c9971c"
+      },
+      "native_pre_state": "BraTS2021_00012/state_00.nii.gz",
+      "history": [],
+      "teacher_prompt": {
+        "kind": "point",
+        "head": "TC",
+        "positive": true,
+        "operation": "include",
+        "anchor": [
+          113,
+          118,
+          91
+        ],
+        "voxel": [
+          113,
+          118,
+          91
+        ]
+      },
+      "teacher_provenance": {
+        "kind": "point",
+        "requested_target": "joint",
+        "source_target": "NCR",
+        "error_kind": "FN",
+        "error_component_voxels": 73354,
+        "anchor": [
+          113,
+          118,
+          91
+        ],
+        "pred_class": 1,
+        "gt_class": 2,
+        "head": "TC",
+        "positive": true,
+        "operation": "include",
+        "transition": "ED->NCR",
+        "prompt_protocol": "gt_oracle_hierarchical_transition_v1",
+        "voxel": [
+          113,
+          118,
+          91
+        ]
+      },
+      "actual_response": {
+        "before": {
+          "WT": {
+            "dice": 0.9816440602455195,
+            "tp": 262204,
+            "fp": 8201,
+            "fn": 1605,
+            "n_ref": 263809,
+            "n_pred": 270405,
+            "fp_mm3": 8201.0,
+            "fn_mm3": 1605.0
+          },
+          "TC": {
+            "dice": 0.8613862608996369,
+            "tp": 139486,
+            "fp": 12431,
+            "fn": 32461,
+            "n_ref": 171947,
+            "n_pred": 151917,
+            "fp_mm3": 12431.0,
+            "fn_mm3": 32461.0
+          },
+          "ET": {
+            "dice": 0.008355154010673809,
+            "tp": 209,
+            "fp": 49596,
+            "fn": 15,
+            "n_ref": 224,
+            "n_pred": 49805,
+            "fp_mm3": 49596.0,
+            "fn_mm3": 15.0
+          },
+          "ED": {
+            "dice": 0.7660565723793678,
+            "tp": 80570,
+            "fp": 37918,
+            "fn": 11292,
+            "n_ref": 91862,
+            "n_pred": 118488,
+            "fp_mm3": 37918.0,
+            "fn_mm3": 11292.0
+          },
+          "NCR": {
+            "dice": 0.7126700385268501,
+            "tp": 97577,
+            "fp": 4535,
+            "fn": 74146,
+            "n_ref": 171723,
+            "n_pred": 102112,
+            "fp_mm3": 4535.0,
+            "fn_mm3": 74146.0
+          }
+        },
+        "after": {
+          "WT": {
+            "dice": 0.9816440602455195,
+            "tp": 262204,
+            "fp": 8201,
+            "fn": 1605,
+            "n_ref": 263809,
+            "n_pred": 270405,
+            "fp_mm3": 8201.0,
+            "fn_mm3": 1605.0
+          },
+          "TC": {
+            "dice": 0.8684565817735501,
+            "tp": 141515,
+            "fp": 12438,
+            "fn": 30432,
+            "n_ref": 171947,
+            "n_pred": 153953,
+            "fp_mm3": 12438.0,
+            "fn_mm3": 30432.0
+          },
+          "ET": {
+            "dice": 0.008355154010673809,
+            "tp": 209,
+            "fp": 49596,
+            "fn": 15,
+            "n_ref": 224,
+            "n_pred": 49805,
+            "fp_mm3": 49596.0,
+            "fn_mm3": 15.0
+          },
+          "ED": {
+            "dice": 0.7735053812993846,
+            "tp": 80566,
+            "fp": 35886,
+            "fn": 11296,
+            "n_ref": 91862,
+            "n_pred": 116452,
+            "fp_mm3": 35886.0,
+            "fn_mm3": 11296.0
+          },
+          "NCR": {
+            "dice": 0.722120121361071,
+            "tp": 99606,
+            "fp": 4542,
+            "fn": 72117,
+            "n_ref": 171723,
+            "n_pred": 104148,
+            "fp_mm3": 4542.0,
+            "fn_mm3": 72117.0
+          }
+        },
+        "delta_dice": {
+          "WT": 0.0,
+          "TC": 0.007070320873913238,
+          "ET": 0.0,
+          "ED": 0.0074488089200168695,
+          "NCR": 0.009450082834220885
+        },
+        "elapsed_seconds": 3.4518825999693945,
+        "backend_record": {
+          "round": 1,
+          "action": {
+            "target": "TC",
+            "operation": "include",
+            "roi_id": "roi_1",
+            "positive_point_ids": [
+              "prompt_1"
+            ],
+            "negative_point_ids": [],
+            "replacement_class": null,
+            "box_prompt": false,
+            "box_id": null
+          },
+          "roi": {
+            "start": [
+              65,
+              70,
+              43
+            ],
+            "stop": [
+              161,
+              166,
+              139
+            ]
+          },
+          "elapsed_seconds": 1.4585833930177614,
+          "changed_voxels": 2036,
+          "confirmed_region_voxels": 1,
+          "prompt_satisfaction_before_constraints": 1.0,
+          "prompt_satisfaction_after_constraints": 1.0,
+          "hard_click_constraints": false,
+          "backend": "SpatiallyConstrainedNNInteractiveBackend",
+          "learned_corrector_checkpoint": false,
+          "prompt_source": "automatic_not_human_confirmed"
+        },
+        "gt_used_for_scoring_only": true,
+        "accepted_regardless_of_gt_gain": true
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/runs/quick_point_e10_r1_09bfbee739/teacher/train320/BraTS2021_00012/mri_grid.npy",
+      "sha256": "714d67fe8c6803c163990086b0dce8614321cfe3ccdde8ac2614e86c6963c5ec"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/runs/quick_point_e10_r1_09bfbee739/teacher/train320/BraTS2021_00012/final_teacher_mask.nii.gz",
+      "sha256": "3bdfb50b5ec8ceffa093d68245ce3eec36f90f3fcc5bbf0a88c965a618e01f7d"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/runs/quick_point_e10_r1_09bfbee739/teacher/train320/BraTS2021_00012/state_00.npz",
+      "sha256": "ac00ffe0efc7fa03e3df0dcf5d75d302f3cfd8008551a5a7264a4979b0c9971c"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/runs/quick_point_e10_r1_09bfbee739/teacher/train320/BraTS2021_00012/state_00.nii.gz",
+      "sha256": "d166a4b9e2d838de62580dc9c345ec6fef5e665e27f8c0d998869be66f2676c2"
+    }
+  ]
+}

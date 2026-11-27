@@ -1,0 +1,121 @@
+{
+  "binding": {
+    "row": {
+      "case_id": "BraTS2021_00529",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00529_0000.nii.gz",
+          "sha256": "ccb9ba135e84574a884f7c3c3d8be9dd5e121dba4d43f00ac742a298723950c3"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00529_0001.nii.gz",
+          "sha256": "40c48106e66b3b6716b655e172940d4c4244a9b8afc0714763d5862f0c302494"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00529_0002.nii.gz",
+          "sha256": "af310dcd812d57333036fc49e31341db69d824320d51e7c8a18f4c856c044eb9"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00529_0003.nii.gz",
+          "sha256": "52266632b2c3ecbd0899a736a410f68eb02857020c693702a5dfa5d0696de0fa"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/interactive_val80_protocol_20261105/legacy_best_val80_mask15/predictions/mask_15/BraTS2021_00529.nii.gz",
+        "sha256": "663524fa54565d0334aea8a41bf441a12906c8b4191e504f7ce4473a8fc2266d"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mask_code": 15
+    },
+    "models": [
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_boundary_v3/models/WT.shape.pth",
+        "sha256": "1071c32871c92764a8dbcc4f6828fcd4401207c27ef3bf16c014f33640978119"
+      },
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_boundary_v3/models/TC.shape.pth",
+        "sha256": "88848d1df9d9e747527dc0d2a7a6512adf89a9c733a9f929accd8945111716cb"
+      },
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_boundary_v3/models/ET.shape.pth",
+        "sha256": "4e8ba07e9deff1551797ef1630b1b0608247f96a8795c37bb2b6772e538f1a14"
+      }
+    ],
+    "selected": "shape_prompt",
+    "variants": [
+      "shape_prompt"
+    ],
+    "sam": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_spatial_v2/dense/BraTS2021_00529/sam.npz",
+      "sha256": "52c0ef14192ace0d928ff2cdfe004e8472013c7c7cbcf3afd7e85ecd4a102376"
+    },
+    "responses": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_spatial_v2/responses/BraTS2021_00529/responses.npz",
+      "sha256": "c5cc7dbe5d2a29219a0cb35cac2de497f0f2682af3b3035f503dd57d02228a02"
+    }
+  },
+  "gt_used": false,
+  "result": {
+    "shape_prompt": {
+      "mask": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_boundary_v3/predictions/BraTS2021_00529/shape_prompt.nii.gz",
+        "sha256": "9c6b2bab10b512c8e6f05805ca1ad4a6c23e2720a912e673c678f095a474312a"
+      },
+      "edits": [
+        {
+          "head": "WT",
+          "prompts": [
+            {
+              "point": [
+                169,
+                177,
+                81
+              ],
+              "box": [
+                [
+                  167,
+                  172
+                ],
+                [
+                  175,
+                  180
+                ],
+                [
+                  81,
+                  82
+                ]
+              ],
+              "positive": true,
+              "component_voxels": 21,
+              "span_slices": 5,
+              "appearance_distance": 0.13198572397232056
+            }
+          ],
+          "added": 788,
+          "removed": 0
+        },
+        {
+          "head": "TC",
+          "prompts": [],
+          "added": 0,
+          "removed": 0
+        },
+        {
+          "head": "ET",
+          "prompts": [],
+          "added": 0,
+          "removed": 0
+        }
+      ],
+      "verified_wt_support": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_boundary_v3/predictions/BraTS2021_00529/verified_wt_support.npy",
+        "sha256": "bb3b95078200b6450834b4fd53c412ad6ed3dd0aef42c2d235266c4f57d6c741"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "sam3_decoder_official_cpu_parity_v1",
+  "case_id": "BraTS2021_00002",
+  "slice": 35,
+  "device": "cpu",
+  "gpu_used": false,
+  "gt_read": false,
+  "test100_used": false,
+  "source_feature_cache": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_domain_20261117/verification/pilot4_train_cache_snapshot.json",
+  "same_native_prompt": true,
+  "native_shape": [
+    240,
+    240
+  ],
+  "encoder_resolution": 1008,
+  "official_dynamic_multimask_disabled": true,
+  "official_morphology_disabled_for_logit_parity": true,
+  "initial_weights_max_abs": 0.0,
+  "logit_mae": 6.542868504766375e-06,
+  "logit_max_abs": 3.337860107421875e-05,
+  "binary_agreement": 1.0,
+  "binary_disagreement_voxels": 0,
+  "passed": true,
+  "seconds": 6.287232463015243,
+  "reference_class": "official SAM3InteractiveImagePredictor.predict + heads built by official Sam3TrackerBase._build_sam_heads",
+  "scope": "Checks direct decoder/coordinates versus official API on identical real SAM feature tensors. Does not independently re-encode image or measure AMP parity; full-image CPU builder has a hardcoded CUDA position cache.",
+  "gpu3_review": "GPU3 launch rejected due to existing heavy GPU3 use; this CPU audit leaves all GPU jobs untouched."
+}

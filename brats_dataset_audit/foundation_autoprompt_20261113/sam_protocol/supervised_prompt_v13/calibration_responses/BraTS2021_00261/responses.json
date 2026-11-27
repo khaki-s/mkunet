@@ -1,0 +1,83 @@
+{
+  "row": {
+    "case_id": "BraTS2021_00261",
+    "modalities": {
+      "T1": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00261_0000.nii.gz",
+        "sha256": "50ad67969f13ad7d0c58b7a9fd9f6a0e096a109fedb0d7e1ddf4047c6d09cbbb"
+      },
+      "T1ce": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00261_0001.nii.gz",
+        "sha256": "3be08f331128b50d42eb380633c424660113795a58ed857fc3bab27cee118c07"
+      },
+      "T2": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00261_0002.nii.gz",
+        "sha256": "959bcf111f9d2c7cfe0118895c9e89349563bdb8daf5a43052de5033f4dd38d4"
+      },
+      "FLAIR": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00261_0003.nii.gz",
+        "sha256": "52cdd8f63ce6afdf8260fe4801c4fbbfb6162d940711d186db7f26f77b8bb986"
+      }
+    },
+    "prediction": {
+      "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/shared/train320_initial_001/BraTS2021_00261.nii.gz",
+      "sha256": "4bc32b3b174db44b2fd27eba3dd2209c9663efb92ce1e97b43ef4357277edf06"
+    },
+    "availability": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "mask_code": 15
+  },
+  "executor": {
+    "code": "01e534d8943a1da2f3aeca12e243903df78bee2d73718ddb41db72d84d47a752",
+    "nninteractive_model": [
+      {
+        "path": "/data02/chujingyi/model/nnInteractive/nnInteractive_v1.0/plans.json",
+        "sha256": "64a30a430438302a692a3edadd345a207b3428bea2e5cdc125298757da21f4d4"
+      },
+      {
+        "path": "/data02/chujingyi/model/nnInteractive/nnInteractive_v1.0/dataset.json",
+        "sha256": "e090394ac539b2823b2135173658190245c462cb042d3442487e4829f08252c4"
+      },
+      {
+        "path": "/data02/chujingyi/model/nnInteractive/nnInteractive_v1.0/fold_0/checkpoint_final.pth",
+        "sha256": "b3ac4421f85457bbd1aa0d87f5e67bcb7bc8e2ce6b824b6ac45077cc5d630ea9"
+      }
+    ],
+    "input_patch": [
+      192,
+      192,
+      192
+    ],
+    "native_margin": {
+      "tolerance": 0.0,
+      "code": "41531f6bcee5fdb78fdccd1ffb06e4341aeabc165ed0081e840ef6958ddb4354"
+    },
+    "expert_action_code": "6a77ada7651de97a661faf5599609d57204d482bf5461eae2a1bbe5383fac28e",
+    "native_geometry_code": "16d14f62300330307ecd68485305e6d7aef96f5b38b57a22e2ccf25281b61c18",
+    "envelope_code": "41531f6bcee5fdb78fdccd1ffb06e4341aeabc165ed0081e840ef6958ddb4354"
+  },
+  "sam": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/supervised_prompt_v13/calibration_dense/BraTS2021_00261/sam.npz",
+    "sha256": "0cf681aed1e09a8b0a334cb671a03a14eb05473488936b9cee99cac86ffebfde"
+  },
+  "kinds": [
+    "dense",
+    "add_point_box",
+    "remove_point_box"
+  ],
+  "arrays": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/supervised_prompt_v13/calibration_responses/BraTS2021_00261/responses.npz",
+    "sha256": "f3a6e4632d8299f5c7210261dd522468ec6080ae182fc5627abcf64476c50545"
+  },
+  "gt_used": false,
+  "modalities": [
+    3,
+    1,
+    1
+  ],
+  "peak_reserved_gib": 3.69921875
+}

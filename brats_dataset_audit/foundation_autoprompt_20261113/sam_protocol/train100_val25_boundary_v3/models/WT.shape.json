@@ -1,0 +1,48 @@
+{
+  "binding": {
+    "schema": "brats_shape_prompt_v1",
+    "trainer": "gpu_shape_prompt",
+    "method": {
+      "spatial": "8e0701aab987bdd6779a73ae4c0ff873cb59b916524b46c12f8ff0a632854ebe",
+      "dense": "c620bb3f6f8de9d37c8e3d415574874af17ab9d073f8000999de465246676e07",
+      "candidates": "27ac99d1d746f2d9daecb03c8654e7b0e255b10901a5fb21c7948edac126a800",
+      "shape_fusion": "08b5b9ff7f7539cc2da4afd5bc77f0986199c93b14a28dd6bb798b6e9fd90339"
+    },
+    "head": 0,
+    "epochs": 6,
+    "cohort": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/train100_val25_spatial_v2/cohort.json",
+      "sha256": "d3c93fae59eda17c7b84453fa406cc81a6e214d277907e716bdd0f5491d815d8"
+    },
+    "n_train": 100,
+    "calibration": [
+      "BraTS2021_00009",
+      "BraTS2021_00019",
+      "BraTS2021_00032",
+      "BraTS2021_00052",
+      "BraTS2021_00063",
+      "BraTS2021_00081",
+      "BraTS2021_00090",
+      "BraTS2021_00108",
+      "BraTS2021_00123",
+      "BraTS2021_00132",
+      "BraTS2021_00139",
+      "BraTS2021_00149",
+      "BraTS2021_00155",
+      "BraTS2021_00165",
+      "BraTS2021_00176",
+      "BraTS2021_00192",
+      "BraTS2021_00199",
+      "BraTS2021_00212",
+      "BraTS2021_00221",
+      "BraTS2021_00231"
+    ]
+  },
+  "calibration": {
+    "add": 0.5,
+    "remove": 0.62,
+    "calibration_gain_pp": 0.009632907139850433
+  },
+  "peak_allocated_gib": 2.948678493499756,
+  "peak_reserved_gib": 4.150390625
+}

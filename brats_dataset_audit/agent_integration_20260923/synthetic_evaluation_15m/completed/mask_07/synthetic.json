@@ -1,0 +1,644 @@
+{
+  "metrics": [
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "n_modalities": 3,
+      "region": "WT",
+      "dice": 0.47334963325183377,
+      "ref_mm3": 4275.0,
+      "pred_mm3": 10040.0,
+      "fp_mm3": 6652.0,
+      "fn_mm3": 887.0,
+      "hd95_mm": 5.830951894845301,
+      "hd95_status": "finite",
+      "NCR_to_ED_mm3": 112.0,
+      "NCR_to_ET_mm3": 394.0
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "n_modalities": 3,
+      "region": "TC",
+      "dice": 0.1405028523135432,
+      "ref_mm3": 990.0,
+      "pred_mm3": 8476.0,
+      "fp_mm3": 7811.0,
+      "fn_mm3": 325.0,
+      "hd95_mm": 9.486832980505138,
+      "hd95_status": "finite",
+      "NCR_to_ED_mm3": 112.0,
+      "NCR_to_ET_mm3": 394.0
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "n_modalities": 3,
+      "region": "ET",
+      "dice": 0.020829717063009894,
+      "ref_mm3": 125.0,
+      "pred_mm3": 5636.0,
+      "fp_mm3": 5576.0,
+      "fn_mm3": 65.0,
+      "hd95_mm": 13.74772708486752,
+      "hd95_status": "finite",
+      "NCR_to_ED_mm3": 112.0,
+      "NCR_to_ET_mm3": 394.0
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "n_modalities": 3,
+      "region": "ED",
+      "dice": 0.1790059806145597,
+      "ref_mm3": 3285.0,
+      "pred_mm3": 1564.0,
+      "fp_mm3": 1130.0,
+      "fn_mm3": 2851.0,
+      "hd95_mm": 4.242640687119285,
+      "hd95_status": "finite",
+      "NCR_to_ED_mm3": 112.0,
+      "NCR_to_ET_mm3": 394.0
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "n_modalities": 3,
+      "region": "NCR",
+      "dice": 0.10472334682860998,
+      "ref_mm3": 865.0,
+      "pred_mm3": 2840.0,
+      "fp_mm3": 2646.0,
+      "fn_mm3": 671.0,
+      "hd95_mm": 9.399433883990264,
+      "hd95_status": "finite",
+      "NCR_to_ED_mm3": 112.0,
+      "NCR_to_ET_mm3": 394.0
+    }
+  ],
+  "routing": [
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "WT",
+      "modality": "T1",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.6043021976947784,
+      "refined_logit_rms": 0.6043021976947784,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "WT",
+      "modality": "T1ce",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.5192989706993103,
+      "refined_logit_rms": 0.5192989706993103,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "WT",
+      "modality": "T2",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.2322133556008339,
+      "refined_logit_rms": 0.2322133556008339,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "WT",
+      "modality": "FLAIR",
+      "present": 0,
+      "weight": 0.0,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.0,
+      "local_logit_rms": 0.0,
+      "refined_logit_rms": 0.0,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "TC",
+      "modality": "T1",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.33787794411182404,
+      "refined_logit_rms": 0.33787794411182404,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "TC",
+      "modality": "T1ce",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.3904729336500168,
+      "refined_logit_rms": 0.3904729336500168,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "TC",
+      "modality": "T2",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.48301662504673004,
+      "refined_logit_rms": 0.48301662504673004,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "TC",
+      "modality": "FLAIR",
+      "present": 0,
+      "weight": 0.0,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.0,
+      "local_logit_rms": 0.0,
+      "refined_logit_rms": 0.0,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "ET",
+      "modality": "T1",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.4427476078271866,
+      "refined_logit_rms": 0.4427476078271866,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "ET",
+      "modality": "T1ce",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.4280032515525818,
+      "refined_logit_rms": 0.4280032515525818,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "ET",
+      "modality": "T2",
+      "present": 1,
+      "weight": 0.3333333432674408,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.06666666964689894,
+      "local_logit_rms": 0.3765725791454315,
+      "refined_logit_rms": 0.3765725791454315,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    },
+    {
+      "case_id": "synthetic",
+      "mask_code": 7,
+      "region": "ET",
+      "modality": "FLAIR",
+      "present": 0,
+      "weight": 0.0,
+      "beta": 0.20000000298023224,
+      "joint_weight": 0.7999999970197678,
+      "effective_weight": 0.0,
+      "local_logit_rms": 0.0,
+      "refined_logit_rms": 0.0,
+      "n_window_tta_forwards": 2,
+      "scope": "equal-window/TTA mean within one case"
+    }
+  ],
+  "raw_routing": [
+    {
+      "case_id": "synthetic",
+      "fold_index": 0,
+      "tile": 0,
+      "tta": 0,
+      "mask_codes": [
+        7
+      ],
+      "weights": [
+        [
+          [
+            0.3333333432674408,
+            0.3333333432674408,
+            0.3333333432674408,
+            0.0
+          ],
+          [
+            0.3333333432674408,
+            0.3333333432674408,
+            0.3333333432674408,
+            0.0
+          ],
+          [
+            0.3333333432674408,
+            0.3333333432674408,
+            0.3333333432674408,
+            0.0
+          ]
+        ]
+      ],
+      "beta": [
+        [
+          0.20000000298023224,
+          0.20000000298023224,
+          0.20000000298023224
+        ]
+      ],
+      "joint_logit_rms": [
+        [
+          0.48938241600990295,
+          0.7689880728721619,
+          0.7839706540107727
+        ]
+      ],
+      "local_logit_rms": [
+        [
+          [
+            0.606062114238739,
+            0.3332654535770416,
+            0.43118029832839966
+          ]
+        ],
+        [
+          [
+            0.5304970145225525,
+            0.40762096643447876,
+            0.41898924112319946
+          ]
+        ],
+        [
+          [
+            0.2325318604707718,
+            0.49723148345947266,
+            0.38063541054725647
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "refined_logit_rms": [
+        [
+          [
+            0.606062114238739,
+            0.3332654535770416,
+            0.43118029832839966
+          ]
+        ],
+        [
+          [
+            0.5304970145225525,
+            0.40762096643447876,
+            0.41898924112319946
+          ]
+        ],
+        [
+          [
+            0.2325318604707718,
+            0.49723148345947266,
+            0.38063541054725647
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "scope": "training patch routing, not case-level causal importance",
+      "message_attention": [
+        [
+          [
+            [
+              0.0,
+              0.4909866452217102,
+              0.5090134143829346,
+              0.0
+            ],
+            [
+              0.0,
+              0.5222060084342957,
+              0.47779399156570435,
+              0.0
+            ],
+            [
+              0.0,
+              0.509718656539917,
+              0.4902813732624054,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.49507731199264526,
+              0.0,
+              0.5049226880073547,
+              0.0
+            ],
+            [
+              0.502507209777832,
+              0.0,
+              0.49749282002449036,
+              0.0
+            ],
+            [
+              0.50225830078125,
+              0.0,
+              0.49774169921875,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.49587544798851013,
+              0.5041245222091675,
+              0.0,
+              0.0
+            ],
+            [
+              0.49539151787757874,
+              0.5046085119247437,
+              0.0,
+              0.0
+            ],
+            [
+              0.5009860992431641,
+              0.49901390075683594,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "case_id": "synthetic",
+      "fold_index": 0,
+      "tile": 0,
+      "tta": 1,
+      "mask_codes": [
+        7
+      ],
+      "weights": [
+        [
+          [
+            0.3333333432674408,
+            0.3333333432674408,
+            0.3333333432674408,
+            0.0
+          ],
+          [
+            0.3333333432674408,
+            0.3333333432674408,
+            0.3333333432674408,
+            0.0
+          ],
+          [
+            0.3333333432674408,
+            0.3333333432674408,
+            0.3333333432674408,
+            0.0
+          ]
+        ]
+      ],
+      "beta": [
+        [
+          0.20000000298023224,
+          0.20000000298023224,
+          0.20000000298023224
+        ]
+      ],
+      "joint_logit_rms": [
+        [
+          0.4695424735546112,
+          0.766952633857727,
+          0.8153328895568848
+        ]
+      ],
+      "local_logit_rms": [
+        [
+          [
+            0.6025422811508179,
+            0.34249043464660645,
+            0.4543149173259735
+          ]
+        ],
+        [
+          [
+            0.5081009268760681,
+            0.3733249008655548,
+            0.4370172619819641
+          ]
+        ],
+        [
+          [
+            0.231894850730896,
+            0.4688017666339874,
+            0.37250974774360657
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "refined_logit_rms": [
+        [
+          [
+            0.6025422811508179,
+            0.34249043464660645,
+            0.4543149173259735
+          ]
+        ],
+        [
+          [
+            0.5081009268760681,
+            0.3733249008655548,
+            0.4370172619819641
+          ]
+        ],
+        [
+          [
+            0.231894850730896,
+            0.4688017666339874,
+            0.37250974774360657
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "scope": "training patch routing, not case-level causal importance",
+      "message_attention": [
+        [
+          [
+            [
+              0.0,
+              0.4905237853527069,
+              0.5094762444496155,
+              0.0
+            ],
+            [
+              0.0,
+              0.5222326517105103,
+              0.47776734828948975,
+              0.0
+            ],
+            [
+              0.0,
+              0.5093086957931519,
+              0.49069130420684814,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.49554169178009033,
+              0.0,
+              0.5044583082199097,
+              0.0
+            ],
+            [
+              0.5028905868530273,
+              0.0,
+              0.49710947275161743,
+              0.0
+            ],
+            [
+              0.5025100111961365,
+              0.0,
+              0.49748992919921875,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.4962359368801117,
+              0.5037640929222107,
+              0.0,
+              0.0
+            ],
+            [
+              0.49536240100860596,
+              0.504637598991394,
+              0.0,
+              0.0
+            ],
+            [
+              0.5009307861328125,
+              0.4990691840648651,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "prediction_sha256": "9698634c51604094e65c034f70c950e17d968b9eb9089ec6ddf5b2da65d6e948"
+}

@@ -1,0 +1,101 @@
+{
+  "question": "Can the existing CommV2Loss300 serve as the four-expert control for GeneralistLegacyV2Loss300?",
+  "answer": "Yes: matched four-versus-five expert component ablation; increased model capacity is part of adding the Generalist branch.",
+  "checks": {
+    "protocol": true,
+    "case_ids": true,
+    "mask_codes": true,
+    "modalities": true,
+    "regions": true,
+    "tile_step": true,
+    "mirroring": true,
+    "mirror_axes": true,
+    "gt_sha256": true,
+    "empty_both_dice": true,
+    "hd95_empty_policy": true,
+    "accumulation": true,
+    "input_files_and_hashes": true,
+    "training_seed": true,
+    "training_data_and_plans": true,
+    "training_mask_policy": true,
+    "training_mask_rng": true,
+    "training_epochs": true,
+    "training_iterations_per_epoch": true,
+    "training_exclusive_loss": true,
+    "training_initialization": true,
+    "training_phase_epochs": true
+  },
+  "training_options": {
+    "Comm4": {
+      "use_experts": true,
+      "communication": true,
+      "local_only": false,
+      "lomix": false,
+      "uniform": false,
+      "conditional_beta": false,
+      "residual_mode": "fixed_identity",
+      "null_peer": false
+    },
+    "Comm5": {
+      "use_experts": true,
+      "communication": true,
+      "local_only": false,
+      "lomix": false,
+      "uniform": false,
+      "conditional_beta": false,
+      "residual_mode": "fixed_identity",
+      "null_peer": false,
+      "correction_enabled": true,
+      "output_gate": false,
+      "include_self": false
+    }
+  },
+  "test100_dice_percent": {
+    "Comm4": {
+      "full": {
+        "WT": 92.10926744949221,
+        "TC": 93.20922208983153,
+        "ET": 89.55266734440784,
+        "mean": 91.62371896124385
+      },
+      "missing14": {
+        "WT": 88.4964231918983,
+        "TC": 84.91653340099654,
+        "ET": 76.41023964498534,
+        "mean": 83.27439874596006
+      }
+    },
+    "Comm5": {
+      "full": {
+        "WT": 92.32727388801318,
+        "TC": 93.32421471967454,
+        "ET": 89.11018599355049,
+        "mean": 91.5872248670794
+      },
+      "missing14": {
+        "WT": 88.78932449785194,
+        "TC": 85.31939319223571,
+        "ET": 76.73146523556888,
+        "mean": 83.61339430855217
+      }
+    }
+  },
+  "difference_percentage_points": {
+    "full": {
+      "WT": 0.21800643852097323,
+      "TC": 0.11499262984301595,
+      "ET": -0.4424813508573493,
+      "mean": -0.03649409416445337
+    },
+    "missing14": {
+      "WT": 0.2929013059536345,
+      "TC": 0.40285979123916604,
+      "ET": 0.3212255905835377,
+      "mean": 0.3389955625921175
+    }
+  },
+  "result_directories": {
+    "Comm4": "/data02/chujingyi/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_BraTSAgentCommV2Loss300__nnUNetPlans__3d_fullres",
+    "Comm5": "/data02/chujingyi/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_BraTSAgentGeneralistLegacyV2Loss300__nnUNetPlans__3d_fullres"
+  }
+}

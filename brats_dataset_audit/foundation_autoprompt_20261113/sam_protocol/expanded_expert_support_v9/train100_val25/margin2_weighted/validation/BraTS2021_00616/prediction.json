@@ -1,0 +1,124 @@
+{
+  "binding": {
+    "row": {
+      "case_id": "BraTS2021_00616",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00616_0000.nii.gz",
+          "sha256": "65a8fc66bf8ea43ca82262f0072984409177535f04a813c2c8eeff1d3d21c6b7"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00616_0001.nii.gz",
+          "sha256": "6015f86e50ac02b14529e34f2c5039c1e780f0cc1eaad1f66d89caadd82f8efb"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00616_0002.nii.gz",
+          "sha256": "7faf1ee779ecfaab6152a41fee4df8beef813de4109600382268f216910c837c"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00616_0003.nii.gz",
+          "sha256": "600f31cf704dbc864a4f4f0c5a43a4905f880aede7385cfd56b484f9417a218f"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/interactive_val80_protocol_20261105/legacy_best_val80_mask15/predictions/mask_15/BraTS2021_00616.nii.gz",
+        "sha256": "8b7df654d9bc00b1900760fa5f1276656d0e542c9e19f5bab49465a63fa1adf9"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mask_code": 15
+    },
+    "models": [
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2_weighted/models/WT.joblib",
+        "sha256": "bcc1070cd664ba7ba03ffeb856401722a56e43a1e381cc91309701da9ec30d53"
+      },
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2_weighted/models/TC.joblib",
+        "sha256": "60ab90aa7f35dab047c3e5c33c825f250c033a82c8bbdfd318f662d94318e78a"
+      },
+      {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2_weighted/models/ET.joblib",
+        "sha256": "b086514b834a98cf3f0bcb4344ad79ed6d2b8908730915338103e639f05decd4"
+      }
+    ],
+    "sam": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/dense_expanded/BraTS2021_00616/sam.npz",
+      "sha256": "8450df41bc59dffb0648664ce8a0c35dd845e0abfc1735a4c1c88b2f51a56bf3"
+    },
+    "responses": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2/responses/BraTS2021_00616/responses.npz",
+      "sha256": "e5e0d396d9f25011d6e120e0990f68207d7ee3f81ad5dd0869b7e70556953a85"
+    },
+    "selected": "weak_boundary",
+    "variants": [
+      "sdf",
+      "weak_boundary"
+    ]
+  },
+  "result": {
+    "sdf": {
+      "mask": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2_weighted/validation/BraTS2021_00616/sdf.nii.gz",
+        "sha256": "fde6002e32886610d52f68df0898d3627a247d651e8b8f69c59a941a0dacd4b8"
+      },
+      "edits": [
+        {
+          "head": "WT",
+          "available": 1969,
+          "added": 433,
+          "removed": 670,
+          "stopped": false
+        },
+        {
+          "head": "TC",
+          "available": 231,
+          "added": 231,
+          "removed": 0,
+          "stopped": false
+        },
+        {
+          "head": "ET",
+          "available": 580,
+          "added": 286,
+          "removed": 0,
+          "stopped": false
+        }
+      ]
+    },
+    "weak_boundary": {
+      "mask": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_expert_support_v9/train100_val25/margin2_weighted/validation/BraTS2021_00616/weak_boundary.nii.gz",
+        "sha256": "3c559cd2d3add24b06871ce2b225ba857eb4cc1f274bb65dff17e15a67be4727"
+      },
+      "edits": [
+        {
+          "head": "WT",
+          "available": 1969,
+          "added": 491,
+          "removed": 527,
+          "stopped": false
+        },
+        {
+          "head": "TC",
+          "available": 231,
+          "added": 219,
+          "removed": 0,
+          "stopped": false
+        },
+        {
+          "head": "ET",
+          "available": 580,
+          "added": 397,
+          "removed": 0,
+          "stopped": false
+        }
+      ]
+    }
+  },
+  "gt_used": false
+}

@@ -1,0 +1,77 @@
+{
+  "version": 3,
+  "seed": 0,
+  "data_and_plans": {
+    "fold": 0,
+    "batch_size": 2,
+    "patch_size": [
+      128,
+      160,
+      112
+    ],
+    "plans_sha256": "dc0371233310bdb4cf9880e6afc7da9e673d0adf3f8f4842014e50e6996c0f93",
+    "dataset_json_sha256": "20220d2729fe6b6d9f6a9630f7b0e69ab48186cee7cdb7270a21c064a1db56f6",
+    "splits_sha256": "c6d3de7939efe37e2974407f7ef22e756283fa976b7c7045a3ed04e5169dcc28"
+  },
+  "mask_policy": "cardinality",
+  "mask_rng": "sha256_per_logical_sample_v1",
+  "epochs": 300,
+  "iterations_per_epoch": 250,
+  "options": {
+    "use_experts": true,
+    "communication": true,
+    "local_only": true,
+    "lomix": false,
+    "uniform": false,
+    "conditional_beta": false,
+    "residual_mode": "fixed_identity",
+    "null_peer": false,
+    "correction_enabled": true,
+    "output_gate": false,
+    "include_self": false
+  },
+  "exclusive_loss": true,
+  "initialization": {
+    "kind": "from_scratch"
+  },
+  "phase_epochs": [
+    0,
+    50,
+    100
+  ],
+  "online_validation": "complete-input patches; all15 probe is diagnostic only",
+  "actual_validation": "all15 controlled_preprocessed, fixed checkpoint",
+  "architecture": "agent_v2_generalist",
+  "v2": {
+    "residual_mode": "fixed_identity",
+    "fixed_residual_scale": 0.1,
+    "null_peer": false,
+    "refined_aux_max": 0.1,
+    "refined_aux_start_epoch": 100,
+    "refined_aux_ramp_epochs": 20,
+    "loss_normalization": "mean patients, mean present agents; BCE+(1-Dice)",
+    "communication_rounds": 1,
+    "optimizer_change": false,
+    "implementation_sha256": "82c7365b0257da526ed45909260377a79b00e5ad10b88fb38c9931017c2a986c"
+  },
+  "generalist": {
+    "physical_modalities": 4,
+    "expert_names": [
+      "T1",
+      "T1ce",
+      "T2",
+      "FLAIR",
+      "Generalist"
+    ],
+    "generalist_input_channels": 8,
+    "availability_channels": "four broadcast binary physical-mask channels",
+    "correction_enabled": true,
+    "include_self": false,
+    "headwise_output_gate": false,
+    "local_control": "zero messages (original LocalV2)",
+    "local_loss": "mean patients, then mean observed specialists plus generalist",
+    "new_loss_coefficients": false,
+    "shared_joint_backbone": false,
+    "provenance": "SimMLM ICCV2025 Dice+BCE; Gated Attention NeurIPS2025 post-SDPA gate; 3D adaptation"
+  }
+}

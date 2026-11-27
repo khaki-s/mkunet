@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Begin Jekyll SEO tag v2.7.1 -->
+<title>ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data | MICCAI 2026 - Open Access</title>
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data" />
+<meta name="author" content="Xie, Hui AND Wang, Ziyang AND Zhu, Sheng AND Wang, Zhiqiang AND Zhang, Zhuoneng AND Wang, Fangyijie AND Zhang, Tingfeng AND Ma, Jie AND Tan, Tao" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Abstract Breast cancer imaging is multimodal but often incomplete: in routine care, patients may have CT, MRI, or digital mammography, and only a subset has all modalities. We study diagnosis from heterogeneous, partially observed imaging and propose ClinLoop, a human–AI workflow with two agents. A diagnosis agent predicts malignancy from the available modalities using modality-specific encoders and a missing-modality fusion module. A quality-assurance agent estimates uncertainty with an ensemble and defers low-confidence or discordant cases. Deferred cases are reviewed by a clinician, and the confirmed labels are fed back to update the model. This loop reduces manual review while keeping a safe fallback for uncertain and out-of-distribution inputs. We evaluate on a private cohort of 3108 patients with non-uniform modality availability (CT+MRI, CT-only, MRI-only, or mammography-only) and TNM staging. In five-fold patient-level cross-validation, ClinLoop improves AUROC and calibration compared with single-modality models and standard multimodal fusion baselines, with consistent gains across modality subgroups. ClinLoop supports practical deployment under missing data and limited expert time. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/2960_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository N/A Link to the Dataset(s) N/A BibTex @InProceedings{XieHui_ClinLoop_MICCAI2026,         author = { Xie, Hui AND Wang, Ziyang AND Zhu, Sheng AND Wang, Zhiqiang AND Zhang, Zhuoneng AND Wang, Fangyijie AND Zhang, Tingfeng AND Ma, Jie AND Tan, Tao},         title = { { ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16885},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes ClinLoop, which is a human–AI framework for breast cancer diagnosis from incomplete multimodal imaging that integrates modality-specific learning with uncertainty-aware clinician feedback, improving performance and reliability across heterogeneous data settings. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. Overall, the idea presented in the paper is interesting and novel. The proposed ClinLoop framework addresses the problem of missing modality for breast cancer diagnosis through a collaborative AI–expert approach, and the reported performance is supportive of its effectiveness. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. 1) How is model performance affected by the experts’ level of expertise and years of experience? 2) Additionally, how many experts were involved in this study? Are multiple clinicians involved in annotating the same case, and if so, how are potential discrepancies between their assessments handled? 3) The paper does not provide information on whether the code will be released. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper proposes ClinLoop, a novel and interesting approach that leverages human–AI collaboration to handle missing clinical information in breast cancer diagnosis. The experimental results support the effectiveness of the proposed method. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. Authors addressed my concerns. Review #2 Please describe the contribution of the paper The paper proposes a simple two-agent human–AI system that can detect uncertain cases and send them to clinicians for review, and a flexible model that works even when some imaging types are missing, achieving better performance and reducing the workload for clinicians compared to existing methods. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The authors proposed ClinLoop, a human–AI collaborative workflow for multimodal breast cancer staging under real-world missing modalities. The idea is interesting and clinically relevant. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. Statistical analysis, including p-values, should be provided to support the comparisons between methods. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The authors proposed ClinLoop, a human–AI collaborative workflow for multimodal breast cancer staging under real-world missing modalities. The idea is interesting and clinically relevant. Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #3 Please describe the contribution of the paper The paper proposes a ClinLoop, a human-AI collaborative agent framework for multimodal breast cancer diagnosis under scenarios of incomplete clinical data. Multimodal inputs include CT, MRI and mammography. They employ fusion methods to handle missing clinical data. The method consists of an annotator agent responsible for generating pseudo labels along with calibration and confidence weights, which are leveraged by the quality assurance agent for decision whether to defer to human review or not. The quality assurance agent measures uncertainty using an ensemble of K models and test time augmentation, selecting or deferring cases based on a non-conformity score. Deferred cases are reviewed a human fed back into the loop. The authors compare the performance of their method to off-the shelf LLMs and traditional classifiers like logistic regression and SVMs. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. 1.Realistic clinical setting: The paper leverages data that constitutes realistic clinical scenarios where clinical data is typically not available for all patients in the cohort. 2.Addresses model uncertainty: The paper proposes a method to address uncertainty of AI methods by explicitly calibrating and deferring to a human for review 3.Incremental/active learning: The paper provides a way to use human provided feedback to improve the subsequent performance of the system Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. 1.Weak baselines: The paper assesses performance on single and multimodal models whose architecture or training scheme is not explicitly stated. The authors neither state if these are external baselines established in the literature. 2.Missing key methodological details: The paper does not provide much information of the various models used as components in the agentic framework. For instance, which encoders serve as the single and multimodal models. No details on how radiomic features are obtained for traditional classifiers. 3.No ablation of core contribution: The paper does not explicitly demonstrate which components of the framework contributes to the stated gains. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not provide sufficient information for reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper proposes an agentic framework with a human in the loop that explicitly accounts for model uncertainty. However, the experimental evaluation lacks rigorous due to insufficient baseline comparisons, absence of ablation studies of key components and limited methodological transparency. As a result it is difficult to attribute performance Gaines to the proposed contributions or assess their significance relative to existing approaches. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The primary reason for the earlier weak reject recommendation was the lack of an ablation study evaluating which components were responsible for the reported performance gains. Without such analysis, it was difficult to clearly identify the paper’s specific contribution beyond incremental improvements achieved through combining existing methods. The authors have acknowledged this limitation in their rebuttal and indicated that they plan to include an ablation study in the revised version. Author Feedback We thank the reviewers (R1, R2, R3) and the Meta-Reviewer for recognizing the novelty and clinical relevance of the proposed ClinLoop framework. We are encouraged that R1 and R2 recommended acceptance, while R3’s weak-reject recommendation mainly concerns clearer experimental details and additional analysis. We are committed to releasing the code upon acceptance and reporting statistical analysis, including p-values, in the final paper. R1: Clinician expertise and reviewer variability. The clinician-in-the-loop stage involved three breast imaging/oncology clinicians with 12, 8, and 5 years of experience, respectively. Disagreements were resolved by consensus; unresolved cases were assigned lower confidence tags rather than treated as high-confidence gold labels. As described in Sec. 3.4, all deferred cases and a budgeted subset of high-impact samples are reviewed, and confidence-tagged labels are fed back for iterative updates. Together with the ensemble disagreement check in Sec. 3.2, model-level uncertainty pre-filters ambiguous predictions for prioritized review, while confidence-weighted retraining down-weights uncertain judgments. This design mitigates both model uncertainty and inter-reader variability across different expertise levels. R1/R2/R3: Code and reproducibility. We will release the training/evaluation code, configuration files, split-generation scripts, preprocessing instructions, and trained model recipes upon acceptance. The clinical images cannot be publicly released due to institutional governance, but we will provide sufficient implementation details to reproduce the method on comparable data. R2: Statistical analysis. We agree that statistical testing should be reported. The manuscript uses 5-fold patient-level cross-validation with a held-out calibration split and reports discrimination, calibration, and selective-prediction metrics. We have now performed paired Wilcoxon signed-rank tests across the five folds comparing ClinLoop with the strongest non-ClinLoop baseline. The main improvements are statistically significant (p&lt;0.01). We will add mean±std and p-values for Macro-F1/Joint-Acc, ECE, and selective risk. R3: Baselines and methodological details. We agree that the baseline descriptions were too compressed. We will expand Secs. 4.1–4.3 to clarify that all deep baselines use the same patient-level folds, preprocessing, augmentation, optimizer, and training schedule. Single-modality baselines use 3D ResNet-50/MedicalNet for CT/MRI and EfficientNet-B4/ImageNet for DM. Missing-modality baselines include late fusion, MoE-style fusion, and modality dropout, all re-implemented under the same protocol. Radiomics baselines use an IBSI-compliant PyRadiomics pipeline with first-order, shape, and texture features (GLCM/GLRLM/GLSZM), ICC-based reproducibility filtering, LASSO selection, and 5-fold CV-tuned LR/SVM. LLM baselines use the same case inputs described in Sec. 4.3 and map outputs to TNM labels. For ClinLoop, CT/MRI use slice-based attention aggregation, DM uses a 2D CNN backbone, and multimodal fusion is conditioned on a modality mask to support arbitrary input subsets. R3: Ablation and component contribution. We agree that a dedicated ablation should be made explicit. We will add component-wise ablations for mask-conditioned fusion, ensemble/TTA uncertainty, conformal QA, modality-consistency checking, calibrated pseudo-labeling, and closed-loop clinician feedback. Tables 2 and 3 already show the benefit of the full loop; the added ablation will make the source of the gains clearer. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper proposes a novel human–AI collaborative agent framework for breast cancer diagnosis in the face of incomplete multimodal imaging data. Details that are missing include: statistical analysis (p-values) to support comparisons, ablation study to support which components are responsible for the reported performance gains, and the number of clinical experts involved or their expertise level. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed the questions raised in the reviews. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. This paper addresses a clinically relevant problem with a novel human-AI collaborative framework. The authors have successfully addressed the concerns raised regarding statistical significance (e.g. p-values) and component contribution with an ablation study. All reviewers now recommend acceptance given the additions. The commitment to code release further strengthens reproducibility, making it a valuable contribution to the MICCAI community. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The overall reviewer rating is highly positive, highlighing the interesting and clinically relevant idea. Weaknesses such as statistical details were properly addressed in the rebuttal. back to top" />
+<meta property="og:description" content="Abstract Breast cancer imaging is multimodal but often incomplete: in routine care, patients may have CT, MRI, or digital mammography, and only a subset has all modalities. We study diagnosis from heterogeneous, partially observed imaging and propose ClinLoop, a human–AI workflow with two agents. A diagnosis agent predicts malignancy from the available modalities using modality-specific encoders and a missing-modality fusion module. A quality-assurance agent estimates uncertainty with an ensemble and defers low-confidence or discordant cases. Deferred cases are reviewed by a clinician, and the confirmed labels are fed back to update the model. This loop reduces manual review while keeping a safe fallback for uncertain and out-of-distribution inputs. We evaluate on a private cohort of 3108 patients with non-uniform modality availability (CT+MRI, CT-only, MRI-only, or mammography-only) and TNM staging. In five-fold patient-level cross-validation, ClinLoop improves AUROC and calibration compared with single-modality models and standard multimodal fusion baselines, with consistent gains across modality subgroups. ClinLoop supports practical deployment under missing data and limited expert time. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/2960_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository N/A Link to the Dataset(s) N/A BibTex @InProceedings{XieHui_ClinLoop_MICCAI2026,         author = { Xie, Hui AND Wang, Ziyang AND Zhu, Sheng AND Wang, Zhiqiang AND Zhang, Zhuoneng AND Wang, Fangyijie AND Zhang, Tingfeng AND Ma, Jie AND Tan, Tao},         title = { { ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16885},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes ClinLoop, which is a human–AI framework for breast cancer diagnosis from incomplete multimodal imaging that integrates modality-specific learning with uncertainty-aware clinician feedback, improving performance and reliability across heterogeneous data settings. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. Overall, the idea presented in the paper is interesting and novel. The proposed ClinLoop framework addresses the problem of missing modality for breast cancer diagnosis through a collaborative AI–expert approach, and the reported performance is supportive of its effectiveness. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. 1) How is model performance affected by the experts’ level of expertise and years of experience? 2) Additionally, how many experts were involved in this study? Are multiple clinicians involved in annotating the same case, and if so, how are potential discrepancies between their assessments handled? 3) The paper does not provide information on whether the code will be released. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper proposes ClinLoop, a novel and interesting approach that leverages human–AI collaboration to handle missing clinical information in breast cancer diagnosis. The experimental results support the effectiveness of the proposed method. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. Authors addressed my concerns. Review #2 Please describe the contribution of the paper The paper proposes a simple two-agent human–AI system that can detect uncertain cases and send them to clinicians for review, and a flexible model that works even when some imaging types are missing, achieving better performance and reducing the workload for clinicians compared to existing methods. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The authors proposed ClinLoop, a human–AI collaborative workflow for multimodal breast cancer staging under real-world missing modalities. The idea is interesting and clinically relevant. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. Statistical analysis, including p-values, should be provided to support the comparisons between methods. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The authors proposed ClinLoop, a human–AI collaborative workflow for multimodal breast cancer staging under real-world missing modalities. The idea is interesting and clinically relevant. Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #3 Please describe the contribution of the paper The paper proposes a ClinLoop, a human-AI collaborative agent framework for multimodal breast cancer diagnosis under scenarios of incomplete clinical data. Multimodal inputs include CT, MRI and mammography. They employ fusion methods to handle missing clinical data. The method consists of an annotator agent responsible for generating pseudo labels along with calibration and confidence weights, which are leveraged by the quality assurance agent for decision whether to defer to human review or not. The quality assurance agent measures uncertainty using an ensemble of K models and test time augmentation, selecting or deferring cases based on a non-conformity score. Deferred cases are reviewed a human fed back into the loop. The authors compare the performance of their method to off-the shelf LLMs and traditional classifiers like logistic regression and SVMs. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. 1.Realistic clinical setting: The paper leverages data that constitutes realistic clinical scenarios where clinical data is typically not available for all patients in the cohort. 2.Addresses model uncertainty: The paper proposes a method to address uncertainty of AI methods by explicitly calibrating and deferring to a human for review 3.Incremental/active learning: The paper provides a way to use human provided feedback to improve the subsequent performance of the system Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. 1.Weak baselines: The paper assesses performance on single and multimodal models whose architecture or training scheme is not explicitly stated. The authors neither state if these are external baselines established in the literature. 2.Missing key methodological details: The paper does not provide much information of the various models used as components in the agentic framework. For instance, which encoders serve as the single and multimodal models. No details on how radiomic features are obtained for traditional classifiers. 3.No ablation of core contribution: The paper does not explicitly demonstrate which components of the framework contributes to the stated gains. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not provide sufficient information for reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper proposes an agentic framework with a human in the loop that explicitly accounts for model uncertainty. However, the experimental evaluation lacks rigorous due to insufficient baseline comparisons, absence of ablation studies of key components and limited methodological transparency. As a result it is difficult to attribute performance Gaines to the proposed contributions or assess their significance relative to existing approaches. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The primary reason for the earlier weak reject recommendation was the lack of an ablation study evaluating which components were responsible for the reported performance gains. Without such analysis, it was difficult to clearly identify the paper’s specific contribution beyond incremental improvements achieved through combining existing methods. The authors have acknowledged this limitation in their rebuttal and indicated that they plan to include an ablation study in the revised version. Author Feedback We thank the reviewers (R1, R2, R3) and the Meta-Reviewer for recognizing the novelty and clinical relevance of the proposed ClinLoop framework. We are encouraged that R1 and R2 recommended acceptance, while R3’s weak-reject recommendation mainly concerns clearer experimental details and additional analysis. We are committed to releasing the code upon acceptance and reporting statistical analysis, including p-values, in the final paper. R1: Clinician expertise and reviewer variability. The clinician-in-the-loop stage involved three breast imaging/oncology clinicians with 12, 8, and 5 years of experience, respectively. Disagreements were resolved by consensus; unresolved cases were assigned lower confidence tags rather than treated as high-confidence gold labels. As described in Sec. 3.4, all deferred cases and a budgeted subset of high-impact samples are reviewed, and confidence-tagged labels are fed back for iterative updates. Together with the ensemble disagreement check in Sec. 3.2, model-level uncertainty pre-filters ambiguous predictions for prioritized review, while confidence-weighted retraining down-weights uncertain judgments. This design mitigates both model uncertainty and inter-reader variability across different expertise levels. R1/R2/R3: Code and reproducibility. We will release the training/evaluation code, configuration files, split-generation scripts, preprocessing instructions, and trained model recipes upon acceptance. The clinical images cannot be publicly released due to institutional governance, but we will provide sufficient implementation details to reproduce the method on comparable data. R2: Statistical analysis. We agree that statistical testing should be reported. The manuscript uses 5-fold patient-level cross-validation with a held-out calibration split and reports discrimination, calibration, and selective-prediction metrics. We have now performed paired Wilcoxon signed-rank tests across the five folds comparing ClinLoop with the strongest non-ClinLoop baseline. The main improvements are statistically significant (p&lt;0.01). We will add mean±std and p-values for Macro-F1/Joint-Acc, ECE, and selective risk. R3: Baselines and methodological details. We agree that the baseline descriptions were too compressed. We will expand Secs. 4.1–4.3 to clarify that all deep baselines use the same patient-level folds, preprocessing, augmentation, optimizer, and training schedule. Single-modality baselines use 3D ResNet-50/MedicalNet for CT/MRI and EfficientNet-B4/ImageNet for DM. Missing-modality baselines include late fusion, MoE-style fusion, and modality dropout, all re-implemented under the same protocol. Radiomics baselines use an IBSI-compliant PyRadiomics pipeline with first-order, shape, and texture features (GLCM/GLRLM/GLSZM), ICC-based reproducibility filtering, LASSO selection, and 5-fold CV-tuned LR/SVM. LLM baselines use the same case inputs described in Sec. 4.3 and map outputs to TNM labels. For ClinLoop, CT/MRI use slice-based attention aggregation, DM uses a 2D CNN backbone, and multimodal fusion is conditioned on a modality mask to support arbitrary input subsets. R3: Ablation and component contribution. We agree that a dedicated ablation should be made explicit. We will add component-wise ablations for mask-conditioned fusion, ensemble/TTA uncertainty, conformal QA, modality-consistency checking, calibrated pseudo-labeling, and closed-loop clinician feedback. Tables 2 and 3 already show the benefit of the full loop; the added ablation will make the source of the gains clearer. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper proposes a novel human–AI collaborative agent framework for breast cancer diagnosis in the face of incomplete multimodal imaging data. Details that are missing include: statistical analysis (p-values) to support comparisons, ablation study to support which components are responsible for the reported performance gains, and the number of clinical experts involved or their expertise level. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed the questions raised in the reviews. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. This paper addresses a clinically relevant problem with a novel human-AI collaborative framework. The authors have successfully addressed the concerns raised regarding statistical significance (e.g. p-values) and component contribution with an ablation study. All reviewers now recommend acceptance given the additions. The commitment to code release further strengthens reproducibility, making it a valuable contribution to the MICCAI community. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The overall reviewer rating is highly positive, highlighing the interesting and clinically relevant idea. Weaknesses such as statistical details were properly addressed in the rebuttal. back to top" />
+<link rel="canonical" href="https://papers.miccai.org/miccai-2026/0173-Paper2960" />
+<meta property="og:url" content="https://papers.miccai.org/miccai-2026/0173-Paper2960" />
+<meta property="og:site_name" content="MICCAI 2026 - Open Access" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-09-21T00:00:00-04:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data" />
+<script type="application/ld+json">
+{"@type":"BlogPosting","headline":"ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data","dateModified":"2026-09-21T00:00:00-04:00","datePublished":"2026-09-21T00:00:00-04:00","url":"https://papers.miccai.org/miccai-2026/0173-Paper2960","mainEntityOfPage":{"@type":"WebPage","@id":"https://papers.miccai.org/miccai-2026/0173-Paper2960"},"author":{"@type":"Person","name":"Xie, Hui AND Wang, Ziyang AND Zhu, Sheng AND Wang, Zhiqiang AND Zhang, Zhuoneng AND Wang, Fangyijie AND Zhang, Tingfeng AND Ma, Jie AND Tan, Tao"},"description":"Abstract Breast cancer imaging is multimodal but often incomplete: in routine care, patients may have CT, MRI, or digital mammography, and only a subset has all modalities. We study diagnosis from heterogeneous, partially observed imaging and propose ClinLoop, a human–AI workflow with two agents. A diagnosis agent predicts malignancy from the available modalities using modality-specific encoders and a missing-modality fusion module. A quality-assurance agent estimates uncertainty with an ensemble and defers low-confidence or discordant cases. Deferred cases are reviewed by a clinician, and the confirmed labels are fed back to update the model. This loop reduces manual review while keeping a safe fallback for uncertain and out-of-distribution inputs. We evaluate on a private cohort of 3108 patients with non-uniform modality availability (CT+MRI, CT-only, MRI-only, or mammography-only) and TNM staging. In five-fold patient-level cross-validation, ClinLoop improves AUROC and calibration compared with single-modality models and standard multimodal fusion baselines, with consistent gains across modality subgroups. ClinLoop supports practical deployment under missing data and limited expert time. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/2960_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository N/A Link to the Dataset(s) N/A BibTex @InProceedings{XieHui_ClinLoop_MICCAI2026,         author = { Xie, Hui AND Wang, Ziyang AND Zhu, Sheng AND Wang, Zhiqiang AND Zhang, Zhuoneng AND Wang, Fangyijie AND Zhang, Tingfeng AND Ma, Jie AND Tan, Tao},         title = { { ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16885},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes ClinLoop, which is a human–AI framework for breast cancer diagnosis from incomplete multimodal imaging that integrates modality-specific learning with uncertainty-aware clinician feedback, improving performance and reliability across heterogeneous data settings. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. Overall, the idea presented in the paper is interesting and novel. The proposed ClinLoop framework addresses the problem of missing modality for breast cancer diagnosis through a collaborative AI–expert approach, and the reported performance is supportive of its effectiveness. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. 1) How is model performance affected by the experts’ level of expertise and years of experience? 2) Additionally, how many experts were involved in this study? Are multiple clinicians involved in annotating the same case, and if so, how are potential discrepancies between their assessments handled? 3) The paper does not provide information on whether the code will be released. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper proposes ClinLoop, a novel and interesting approach that leverages human–AI collaboration to handle missing clinical information in breast cancer diagnosis. The experimental results support the effectiveness of the proposed method. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. Authors addressed my concerns. Review #2 Please describe the contribution of the paper The paper proposes a simple two-agent human–AI system that can detect uncertain cases and send them to clinicians for review, and a flexible model that works even when some imaging types are missing, achieving better performance and reducing the workload for clinicians compared to existing methods. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The authors proposed ClinLoop, a human–AI collaborative workflow for multimodal breast cancer staging under real-world missing modalities. The idea is interesting and clinically relevant. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. Statistical analysis, including p-values, should be provided to support the comparisons between methods. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The authors proposed ClinLoop, a human–AI collaborative workflow for multimodal breast cancer staging under real-world missing modalities. The idea is interesting and clinically relevant. Reviewer confidence Very confident (4) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #3 Please describe the contribution of the paper The paper proposes a ClinLoop, a human-AI collaborative agent framework for multimodal breast cancer diagnosis under scenarios of incomplete clinical data. Multimodal inputs include CT, MRI and mammography. They employ fusion methods to handle missing clinical data. The method consists of an annotator agent responsible for generating pseudo labels along with calibration and confidence weights, which are leveraged by the quality assurance agent for decision whether to defer to human review or not. The quality assurance agent measures uncertainty using an ensemble of K models and test time augmentation, selecting or deferring cases based on a non-conformity score. Deferred cases are reviewed a human fed back into the loop. The authors compare the performance of their method to off-the shelf LLMs and traditional classifiers like logistic regression and SVMs. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. 1.Realistic clinical setting: The paper leverages data that constitutes realistic clinical scenarios where clinical data is typically not available for all patients in the cohort. 2.Addresses model uncertainty: The paper proposes a method to address uncertainty of AI methods by explicitly calibrating and deferring to a human for review 3.Incremental/active learning: The paper provides a way to use human provided feedback to improve the subsequent performance of the system Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. 1.Weak baselines: The paper assesses performance on single and multimodal models whose architecture or training scheme is not explicitly stated. The authors neither state if these are external baselines established in the literature. 2.Missing key methodological details: The paper does not provide much information of the various models used as components in the agentic framework. For instance, which encoders serve as the single and multimodal models. No details on how radiomic features are obtained for traditional classifiers. 3.No ablation of core contribution: The paper does not explicitly demonstrate which components of the framework contributes to the stated gains. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission does not provide sufficient information for reproducibility. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper proposes an agentic framework with a human in the loop that explicitly accounts for model uncertainty. However, the experimental evaluation lacks rigorous due to insufficient baseline comparisons, absence of ablation studies of key components and limited methodological transparency. As a result it is difficult to attribute performance Gaines to the proposed contributions or assess their significance relative to existing approaches. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The primary reason for the earlier weak reject recommendation was the lack of an ablation study evaluating which components were responsible for the reported performance gains. Without such analysis, it was difficult to clearly identify the paper’s specific contribution beyond incremental improvements achieved through combining existing methods. The authors have acknowledged this limitation in their rebuttal and indicated that they plan to include an ablation study in the revised version. Author Feedback We thank the reviewers (R1, R2, R3) and the Meta-Reviewer for recognizing the novelty and clinical relevance of the proposed ClinLoop framework. We are encouraged that R1 and R2 recommended acceptance, while R3’s weak-reject recommendation mainly concerns clearer experimental details and additional analysis. We are committed to releasing the code upon acceptance and reporting statistical analysis, including p-values, in the final paper. R1: Clinician expertise and reviewer variability. The clinician-in-the-loop stage involved three breast imaging/oncology clinicians with 12, 8, and 5 years of experience, respectively. Disagreements were resolved by consensus; unresolved cases were assigned lower confidence tags rather than treated as high-confidence gold labels. As described in Sec. 3.4, all deferred cases and a budgeted subset of high-impact samples are reviewed, and confidence-tagged labels are fed back for iterative updates. Together with the ensemble disagreement check in Sec. 3.2, model-level uncertainty pre-filters ambiguous predictions for prioritized review, while confidence-weighted retraining down-weights uncertain judgments. This design mitigates both model uncertainty and inter-reader variability across different expertise levels. R1/R2/R3: Code and reproducibility. We will release the training/evaluation code, configuration files, split-generation scripts, preprocessing instructions, and trained model recipes upon acceptance. The clinical images cannot be publicly released due to institutional governance, but we will provide sufficient implementation details to reproduce the method on comparable data. R2: Statistical analysis. We agree that statistical testing should be reported. The manuscript uses 5-fold patient-level cross-validation with a held-out calibration split and reports discrimination, calibration, and selective-prediction metrics. We have now performed paired Wilcoxon signed-rank tests across the five folds comparing ClinLoop with the strongest non-ClinLoop baseline. The main improvements are statistically significant (p&lt;0.01). We will add mean±std and p-values for Macro-F1/Joint-Acc, ECE, and selective risk. R3: Baselines and methodological details. We agree that the baseline descriptions were too compressed. We will expand Secs. 4.1–4.3 to clarify that all deep baselines use the same patient-level folds, preprocessing, augmentation, optimizer, and training schedule. Single-modality baselines use 3D ResNet-50/MedicalNet for CT/MRI and EfficientNet-B4/ImageNet for DM. Missing-modality baselines include late fusion, MoE-style fusion, and modality dropout, all re-implemented under the same protocol. Radiomics baselines use an IBSI-compliant PyRadiomics pipeline with first-order, shape, and texture features (GLCM/GLRLM/GLSZM), ICC-based reproducibility filtering, LASSO selection, and 5-fold CV-tuned LR/SVM. LLM baselines use the same case inputs described in Sec. 4.3 and map outputs to TNM labels. For ClinLoop, CT/MRI use slice-based attention aggregation, DM uses a 2D CNN backbone, and multimodal fusion is conditioned on a modality mask to support arbitrary input subsets. R3: Ablation and component contribution. We agree that a dedicated ablation should be made explicit. We will add component-wise ablations for mask-conditioned fusion, ensemble/TTA uncertainty, conformal QA, modality-consistency checking, calibrated pseudo-labeling, and closed-loop clinician feedback. Tables 2 and 3 already show the benefit of the full loop; the added ablation will make the source of the gains clearer. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper proposes a novel human–AI collaborative agent framework for breast cancer diagnosis in the face of incomplete multimodal imaging data. Details that are missing include: statistical analysis (p-values) to support comparisons, ablation study to support which components are responsible for the reported performance gains, and the number of clinical experts involved or their expertise level. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The authors have satisfactorily addressed the questions raised in the reviews. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. This paper addresses a clinically relevant problem with a novel human-AI collaborative framework. The authors have successfully addressed the concerns raised regarding statistical significance (e.g. p-values) and component contribution with an ablation study. All reviewers now recommend acceptance given the additions. The commitment to code release further strengthens reproducibility, making it a valuable contribution to the MICCAI community. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The overall reviewer rating is highly positive, highlighing the interesting and clinically relevant idea. Weaknesses such as statistical details were properly addressed in the rebuttal. back to top","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<meta
+  name="keywords"
+  content="Xie, Hui,Wang, Ziyang,Zhu, Sheng,Wang, Zhiqiang,Zhang, Zhuoneng,Wang, Fangyijie,Zhang, Tingfeng,Ma, Jie,Tan, Tao" />
+
+
+<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+
+<link rel="apple-touch-icon" sizes="57x57" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-57x57.png"/>
+<link rel="apple-touch-icon" sizes="60x60" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-60x60.png"/>
+<link rel="apple-touch-icon" sizes="72x72" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-72x72.png"/>
+<link rel="apple-touch-icon" sizes="76x76" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-76x76.png"/>
+<link rel="apple-touch-icon" sizes="114x114" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-114x114.png"/>
+<link rel="apple-touch-icon" sizes="120x120" href=".https://conferences.miccai.org/2026/files/images/favicon/apple-icon-120x120.png"/>
+<link rel="apple-touch-icon" sizes="144x144" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-144x144.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-180x180.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="https://conferences.miccai.org/2026/files/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="96x96" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-96x96.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-16x16.png"/>
+
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="MICCAI 2026 - Open Access - "
+  href="/miccai-2026/feed.xml" />
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="/miccai-2026/assets/css/base.css" />
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="/miccai-2026/assets/css/highlight.css" />
+
+<!--[if lt IE 9]>
+  <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+<!--<script
+
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async>
+</script>
+
+-->
+
+<!-- <script src="/assets/scripts/jekyllpaper.js" async></script> -->
+<script src="/miccai-2026/assets/scripts/jekyllpaper.js" async></script>
+<script
+  src="https://unpkg.com/mermaid@8.5.1/dist/mermaid.min.js"
+  onload="javascript:loadMermaid();"
+  async>
+</script>
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$', '$'], ["\\(", "\\)"] ],
+      displayMath: [ ['$$', '$$'], ["\\[", "\\]"] ],
+      processEscapes: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+    //,
+    //displayAlign: "left",
+    //displayIndent: "2em"
+  });
+</script>
+<!--<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML" type="text/javascript"></script> -->
+
+  </head>
+  <body>
+    <div class="container-wrapper">
+      <header class="container-header">
+        <div class="header-info">
+
+  <p style="text-align:center;"><img src="/miccai-2026/assets/images/miccai2026-banner.png" alt="MICCAI banner" width="100%"></p>
+  <br><br>
+  <span class="header-info-name">MICCAI 2026 - Open Access</span>
+  <span class="header-info-desc"></span>
+  <br><br>
+  <span>
+<!--
+<h2><i><font color="green">This page contains the open access versions of the MICCAI 2026 papers, provided by the MICCAI Society in agreement with Springer. 
+  These versions have a content identical to the accepted versions, and only differ in the format and added watermark; the final published version of the proceedings is available on <a href="https://conferences.miccai.org/2026/en/PROCEEDINGS.html" target="_blank">SpringerLink</a>.
+  They are made available here to facilitate timely dissemination of research work, in line with the MICCAI Society's commitment to open science. Copyright and all rights therein are retained by authors or by other copyright holders. Anyone copying this material is expected to adhere to the terms and conditions invoked by each author's copyright.
+</i></h2></font>
+-->
+<h2><i><font color="green">This page contains the open access versions of the MICCAI 2026 papers, provided by the MICCAI Society in agreement with Springer. 
+  These versions have a content identical to the accepted versions, and only differ in the format and added watermark; the final published version of the proceedings is available on <a href="https://link.springer.com/book/10.1007/978-3-032-38059-3" target=_blank">SpringerLink</a>.
+  They are made available here to facilitate timely dissemination of research work, in line with the MICCAI Society's commitment to open science. Copyright and all rights therein are retained by authors or by other copyright holders. Anyone copying this material is expected to adhere to the terms and conditions invoked by each author's copyright.
+</i></h2></font>
+
+<br>
+</span>
+</div>
+<!--
+
+<nav class="header-nav">
+  <ul class="header-main-nav">
+    <h2> 
+    
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/"> 
+        
+          <b>List of Papers</b> |
+        
+      </a>
+    </li>
+      
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/categories"> 
+        
+          <b>Browse by Subject Areas</b> |
+        
+      </a>
+    </li>
+      
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/tags"> 
+        
+          <b>Author List</b> |
+        
+      </a>
+    </li>
+      
+    </h2>
+  </ul>
+</nav>
+-->
+      </header>
+      <main class="container-main">
+        <!-- <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script> -->
+
+<article class="container-post">
+  <div class="post-title">
+    <h1><span style="color:#1040a7"><b>ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data</b></span></h1>
+  </div>
+  
+  <div class="post-author print-post-author">
+    <span>Kitty K. Wong</span>
+  </div>
+  <div class="post-tags">
+    <!--<span>Author List</span>-->
+    <span><b> <h2>Author(s): </h2></b></span>
+    
+    <a href="/miccai-2026/tags#Xie, Hui"
+      class="post-category">
+      Xie, Hui
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Wang, Ziyang"
+      class="post-category">
+      Wang, Ziyang
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Zhu, Sheng"
+      class="post-category">
+      Zhu, Sheng
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Wang, Zhiqiang"
+      class="post-category">
+      Wang, Zhiqiang
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Zhang, Zhuoneng"
+      class="post-category">
+      Zhang, Zhuoneng
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Wang, Fangyijie"
+      class="post-category">
+      Wang, Fangyijie
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Zhang, Tingfeng"
+      class="post-category">
+      Zhang, Tingfeng
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Ma, Jie"
+      class="post-category">
+      Ma, Jie
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Tan, Tao"
+      class="post-category">
+      Tan, Tao
+    </a> |  
+    
+  </div>
+  
+
+  <hr>
+    
+   
+  <div class="post-content">
+    <!--
+    <div class="post-categories">
+      <h2><span style="color:#1040a7">Paper Topic(s):</span></h2> 
+      
+      
+      <a 
+        href="/miccai-2026/categories#Body -> Breast"
+        class="post-category">
+        Body -> Breast
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> MRI"
+        class="post-category">
+        Modalities -> MRI
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> Other"
+        class="post-category">
+        Modalities -> Other
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Computer-Aided Diagnosis"
+        class="post-category">
+        Applications -> Computer-Aided Diagnosis
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Deep Learning"
+        class="post-category">
+        Machine Learning -> Deep Learning
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Surgery -> Other"
+        class="post-category">
+        Surgery -> Other
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Special Topic -> AI for Population Health, Public Health & Epidemiology"
+        class="post-category">
+        Special Topic -> AI for Population Health, Public Health & Epidemiology
+      </a>
+      
+    
+    </div>
+    <div class="post-tags">
+      
+      <h2><span style="color:#1040a7">Author(s):</span></h2> 
+      
+      <a href="/miccai-2026/tags#Xie, Hui"
+        class="post-tags">
+        Xie, Hui
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Ziyang"
+        class="post-tags">
+        Wang, Ziyang
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhu, Sheng"
+        class="post-tags">
+        Zhu, Sheng
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Zhiqiang"
+        class="post-tags">
+        Wang, Zhiqiang
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhang, Zhuoneng"
+        class="post-tags">
+        Zhang, Zhuoneng
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Fangyijie"
+        class="post-tags">
+        Wang, Fangyijie
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhang, Tingfeng"
+        class="post-tags">
+        Zhang, Tingfeng
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Ma, Jie"
+        class="post-tags">
+        Ma, Jie
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Tan, Tao"
+        class="post-tags">
+        Tan, Tao
+      </a> |  
+      
+    </div>
+  -->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+
+    .sidenav {
+      width: 200px;
+      position: fixed;
+      z-index: 1;
+      top: 350px;
+      left: 0px;
+      background: #eee;
+      overflow-x: hidden;
+      padding: 0px 0;
+    }
+  
+    .sidenav a {
+      padding: 6px 8px 6px 16px;
+      text-decoration: none;
+      font-size: 16px;
+      color: #2196F3;
+      color: #FF4500;
+      display: block;
+    }
+  
+    .sidenav a:hover {
+      color: #064579;
+    }
+    </style>
+  </head>
+
+  <div class="sidenav">
+    <a href="#abstract-id">Paper Info</a>
+    <a href="#review-id">Reviews</a>
+    <a href="#authorFeedback-id">Author Feedback</a>
+    <a href="#metareview-id">Meta-Review</a>
+    <!-- <a href="#postrebuttal-id">Post-rebuttal Meta-Reviews</a> -->
+    <a href="">Back to top</a>
+    <hr style="height:1px;border-width:0;color:#FF4500;background-color:gray">
+    
+      <a href="/miccai-2026/"> 
+        
+          List of Papers
+        
+      </a>
+      
+      <a href="/miccai-2026/categories"> 
+        
+          Browse by Subject Areas
+        
+      </a>
+      
+      <a href="/miccai-2026/tags"> 
+        
+          Author List
+        
+      </a>
+      
+    
+
+  </div>
+
+    <h1 id="abstract-id">Abstract</h1>
+<p>Breast cancer imaging is multimodal but often incomplete: in routine care, patients may have CT, MRI, or digital mammography, and only a subset has all modalities. We study diagnosis from heterogeneous, partially observed imaging and propose ClinLoop, a human–AI workflow with two agents. A diagnosis agent predicts malignancy from the available modalities using modality-specific encoders and a missing-modality fusion module. A quality-assurance agent estimates uncertainty with an ensemble and defers low-confidence or discordant cases. Deferred cases are reviewed by a clinician, and the confirmed labels are fed back to update the model. This loop reduces manual review while keeping a safe fallback for uncertain and out-of-distribution inputs. We evaluate on a private cohort of 3108 patients with non-uniform modality availability (CT+MRI, CT-only, MRI-only, or mammography-only) and TNM staging. In five-fold patient-level cross-validation, ClinLoop improves AUROC and calibration compared with single-modality models and standard multimodal fusion baselines, with consistent gains across modality subgroups. ClinLoop supports practical deployment under missing data and limited expert time.
+<br /><br /></p>
+
+<h1 id="link-id">Links to Paper and Supplementary Materials</h1>
+<p>Main Paper (Open Access Version): <a href="https://papers.miccai.org/miccai-2026/paper/2960_paper.pdf" target="_blank">https://papers.miccai.org/miccai-2026/paper/2960_paper.pdf</a></p>
+
+<p>SharedIt Link: Not yet available</p>
+
+<p>SpringerLink (DOI): Not yet available</p>
+
+<p>Supplementary Material: Not Submitted
+<br /><br /></p>
+
+<h1 id="code-id">Link to the Code Repository</h1>
+<p>N/A
+<br /><br /></p>
+
+<h1 id="dataset-id">Link to the Dataset(s)</h1>
+<p>N/A
+<br /><br /></p>
+
+<h1 id="bibtex-id">BibTex</h1>
+<pre><code class="language-{verbatim}">@InProceedings{XieHui_ClinLoop_MICCAI2026,
+        author = { Xie, Hui AND Wang, Ziyang AND Zhu, Sheng AND Wang, Zhiqiang AND Zhang, Zhuoneng AND Wang, Fangyijie AND Zhang, Tingfeng AND Ma, Jie AND Tan, Tao},
+        title = { { ClinLoop: Human-AI Collaborative Agents for Multimodal Breast Cancer Diagnosis Under Incomplete Clinical Data } },
+        booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+        year = {2026},
+        publisher = {Springer Nature Switzerland},
+        volume = {LNCS 16885},
+        month = {September},
+        page = {pending}
+}
+
+</code></pre>
+
+<hr />
+<h1 id="review-id">Reviews</h1>
+
+<h3 id="review-1">Review #1</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The paper proposes ClinLoop, which is a human–AI framework for breast cancer diagnosis from incomplete multimodal imaging that integrates modality-specific learning with uncertainty-aware clinician feedback, improving performance and reliability across heterogeneous data settings.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>Overall, the idea presented in the paper is interesting and novel. The proposed ClinLoop framework addresses the problem of missing modality for breast cancer diagnosis through a collaborative AI–expert approach, and the reported performance is supportive of its effectiveness.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>1) How is model performance affected by the experts’ level of expertise and years of experience? 
+2) Additionally, how many experts were involved in this study? Are multiple clinicians involved in annotating the same case, and if so, how are potential discrepancies between their assessments handled?
+3) The paper does not provide information on whether the code will be released.</p>
+
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Satisfactory</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(5) Accept — should be accepted, independent of rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>The paper proposes ClinLoop, a novel and interesting approach that leverages human–AI collaboration to handle missing clinical information in breast cancer diagnosis. The experimental results support the effectiveness of the proposed method.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Confident but not absolutely certain (3)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>Authors addressed my concerns.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h3 id="review-2">Review #2</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The paper proposes a simple two-agent human–AI system that can detect uncertain cases and send them to clinicians for review, and a flexible model that works even when some imaging types are missing, achieving better performance and reducing the workload for clinicians compared to existing methods.</p>
+
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>The authors proposed ClinLoop, a human–AI collaborative workflow for multimodal breast cancer staging under real-world missing modalities. The idea is interesting and clinically relevant.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>Statistical analysis, including p-values, should be provided to support the comparisons between methods.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Good</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission does not mention open access to source code or data, but provides a clear and detailed description of the algorithm to ensure reproducibility.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(5) Accept — should be accepted, independent of rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>The authors proposed ClinLoop, a human–AI collaborative workflow for multimodal breast cancer staging under real-world missing modalities. The idea is interesting and clinically relevant.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Very confident (4)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h3 id="review-3">Review #3</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The paper proposes a ClinLoop, a human-AI collaborative agent framework for multimodal breast cancer diagnosis under scenarios of incomplete clinical data. Multimodal inputs include CT, MRI and mammography. They employ fusion methods to handle missing clinical data. The method consists of an annotator agent responsible for generating pseudo labels along with calibration and confidence weights, which are leveraged by the quality assurance agent for decision whether to defer to human review or not. The quality assurance agent measures uncertainty using an ensemble of K models and test time augmentation, selecting or deferring cases based on a non-conformity score. Deferred cases are reviewed a human fed back into the loop. The authors compare the performance of their method to off-the shelf LLMs and traditional classifiers like logistic regression and SVMs.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>1.Realistic clinical setting: The paper leverages data that constitutes realistic clinical scenarios where clinical data is typically not available for all patients in the cohort.
+2.Addresses model uncertainty: The paper proposes a method to address uncertainty of AI methods by explicitly calibrating and deferring to a human for review
+3.Incremental/active learning: The paper provides a way to use human provided feedback to improve the subsequent performance of the system</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>1.Weak baselines: The paper assesses performance on single and multimodal models whose architecture or training scheme is not explicitly stated. The authors neither state if these are external baselines established in the literature.
+2.Missing key methodological details: The paper does not provide much information of the various models used as components in the agentic framework. For instance, which encoders serve as the single and multimodal models. No details on how radiomic features are obtained for traditional classifiers.
+3.No ablation of core contribution: The paper does not explicitly demonstrate which components of the framework contributes to the stated gains.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Satisfactory</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission does not provide sufficient information for reproducibility.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>The paper proposes an agentic framework with a human in the loop that explicitly accounts for model uncertainty. However, the experimental evaluation lacks rigorous due to insufficient baseline comparisons, absence of ablation studies of key components and limited methodological transparency. As a result it is difficult to attribute performance Gaines to the proposed contributions or assess their significance relative to existing approaches.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Confident but not absolutely certain (3)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>The primary reason for the earlier weak reject recommendation was the lack of an ablation study evaluating which components were responsible for the reported performance gains. Without such analysis, it was difficult to clearly identify the paper’s specific contribution beyond incremental improvements achieved through combining existing methods. The authors have acknowledged this limitation in their rebuttal and indicated that they plan to include an ablation study in the revised version.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<h2><br /><br /></h2>
+<h1 id="authorFeedback-id">Author Feedback</h1>
+<blockquote>
+  <p>We thank the reviewers (R1, R2, R3) and the Meta-Reviewer for recognizing the novelty and clinical relevance of the proposed ClinLoop framework. We are encouraged that R1 and R2 recommended acceptance, while R3’s weak-reject recommendation mainly concerns clearer experimental details and additional analysis. We are committed to releasing the code upon acceptance and reporting statistical analysis, including p-values, in the final paper.</p>
+
+  <p>R1: Clinician expertise and reviewer variability. The clinician-in-the-loop stage involved three breast imaging/oncology clinicians with 12, 8, and 5 years of experience, respectively. Disagreements were resolved by consensus; unresolved cases were assigned lower confidence tags rather than treated as high-confidence gold labels. As described in Sec. 3.4, all deferred cases and a budgeted subset of high-impact samples are reviewed, and confidence-tagged labels are fed back for iterative updates. Together with the ensemble disagreement check in Sec. 3.2, model-level uncertainty pre-filters ambiguous predictions for prioritized review, while confidence-weighted retraining down-weights uncertain judgments. This design mitigates both model uncertainty and inter-reader variability across different expertise levels.</p>
+
+  <p>R1/R2/R3: Code and reproducibility. We will release the training/evaluation code, configuration files, split-generation scripts, preprocessing instructions, and trained model recipes upon acceptance. The clinical images cannot be publicly released due to institutional governance, but we will provide sufficient implementation details to reproduce the method on comparable data.</p>
+
+  <p>R2: Statistical analysis. We agree that statistical testing should be reported. The manuscript uses 5-fold patient-level cross-validation with a held-out calibration split and reports discrimination, calibration, and selective-prediction metrics. We have now performed paired Wilcoxon signed-rank tests across the five folds comparing ClinLoop with the strongest non-ClinLoop baseline. The main improvements are statistically significant (p&lt;0.01). We will add mean±std and p-values for Macro-F1/Joint-Acc, ECE, and selective risk.</p>
+
+  <p>R3: Baselines and methodological details. We agree that the baseline descriptions were too compressed. We will expand Secs. 4.1–4.3 to clarify that all deep baselines use the same patient-level folds, preprocessing, augmentation, optimizer, and training schedule. Single-modality baselines use 3D ResNet-50/MedicalNet for CT/MRI and EfficientNet-B4/ImageNet for DM. Missing-modality baselines include late fusion, MoE-style fusion, and modality dropout, all re-implemented under the same protocol. Radiomics baselines use an IBSI-compliant PyRadiomics pipeline with first-order, shape, and texture features (GLCM/GLRLM/GLSZM), ICC-based reproducibility filtering, LASSO selection, and 5-fold CV-tuned LR/SVM. LLM baselines use the same case inputs described in Sec. 4.3 and map outputs to TNM labels. For ClinLoop, CT/MRI use slice-based attention aggregation, DM uses a 2D CNN backbone, and multimodal fusion is conditioned on a modality mask to support arbitrary input subsets.</p>
+
+  <p>R3: Ablation and component contribution. We agree that a dedicated ablation should be made explicit. We will add component-wise ablations for mask-conditioned fusion, ensemble/TTA uncertainty, conformal QA, modality-consistency checking, calibrated pseudo-labeling, and closed-loop clinician feedback. Tables 2 and 3 already show the benefit of the full loop; the added ablation will make the source of the gains clearer.</p>
+</blockquote>
+
+<p><br /><br /></p>
+
+<hr />
+<h1 id="metareview-id">Meta-Review</h1>
+
+<h2 id="meta-review-1">Meta-review #1</h2>
+<ul>
+  <li><strong>Your recommendation</strong>
+    <blockquote>
+      <p>Invite for Rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your decision.  In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal.</strong>
+    <blockquote>
+      <p>The paper proposes a novel human–AI collaborative agent framework for breast cancer diagnosis in the face of incomplete multimodal imaging data. Details that are missing include: statistical analysis (p-values) to support comparisons, ablation study to support which components are responsible for the reported performance gains, and the number of clinical experts involved or their expertise level.</p>
+
+    </blockquote>
+  </li>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>The authors have satisfactorily addressed the questions raised in the reviews.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h2 id="meta-review-2">Meta-review #2</h2>
+<ul>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>This paper addresses a clinically relevant problem with a novel human-AI collaborative framework. The authors have successfully addressed the concerns raised regarding statistical significance (e.g. p-values) and component contribution with an ablation study. All reviewers now recommend acceptance given the additions. The commitment to code release further strengthens reproducibility, making it a valuable contribution to the MICCAI community.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h2 id="meta-review-3">Meta-review #3</h2>
+<ul>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>The overall reviewer rating is highly positive, highlighing the interesting and clinically relevant idea. Weaknesses such as statistical details were properly addressed in the rebuttal.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br />
+<a href=""><b>back to top</b></a></p>
+
+<hr />
+
+
+  </div>
+
+  <div class="post-info">
+    <!--
+    <div class="post-date">
+      Poster presentation date:  
+      2026-09-21
+      -->
+      <!--
+      
+        ,
+        updated at 
+        2026-09-21
+      
+      .
+      
+    </div>
+    -->
+    <!--
+    
+    <div class="post-author">
+      Author: Kitty K. Wong
+    </div>
+    
+    -->
+    <div class="post-categories">
+      <span><b>Topic(s): </b></span>
+      
+      <a 
+        href="/miccai-2026/categories#Body -> Breast"
+        class="post-category">
+        Body -> Breast
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> MRI"
+        class="post-category">
+        Modalities -> MRI
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> Other"
+        class="post-category">
+        Modalities -> Other
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Computer-Aided Diagnosis"
+        class="post-category">
+        Applications -> Computer-Aided Diagnosis
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Deep Learning"
+        class="post-category">
+        Machine Learning -> Deep Learning
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Surgery -> Other"
+        class="post-category">
+        Surgery -> Other
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Special Topic -> AI for Population Health, Public Health & Epidemiology"
+        class="post-category">
+        Special Topic -> AI for Population Health, Public Health & Epidemiology
+      </a> |
+      
+    </div>
+    <div class="post-tags">
+      <!--<span>Author List</span>-->
+      <span><b> Author(s): </b></span>
+      
+      <a href="/miccai-2026/tags#Xie, Hui"
+        class="post-category">
+        Xie, Hui
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Ziyang"
+        class="post-category">
+        Wang, Ziyang
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhu, Sheng"
+        class="post-category">
+        Zhu, Sheng
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Zhiqiang"
+        class="post-category">
+        Wang, Zhiqiang
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhang, Zhuoneng"
+        class="post-category">
+        Zhang, Zhuoneng
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Fangyijie"
+        class="post-category">
+        Wang, Fangyijie
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Zhang, Tingfeng"
+        class="post-category">
+        Zhang, Tingfeng
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Ma, Jie"
+        class="post-category">
+        Ma, Jie
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Tan, Tao"
+        class="post-category">
+        Tan, Tao
+      </a> |  
+      
+    </div>
+    <div class="post-other">
+      
+      <div>
+        <span><b>
+          Next paper: 
+        </b>
+        </span>
+        <a href="/miccai-2026/0174-Paper1181.html">
+          ClinRAG-GRAPH: Clinical-Prior Retrieval-Augmented Graph Model with Domain Adversarial Learning for Breast pCR Prediction
+        </a>
+      </div>
+      
+      
+      <div>
+        <span><b>
+          Previous paper: 
+        </b>
+        </span>
+        <a href="/miccai-2026/0172-Paper1023.html">
+          Clinically-Grounded Hierarchical Classification for Consistent Chest X-ray Interpretation
+        </a>
+      </div>
+      
+    </div>
+    
+  </div>
+</article>
+
+      </main>
+      <footer class="container-footer">
+        <div class="footer-copyright">
+  <span class="footer-copyright-text float-left">
+    Copyright &copy; 2026. The MICCAI Society
+  </span>
+  
+  <span class="footer-copyright-text float-right">
+    MICCAI 2026 Open Access</a>.
+  </span>
+
+</div>
+
+
+      </footer>
+    </div>
+  </body>
+</html>

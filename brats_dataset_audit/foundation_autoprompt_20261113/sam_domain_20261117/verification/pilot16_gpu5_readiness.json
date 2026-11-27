@@ -1,0 +1,61 @@
+{
+  "schema": "sam_domain_pilot16_readiness_v1",
+  "ready_for_separate_review": true,
+  "automatically_started_training": false,
+  "our_cache_pid": 1138072,
+  "our_cache_exited": true,
+  "cache_counts": {
+    "train": 16,
+    "val": 8
+  },
+  "gpu_readings_20seconds_apart": [
+    {
+      "gpu": 5,
+      "utilization_percent": 0,
+      "free_mib": 24984,
+      "resident_processes": [
+        {
+          "pid": 1093136,
+          "memory_mib": 7504,
+          "program": "/database/huangbingxin_envs/envs/pytorch2.0/bin/python"
+        }
+      ]
+    },
+    {
+      "gpu": 5,
+      "utilization_percent": 0,
+      "free_mib": 24984,
+      "resident_processes": [
+        {
+          "pid": 1093136,
+          "memory_mib": 7504,
+          "program": "/database/huangbingxin_envs/envs/pytorch2.0/bin/python"
+        }
+      ]
+    },
+    {
+      "gpu": 5,
+      "utilization_percent": 3,
+      "free_mib": 24984,
+      "resident_processes": [
+        {
+          "pid": 1093136,
+          "memory_mib": 7504,
+          "program": "/database/huangbingxin_envs/envs/pytorch2.0/bin/python"
+        }
+      ]
+    }
+  ],
+  "caches": {
+    "train": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_domain_20261117/cache_train16_WT/cache.json",
+      "sha256": "34d1316336ae46f16ffa0d3a0672e95a216cca7e60cbe92e4d8b51ae3ff29497"
+    },
+    "val": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_domain_20261117/cache_val8_WT/cache.json",
+      "sha256": "80a8582d7935cf32ab3848d4fe21299855ea58201f4e383c64ffd076c5c57d92"
+    }
+  },
+  "note": "Idle GPU5 can contain external resident processes; these are recorded, never signaled. Training launch requires its own resource review.",
+  "seconds_waited": 927.2113798018545
+}

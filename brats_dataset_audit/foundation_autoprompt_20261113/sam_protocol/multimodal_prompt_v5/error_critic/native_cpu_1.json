@@ -1,0 +1,246 @@
+{
+  "schema": "sam_signed_error_critic_train_ablation_v1",
+  "split": "training patients excluded from critic fitting",
+  "n_cases": 4,
+  "model": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/multimodal_prompt_v5/error_critic/critic.joblib",
+    "sha256": "cf5b857f8a38ccd9330af51b433ed90cc8b5ccd7c68d843e32c1dd128a4d4b8e"
+  },
+  "mean": {
+    "critic_mask_gain_pp": -0.10177436640968907,
+    "actual_192_gain_pp": -0.7216249844952181,
+    "actual_192_gated_gain_pp": 0.029128978838457442
+  },
+  "proposal_only": false,
+  "execution_device": "cpu",
+  "per_case": [
+    {
+      "case_id": "BraTS2021_00018",
+      "prompts": [
+        {
+          "point": [
+            140,
+            170,
+            100
+          ],
+          "box": [
+            [
+              138,
+              143
+            ],
+            [
+              169,
+              173
+            ],
+            [
+              100,
+              101
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 89,
+          "span_slices": 13,
+          "appearance_distance": 0.5953678488731384
+        },
+        null
+      ],
+      "point_is_error": [
+        true,
+        null
+      ],
+      "baseline_WT_pct": 97.17559058845808,
+      "critic_mask_gain_pp": -0.00075958734088033,
+      "actual_192_gain_pp": 0.0,
+      "actual_192_gated_gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00088",
+      "prompts": [
+        {
+          "point": [
+            107,
+            171,
+            103
+          ],
+          "box": [
+            [
+              105,
+              111
+            ],
+            [
+              169,
+              174
+            ],
+            [
+              103,
+              104
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 39,
+          "span_slices": 5,
+          "appearance_distance": 0.5655737519264221
+        },
+        {
+          "point": [
+            130,
+            146,
+            78
+          ],
+          "box": [
+            [
+              129,
+              135
+            ],
+            [
+              142,
+              149
+            ],
+            [
+              78,
+              79
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 32,
+          "span_slices": 5,
+          "appearance_distance": 0.5806010961532593
+        }
+      ],
+      "point_is_error": [
+        true,
+        true
+      ],
+      "baseline_WT_pct": 96.8739200611474,
+      "critic_mask_gain_pp": 0.06191135479795662,
+      "actual_192_gain_pp": -1.8228674537655678,
+      "actual_192_gated_gain_pp": 0.008729970977654489
+    },
+    {
+      "case_id": "BraTS2021_00146",
+      "prompts": [
+        {
+          "point": [
+            105,
+            115,
+            98
+          ],
+          "box": [
+            [
+              104,
+              109
+            ],
+            [
+              113,
+              118
+            ],
+            [
+              98,
+              99
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 11,
+          "span_slices": 3,
+          "appearance_distance": 0.1689189225435257
+        },
+        {
+          "point": [
+            107,
+            84,
+            87
+          ],
+          "box": [
+            [
+              104,
+              110
+            ],
+            [
+              82,
+              86
+            ],
+            [
+              87,
+              88
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 20,
+          "span_slices": 7,
+          "appearance_distance": 0.07094594836235046
+        }
+      ],
+      "point_is_error": [
+        false,
+        false
+      ],
+      "baseline_WT_pct": 94.65924208245916,
+      "critic_mask_gain_pp": 0.03553950605497391,
+      "actual_192_gain_pp": -0.2346164442817269,
+      "actual_192_gated_gain_pp": 0.10087556583989965
+    },
+    {
+      "case_id": "BraTS2021_00193",
+      "prompts": [
+        {
+          "point": [
+            98,
+            140,
+            28
+          ],
+          "box": [
+            [
+              96,
+              103
+            ],
+            [
+              137,
+              157
+            ],
+            [
+              28,
+              29
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 216,
+          "span_slices": 8,
+          "appearance_distance": 0.7425742745399475
+        },
+        {
+          "point": [
+            117,
+            124,
+            74
+          ],
+          "box": [
+            [
+              114,
+              119
+            ],
+            [
+              121,
+              127
+            ],
+            [
+              74,
+              75
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 8,
+          "span_slices": 1,
+          "appearance_distance": 1.52970290184021
+        }
+      ],
+      "point_is_error": [
+        false,
+        true
+      ],
+      "baseline_WT_pct": 97.16683259849239,
+      "critic_mask_gain_pp": -0.5037887391508065,
+      "actual_192_gain_pp": -0.8290160399335775,
+      "actual_192_gated_gain_pp": 0.00691037853627563
+    }
+  ]
+}

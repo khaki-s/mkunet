@@ -1,0 +1,915 @@
+{
+  "n_cases": 25,
+  "scope": "validation evaluation after label-free proposal inference",
+  "cohort": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/balanced_errors_v6/cohort.json",
+    "sha256": "b81337b4d63a022441e38c866c8d7a436dd7d9481d33c9cf69cf9c9a916d5209"
+  },
+  "truth": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/manifests/val80.json",
+    "sha256": "64ec2dedcf9b575464effbafdbea63963eecb2b58b97789b85550703cf65442f"
+  },
+  "totals": {
+    "raw_p50": {
+      "fn": 135210,
+      "fn_near_6mm": 100954,
+      "fn_far_12mm": 24345,
+      "fn_reached": 85149,
+      "fn_near_reached": 79870,
+      "fn_far_reached": 2407,
+      "fp": 109325,
+      "fp_removed": 1149,
+      "true_positive_removed": 888,
+      "false_positive_added": 468546
+    },
+    "high_confidence": {
+      "fn": 135210,
+      "fn_near_6mm": 100954,
+      "fn_far_12mm": 24345,
+      "fn_reached": 44653,
+      "fn_near_reached": 42404,
+      "fn_far_reached": 1188,
+      "fp": 109325,
+      "fp_removed": 588,
+      "true_positive_removed": 219,
+      "false_positive_added": 86610
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "BraTS2021_00511",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00511/proposal.json",
+        "sha256": "9c2ef413102e02b99333eb9ccec8512783dcd142e943a737ae2db7fdb761f9ec"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 1511,
+          "fn_near_6mm": 1498,
+          "fn_far_12mm": 0,
+          "fn_reached": 1196,
+          "fn_near_reached": 1196,
+          "fn_far_reached": 0,
+          "fp": 8448,
+          "fp_removed": 31,
+          "true_positive_removed": 0,
+          "false_positive_added": 28224,
+          "oracle_gain_pp": 0.6824329738838064
+        },
+        "high_confidence": {
+          "fn": 1511,
+          "fn_near_6mm": 1498,
+          "fn_far_12mm": 0,
+          "fn_reached": 622,
+          "fn_near_reached": 622,
+          "fn_far_reached": 0,
+          "fp": 8448,
+          "fp_removed": 31,
+          "true_positive_removed": 0,
+          "false_positive_added": 4224,
+          "oracle_gain_pp": 0.3634754378068483
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00529",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00529/proposal.json",
+        "sha256": "a99bf5e15bb51b58f3f4c98041dd73e0b2feb2ac79508d415db8c693beac7ccb"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 9297,
+          "fn_near_6mm": 7284,
+          "fn_far_12mm": 664,
+          "fn_reached": 3959,
+          "fn_near_reached": 3959,
+          "fn_far_reached": 0,
+          "fp": 1628,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 6529,
+          "oracle_gain_pp": 4.110288215313595
+        },
+        "high_confidence": {
+          "fn": 9297,
+          "fn_near_6mm": 7284,
+          "fn_far_12mm": 664,
+          "fn_reached": 1267,
+          "fn_near_reached": 1267,
+          "fn_far_reached": 0,
+          "fp": 1628,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 1163,
+          "oracle_gain_pp": 1.3495045493331026
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00539",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00539/proposal.json",
+        "sha256": "c19a783f56d64bd739be60679506899f29dc7a0eef3f654fa09586effc790f16"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 7099,
+          "fn_near_6mm": 6875,
+          "fn_far_12mm": 67,
+          "fn_reached": 4507,
+          "fn_near_reached": 4500,
+          "fn_far_reached": 0,
+          "fp": 2414,
+          "fp_removed": 108,
+          "true_positive_removed": 1,
+          "false_positive_added": 8034,
+          "oracle_gain_pp": 1.824290432703779
+        },
+        "high_confidence": {
+          "fn": 7099,
+          "fn_near_6mm": 6875,
+          "fn_far_12mm": 67,
+          "fn_reached": 1675,
+          "fn_near_reached": 1675,
+          "fn_far_reached": 0,
+          "fp": 2414,
+          "fp_removed": 108,
+          "true_positive_removed": 0,
+          "false_positive_added": 1119,
+          "oracle_gain_pp": 0.7106272615686637
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00544",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00544/proposal.json",
+        "sha256": "4609e5283752e5803bad0a08b7e7b6f720664b1ecc8d07d72840ee25aea7530f"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 1018,
+          "fn_near_6mm": 1012,
+          "fn_far_12mm": 0,
+          "fn_reached": 709,
+          "fn_near_reached": 709,
+          "fn_far_reached": 0,
+          "fp": 2730,
+          "fp_removed": 1,
+          "true_positive_removed": 1,
+          "false_positive_added": 7264,
+          "oracle_gain_pp": 1.2823910859988907
+        },
+        "high_confidence": {
+          "fn": 1018,
+          "fn_near_6mm": 1012,
+          "fn_far_12mm": 0,
+          "fn_reached": 356,
+          "fn_near_reached": 356,
+          "fn_far_reached": 0,
+          "fp": 2730,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 1131,
+          "oracle_gain_pp": 0.6469764797081612
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00548",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00548/proposal.json",
+        "sha256": "b5ac948de238cdaeeb2d260c4caa4a770a4a4b2a8ab19c2ee0e123e18e2b8237"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 22475,
+          "fn_near_6mm": 20632,
+          "fn_far_12mm": 3,
+          "fn_reached": 13896,
+          "fn_near_reached": 13896,
+          "fn_far_reached": 0,
+          "fp": 2813,
+          "fp_removed": 11,
+          "true_positive_removed": 1,
+          "false_positive_added": 32029,
+          "oracle_gain_pp": 3.3170252606926853
+        },
+        "high_confidence": {
+          "fn": 22475,
+          "fn_near_6mm": 20632,
+          "fn_far_12mm": 3,
+          "fn_reached": 4467,
+          "fn_near_reached": 4467,
+          "fn_far_reached": 0,
+          "fp": 2813,
+          "fp_removed": 11,
+          "true_positive_removed": 0,
+          "false_positive_added": 3821,
+          "oracle_gain_pp": 1.0910479704879128
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00549",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00549/proposal.json",
+        "sha256": "e322990b67bb92461ad9cf68733529b369155ec767cab9d57f7776110d9f7319"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 6010,
+          "fn_near_6mm": 6010,
+          "fn_far_12mm": 0,
+          "fn_reached": 5764,
+          "fn_near_reached": 5764,
+          "fn_far_reached": 0,
+          "fp": 636,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 13385,
+          "oracle_gain_pp": 2.7716707947989527
+        },
+        "high_confidence": {
+          "fn": 6010,
+          "fn_near_6mm": 6010,
+          "fn_far_12mm": 0,
+          "fn_reached": 3160,
+          "fn_near_reached": 3160,
+          "fn_far_reached": 0,
+          "fp": 636,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 1519,
+          "oracle_gain_pp": 1.5381805106571278
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00561",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00561/proposal.json",
+        "sha256": "1bcccefaa604f5e7c7fcc60341e219a969e0a2369061cdcced0d474ada14d6f0"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 1186,
+          "fn_near_6mm": 1113,
+          "fn_far_12mm": 0,
+          "fn_reached": 1186,
+          "fn_near_reached": 1113,
+          "fn_far_reached": 0,
+          "fp": 4919,
+          "fp_removed": 198,
+          "true_positive_removed": 0,
+          "false_positive_added": 35010,
+          "oracle_gain_pp": 0.48386056765135077
+        },
+        "high_confidence": {
+          "fn": 1186,
+          "fn_near_6mm": 1113,
+          "fn_far_12mm": 0,
+          "fn_reached": 1083,
+          "fn_near_reached": 1023,
+          "fn_far_reached": 0,
+          "fp": 4919,
+          "fp_removed": 198,
+          "true_positive_removed": 0,
+          "false_positive_added": 4029,
+          "oracle_gain_pp": 0.44779540746138213
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00571",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00571/proposal.json",
+        "sha256": "549bae34135e2918b31f999688dc6d64af153aafa0bffb9d4a60168e40b2db0e"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 2267,
+          "fn_near_6mm": 2142,
+          "fn_far_12mm": 0,
+          "fn_reached": 1952,
+          "fn_near_reached": 1920,
+          "fn_far_reached": 0,
+          "fp": 1078,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 10412,
+          "oracle_gain_pp": 2.1706435569221583
+        },
+        "high_confidence": {
+          "fn": 2267,
+          "fn_near_6mm": 2142,
+          "fn_far_12mm": 0,
+          "fn_reached": 684,
+          "fn_near_reached": 683,
+          "fn_far_reached": 0,
+          "fp": 1078,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 1233,
+          "oracle_gain_pp": 0.771103240013371
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00575",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00575/proposal.json",
+        "sha256": "2fdc3d96e6ca199ff9839e6136eb71284c93d44275860eabef3c58db66d8b1dc"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 5945,
+          "fn_near_6mm": 5889,
+          "fn_far_12mm": 0,
+          "fn_reached": 5795,
+          "fn_near_reached": 5761,
+          "fn_far_reached": 0,
+          "fp": 1368,
+          "fp_removed": 37,
+          "true_positive_removed": 2,
+          "false_positive_added": 22793,
+          "oracle_gain_pp": 2.484322101241232
+        },
+        "high_confidence": {
+          "fn": 5945,
+          "fn_near_6mm": 5889,
+          "fn_far_12mm": 0,
+          "fn_reached": 3700,
+          "fn_near_reached": 3700,
+          "fn_far_reached": 0,
+          "fp": 1368,
+          "fp_removed": 35,
+          "true_positive_removed": 0,
+          "false_positive_added": 3475,
+          "oracle_gain_pp": 1.6046324078214491
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00577",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00577/proposal.json",
+        "sha256": "43e0e76c13917e90f15bcc696eb7deae0b4b86b09df13d969232caae6b646767"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 720,
+          "fn_near_6mm": 716,
+          "fn_far_12mm": 0,
+          "fn_reached": 622,
+          "fn_near_reached": 622,
+          "fn_far_reached": 0,
+          "fp": 5616,
+          "fp_removed": 114,
+          "true_positive_removed": 0,
+          "false_positive_added": 7965,
+          "oracle_gain_pp": 0.3270569412872848
+        },
+        "high_confidence": {
+          "fn": 720,
+          "fn_near_6mm": 716,
+          "fn_far_12mm": 0,
+          "fn_reached": 322,
+          "fn_near_reached": 322,
+          "fn_far_reached": 0,
+          "fp": 5616,
+          "fp_removed": 105,
+          "true_positive_removed": 0,
+          "false_positive_added": 1120,
+          "oracle_gain_pp": 0.18904785609455965
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00591",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00591/proposal.json",
+        "sha256": "65ca16cb7d1c0cea0151a696689c5c4f03935af6604fb2a9eee50e89da491f05"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 8308,
+          "fn_near_6mm": 7456,
+          "fn_far_12mm": 205,
+          "fn_reached": 6775,
+          "fn_near_reached": 6475,
+          "fn_far_reached": 0,
+          "fp": 7824,
+          "fp_removed": 21,
+          "true_positive_removed": 0,
+          "false_positive_added": 21645,
+          "oracle_gain_pp": 2.3805265496565253
+        },
+        "high_confidence": {
+          "fn": 8308,
+          "fn_near_6mm": 7456,
+          "fn_far_12mm": 205,
+          "fn_reached": 3089,
+          "fn_near_reached": 3074,
+          "fn_far_reached": 0,
+          "fp": 7824,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 4258,
+          "oracle_gain_pp": 1.095713206647897
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00598",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00598/proposal.json",
+        "sha256": "3ce6976e5ff1f0029ad995137281d533e33bb04f06c68a2e6e1edd7243263322"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 2172,
+          "fn_near_6mm": 2164,
+          "fn_far_12mm": 0,
+          "fn_reached": 1342,
+          "fn_near_reached": 1342,
+          "fn_far_reached": 0,
+          "fp": 8516,
+          "fp_removed": 150,
+          "true_positive_removed": 184,
+          "false_positive_added": 10603,
+          "oracle_gain_pp": 0.7638882843732597
+        },
+        "high_confidence": {
+          "fn": 2172,
+          "fn_near_6mm": 2164,
+          "fn_far_12mm": 0,
+          "fn_reached": 434,
+          "fn_near_reached": 434,
+          "fn_far_reached": 0,
+          "fp": 8516,
+          "fp_removed": 35,
+          "true_positive_removed": 13,
+          "false_positive_added": 842,
+          "oracle_gain_pp": 0.24169519556886954
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00616",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00616/proposal.json",
+        "sha256": "00252ddbf39126f79602083589e38bed4cd9a945f1ddd6cd6f2fcee6e77923cf"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 328,
+          "fn_near_6mm": 327,
+          "fn_far_12mm": 1,
+          "fn_reached": 323,
+          "fn_near_reached": 323,
+          "fn_far_reached": 0,
+          "fp": 4702,
+          "fp_removed": 3,
+          "true_positive_removed": 2,
+          "false_positive_added": 21182,
+          "oracle_gain_pp": 0.12289386067850794
+        },
+        "high_confidence": {
+          "fn": 328,
+          "fn_near_6mm": 327,
+          "fn_far_12mm": 1,
+          "fn_reached": 300,
+          "fn_near_reached": 300,
+          "fn_far_reached": 0,
+          "fp": 4702,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 5081,
+          "oracle_gain_pp": 0.1131389942227945
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00623",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00623/proposal.json",
+        "sha256": "a8dd66e6b7fb6bf1948176389f4da1d3d4ba083d0744e096af4aaf6161fe7d59"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 23321,
+          "fn_near_6mm": 1244,
+          "fn_far_12mm": 20292,
+          "fn_reached": 2654,
+          "fn_near_reached": 271,
+          "fn_far_reached": 2383,
+          "fp": 6379,
+          "fp_removed": 2,
+          "true_positive_removed": 0,
+          "false_positive_added": 21748,
+          "oracle_gain_pp": 0.9157543189269424
+        },
+        "high_confidence": {
+          "fn": 23321,
+          "fn_near_6mm": 1244,
+          "fn_far_12mm": 20292,
+          "fn_reached": 1368,
+          "fn_near_reached": 180,
+          "fn_far_reached": 1188,
+          "fp": 6379,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 4111,
+          "oracle_gain_pp": 0.47364619471157443
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00626",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00626/proposal.json",
+        "sha256": "8bf46dd24c420f0bbc4591bbb59c5d8b2c6a9ec86260086c1ec4b93b4178b99c"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 320,
+          "fn_near_6mm": 320,
+          "fn_far_12mm": 0,
+          "fn_reached": 319,
+          "fn_near_reached": 319,
+          "fn_far_reached": 0,
+          "fp": 3742,
+          "fp_removed": 56,
+          "true_positive_removed": 0,
+          "false_positive_added": 5028,
+          "oracle_gain_pp": 0.9063643124302856
+        },
+        "high_confidence": {
+          "fn": 320,
+          "fn_near_6mm": 320,
+          "fn_far_12mm": 0,
+          "fn_reached": 225,
+          "fn_near_reached": 225,
+          "fn_far_reached": 0,
+          "fp": 3742,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 363,
+          "oracle_gain_pp": 0.5584425138988935
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00628",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00628/proposal.json",
+        "sha256": "c3333f11aa91e804b4c7762b0c12a0f45920cf83639e7bd24e098b255312d2b8"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 790,
+          "fn_near_6mm": 790,
+          "fn_far_12mm": 0,
+          "fn_reached": 733,
+          "fn_near_reached": 733,
+          "fn_far_reached": 0,
+          "fp": 5686,
+          "fp_removed": 99,
+          "true_positive_removed": 6,
+          "false_positive_added": 10017,
+          "oracle_gain_pp": 0.7490243683858311
+        },
+        "high_confidence": {
+          "fn": 790,
+          "fn_near_6mm": 790,
+          "fn_far_12mm": 0,
+          "fn_reached": 652,
+          "fn_near_reached": 652,
+          "fn_far_reached": 0,
+          "fp": 5686,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 2545,
+          "oracle_gain_pp": 0.5944134210268515
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00639",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00639/proposal.json",
+        "sha256": "7b18e8f9ada624951e8e223811b6c1334eb9261a60ad3a2d2a23290150c4788e"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 2035,
+          "fn_near_6mm": 2035,
+          "fn_far_12mm": 0,
+          "fn_reached": 1629,
+          "fn_near_reached": 1629,
+          "fn_far_reached": 0,
+          "fp": 53,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 1932,
+          "oracle_gain_pp": 1.8615516691456446
+        },
+        "high_confidence": {
+          "fn": 2035,
+          "fn_near_6mm": 2035,
+          "fn_far_12mm": 0,
+          "fn_reached": 773,
+          "fn_near_reached": 773,
+          "fn_far_reached": 0,
+          "fp": 53,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 179,
+          "oracle_gain_pp": 0.8918734089155445
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00645",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00645/proposal.json",
+        "sha256": "82572715f2b446b30c68f44c86ce48a858039ce323c4182ae037ac62bb0a805f"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 1574,
+          "fn_near_6mm": 1574,
+          "fn_far_12mm": 0,
+          "fn_reached": 604,
+          "fn_near_reached": 604,
+          "fn_far_reached": 0,
+          "fp": 1370,
+          "fp_removed": 171,
+          "true_positive_removed": 600,
+          "false_positive_added": 3000,
+          "oracle_gain_pp": 2.2765822284246173
+        },
+        "high_confidence": {
+          "fn": 1574,
+          "fn_near_6mm": 1574,
+          "fn_far_12mm": 0,
+          "fn_reached": 274,
+          "fn_near_reached": 274,
+          "fn_far_reached": 0,
+          "fp": 1370,
+          "fp_removed": 30,
+          "true_positive_removed": 197,
+          "false_positive_added": 325,
+          "oracle_gain_pp": 0.9152671050876693
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00654",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00654/proposal.json",
+        "sha256": "79c71dbb3754adb2ac29e23ff0d17136d09324311ca22bbf27d30e20fb9143ea"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 15183,
+          "fn_near_6mm": 12793,
+          "fn_far_12mm": 170,
+          "fn_reached": 13690,
+          "fn_near_reached": 12169,
+          "fn_far_reached": 14,
+          "fp": 9780,
+          "fp_removed": 1,
+          "true_positive_removed": 0,
+          "false_positive_added": 81657,
+          "oracle_gain_pp": 7.627104850754529
+        },
+        "high_confidence": {
+          "fn": 15183,
+          "fn_near_6mm": 12793,
+          "fn_far_12mm": 170,
+          "fn_reached": 8376,
+          "fn_near_reached": 7789,
+          "fn_far_reached": 0,
+          "fp": 9780,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 22164,
+          "oracle_gain_pp": 4.791569534013607
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00661",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00661/proposal.json",
+        "sha256": "7055dfbcab6e4cbd91e843c1ecd0798eb90494913ed78be1b33f382a80182a0e"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 545,
+          "fn_near_6mm": 482,
+          "fn_far_12mm": 10,
+          "fn_reached": 406,
+          "fn_near_reached": 406,
+          "fn_far_reached": 0,
+          "fp": 10414,
+          "fp_removed": 2,
+          "true_positive_removed": 0,
+          "false_positive_added": 22130,
+          "oracle_gain_pp": 0.17415667137964386
+        },
+        "high_confidence": {
+          "fn": 545,
+          "fn_near_6mm": 482,
+          "fn_far_12mm": 10,
+          "fn_reached": 243,
+          "fn_near_reached": 243,
+          "fn_far_reached": 0,
+          "fp": 10414,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 5026,
+          "oracle_gain_pp": 0.10383767215571549
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00668",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00668/proposal.json",
+        "sha256": "2f17c90047a463f0fb5e3a1ffffd93c417ce1aea1c853b2bffecca61f672d7f0"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 14663,
+          "fn_near_6mm": 10173,
+          "fn_far_12mm": 2929,
+          "fn_reached": 9928,
+          "fn_near_reached": 9001,
+          "fn_far_reached": 10,
+          "fp": 10825,
+          "fp_removed": 22,
+          "true_positive_removed": 78,
+          "false_positive_added": 60884,
+          "oracle_gain_pp": 2.763212097683132
+        },
+        "high_confidence": {
+          "fn": 14663,
+          "fn_near_6mm": 10173,
+          "fn_far_12mm": 2929,
+          "fn_reached": 7822,
+          "fn_near_reached": 7424,
+          "fn_far_reached": 0,
+          "fp": 10825,
+          "fp_removed": 1,
+          "true_positive_removed": 9,
+          "false_positive_added": 13231,
+          "oracle_gain_pp": 2.1849490047149422
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00688",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00688/proposal.json",
+        "sha256": "79a88ae21482a7890c0522b5526076328f49ed8333c634b6641fadb08af2a6b3"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 1764,
+          "fn_near_6mm": 1764,
+          "fn_far_12mm": 0,
+          "fn_reached": 1758,
+          "fn_near_reached": 1758,
+          "fn_far_reached": 0,
+          "fp": 413,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 9498,
+          "oracle_gain_pp": 3.756211825954514
+        },
+        "high_confidence": {
+          "fn": 1764,
+          "fn_near_6mm": 1764,
+          "fn_far_12mm": 0,
+          "fn_reached": 1437,
+          "fn_near_reached": 1437,
+          "fn_far_reached": 0,
+          "fp": 413,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 1337,
+          "oracle_gain_pp": 3.090613421370414
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00690",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00690/proposal.json",
+        "sha256": "68f668e51b27dc648edcee723b7661422d8e7061f14be9a1603422adf547d3d5"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 3766,
+          "fn_near_6mm": 3758,
+          "fn_far_12mm": 0,
+          "fn_reached": 2824,
+          "fn_near_reached": 2824,
+          "fn_far_reached": 0,
+          "fp": 887,
+          "fp_removed": 73,
+          "true_positive_removed": 6,
+          "false_positive_added": 3675,
+          "oracle_gain_pp": 2.9878593643721474
+        },
+        "high_confidence": {
+          "fn": 3766,
+          "fn_near_6mm": 3758,
+          "fn_far_12mm": 0,
+          "fn_reached": 1202,
+          "fn_near_reached": 1202,
+          "fn_far_reached": 0,
+          "fp": 887,
+          "fp_removed": 4,
+          "true_positive_removed": 0,
+          "false_positive_added": 316,
+          "oracle_gain_pp": 1.2656864810096424
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00703",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00703/proposal.json",
+        "sha256": "7fe9e5cab738148ffb50db0bcf1079b5f99d76355026a3be74e65bdc55db6bd7"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 2759,
+          "fn_near_6mm": 2749,
+          "fn_far_12mm": 4,
+          "fn_reached": 2424,
+          "fn_near_reached": 2422,
+          "fn_far_reached": 0,
+          "fp": 5625,
+          "fp_removed": 49,
+          "true_positive_removed": 7,
+          "false_positive_added": 15168,
+          "oracle_gain_pp": 1.276730856494368
+        },
+        "high_confidence": {
+          "fn": 2759,
+          "fn_near_6mm": 2749,
+          "fn_far_12mm": 4,
+          "fn_reached": 991,
+          "fn_near_reached": 991,
+          "fn_far_reached": 0,
+          "fp": 5625,
+          "fp_removed": 30,
+          "true_positive_removed": 0,
+          "false_positive_added": 1853,
+          "oracle_gain_pp": 0.530423131667912
+        }
+      }
+    },
+    {
+      "case_id": "BraTS2021_00708",
+      "proposal": {
+        "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/expanded_posterior_frontier_v17/proposals/BraTS2021_00708/proposal.json",
+        "sha256": "99345efc6f494bf9a6cb249303a32e119853267767a8500b9baea769b3c29b26"
+      },
+      "statistics": {
+        "raw_p50": {
+          "fn": 154,
+          "fn_near_6mm": 154,
+          "fn_far_12mm": 0,
+          "fn_reached": 154,
+          "fn_near_reached": 154,
+          "fn_far_reached": 0,
+          "fp": 1459,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 8734,
+          "oracle_gain_pp": 0.46707130215425385
+        },
+        "high_confidence": {
+          "fn": 154,
+          "fn_near_6mm": 154,
+          "fn_far_12mm": 0,
+          "fn_reached": 131,
+          "fn_near_reached": 131,
+          "fn_far_reached": 0,
+          "fp": 1459,
+          "fp_removed": 0,
+          "true_positive_removed": 0,
+          "false_positive_added": 2145,
+          "oracle_gain_pp": 0.39757880653154
+        }
+      }
+    }
+  ]
+}

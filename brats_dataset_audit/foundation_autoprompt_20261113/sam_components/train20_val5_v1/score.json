@@ -1,0 +1,418 @@
+{
+  "schema": "sam3_component_validation_v1",
+  "policy": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/policy.joblib",
+    "sha256": "0be9cf357496ecde83c4a9bb3f48868572f48b9fbf6a028aec4fa0aa99699814"
+  },
+  "cohort": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/cohort.json",
+    "sha256": "e18e07efca0655826c111bd60d39c492055ddf5774f1960f98cc855ad873d001"
+  },
+  "case_count": 5,
+  "predictions": [
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/predictions/BraTS2021_00061/prediction.json",
+      "sha256": "0f3a67d707469c6a1921cc0788b047af88f9ce4e7dc998a5d1e6560070150264"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/predictions/BraTS2021_00066/prediction.json",
+      "sha256": "c8f000b8dcb3f0ec9fa76ef22b002efb812f75a1d681506f74edce8521ef13a8"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/predictions/BraTS2021_00072/prediction.json",
+      "sha256": "8c6b27f61dc6a702269060ef5504fc260d00a78c04570af05c29ead9758c2161"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/predictions/BraTS2021_00077/prediction.json",
+      "sha256": "6bd41d15a6bd269f7e4d7c5bef6c404a75eb20d23e7f53957033345b684e9e3d"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v1/predictions/BraTS2021_00078/prediction.json",
+      "sha256": "bb6433ab1925ab23bf98d237c56580968fa4430b01c79d58db2625175143858f"
+    }
+  ],
+  "regions": {
+    "WT": {
+      "n": 5,
+      "baseline_pct": 91.74567439653637,
+      "final_pct": 91.74525025323612,
+      "gain_pp": -0.00042414330023943236
+    },
+    "TC": {
+      "n": 5,
+      "baseline_pct": 96.58668232010757,
+      "final_pct": 96.58668232010757,
+      "gain_pp": 0.0
+    },
+    "ET": {
+      "n": 5,
+      "baseline_pct": 91.79367573587305,
+      "final_pct": 91.81109912506042,
+      "gain_pp": 0.01742338918735653
+    },
+    "ED": {
+      "n": 5,
+      "baseline_pct": 84.73366968580615,
+      "final_pct": 84.73228530953122,
+      "gain_pp": -0.001384376274926602
+    },
+    "NCR": {
+      "n": 5,
+      "baseline_pct": 91.5271907375275,
+      "final_pct": 91.23285504517848,
+      "gain_pp": -0.294335692349026
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "BraTS2021_00061",
+      "regions": {
+        "WT": {
+          "baseline_pct": 70.3709834648421,
+          "final_pct": 70.3709834648421,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 91.36266891055784,
+          "final_pct": 91.36266891055784,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 79.81590082399228,
+          "final_pct": 78.50576389902233,
+          "gain_pp": -1.3101369249699513,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 50.92196920915531,
+          "final_pct": 50.92196920915531,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 76.55971479500892,
+          "final_pct": 72.21794674465137,
+          "gain_pp": -4.341768050357542,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "stop": true
+        },
+        {
+          "head": "TC",
+          "stop": true
+        },
+        {
+          "head": "ET",
+          "prompt": {
+            "kind": "point_box",
+            "head": "ET",
+            "positive": true,
+            "operation": "include",
+            "voxel": [
+              141,
+              139,
+              60
+            ],
+            "anchor": [
+              141,
+              139,
+              60
+            ],
+            "box_start": [
+              139,
+              135,
+              60
+            ],
+            "box_stop": [
+              153,
+              145,
+              61
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 1,
+            "group": 4,
+            "component_voxels": 1964,
+            "component_slices": 16,
+            "anchor_probability": 0.5839027762413025
+          },
+          "threshold": 0.45,
+          "voxels": 235,
+          "predicted_gain_pp": 0.07116630908460195
+        }
+      ]
+    },
+    {
+      "case_id": "BraTS2021_00066",
+      "regions": {
+        "WT": {
+          "baseline_pct": 98.11832820698389,
+          "final_pct": 98.11832820698389,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 98.26022704372943,
+          "final_pct": 98.26022704372943,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 94.09255309283131,
+          "final_pct": 95.48980696373805,
+          "gain_pp": 1.397253870906734,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 97.25560480709223,
+          "final_pct": 97.25560480709223,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 90.78947368421053,
+          "final_pct": 93.65956327282294,
+          "gain_pp": 2.8700895886124123,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "stop": true
+        },
+        {
+          "head": "TC",
+          "stop": true
+        },
+        {
+          "head": "ET",
+          "prompt": {
+            "kind": "point_box",
+            "head": "ET",
+            "positive": true,
+            "operation": "include",
+            "voxel": [
+              72,
+              104,
+              88
+            ],
+            "anchor": [
+              72,
+              104,
+              88
+            ],
+            "box_start": [
+              70,
+              97,
+              88
+            ],
+            "box_stop": [
+              84,
+              111,
+              89
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 1,
+            "group": 4,
+            "component_voxels": 2230,
+            "component_slices": 19,
+            "anchor_probability": 0.8768054842948914
+          },
+          "threshold": 0.45,
+          "voxels": 303,
+          "predicted_gain_pp": 1.2187908338475628
+        }
+      ]
+    },
+    {
+      "case_id": "BraTS2021_00072",
+      "regions": {
+        "WT": {
+          "baseline_pct": 96.33018765001091,
+          "final_pct": 96.32806693350972,
+          "gain_pp": -0.002120716501197162,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 97.41841408063092,
+          "final_pct": 97.41841408063092,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 93.74913289451374,
+          "final_pct": 93.74913289451374,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 86.31732759670415,
+          "final_pct": 86.31040571532951,
+          "gain_pp": -0.00692188137463301,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 95.20469994771,
+          "final_pct": 95.20469994771,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "prompt": {
+            "kind": "point_box",
+            "head": "WT",
+            "positive": false,
+            "operation": "exclude",
+            "voxel": [
+              142,
+              113,
+              59
+            ],
+            "anchor": [
+              142,
+              113,
+              59
+            ],
+            "box_start": [
+              141,
+              111,
+              59
+            ],
+            "box_stop": [
+              145,
+              117,
+              60
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 44,
+            "group": 1,
+            "component_voxels": 10,
+            "component_slices": 1,
+            "anchor_probability": 0.6286010146141052
+          },
+          "threshold": 0.55,
+          "voxels": 3,
+          "predicted_gain_pp": 0.013763231564991884
+        },
+        {
+          "head": "TC",
+          "stop": true
+        },
+        {
+          "head": "ET",
+          "stop": true
+        }
+      ]
+    },
+    {
+      "case_id": "BraTS2021_00077",
+      "regions": {
+        "WT": {
+          "baseline_pct": 95.92108757247863,
+          "final_pct": 95.92108757247863,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 97.70479038737192,
+          "final_pct": 97.70479038737192,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 95.19074105286815,
+          "final_pct": 95.19074105286815,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 93.66611486056284,
+          "final_pct": 93.66611486056284,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 98.01539859404141,
+          "final_pct": 98.01539859404141,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "stop": true
+        },
+        {
+          "head": "TC",
+          "stop": true
+        },
+        {
+          "head": "ET",
+          "stop": true
+        }
+      ]
+    },
+    {
+      "case_id": "BraTS2021_00078",
+      "regions": {
+        "WT": {
+          "baseline_pct": 97.98778508836634,
+          "final_pct": 97.98778508836634,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 98.18731117824774,
+          "final_pct": 98.18731117824774,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 96.12005081515986,
+          "final_pct": 96.12005081515986,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 95.5073319555162,
+          "final_pct": 95.5073319555162,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 97.06666666666666,
+          "final_pct": 97.06666666666666,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "stop": true
+        },
+        {
+          "head": "TC",
+          "stop": true
+        },
+        {
+          "head": "ET",
+          "stop": true
+        }
+      ]
+    }
+  ]
+}

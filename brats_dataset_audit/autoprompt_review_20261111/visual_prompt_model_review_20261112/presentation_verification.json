@@ -1,0 +1,7370 @@
+{
+  "slides": 41,
+  "canvas": "16:9",
+  "package_reopened": true,
+  "all_shapes_within_canvas": true,
+  "editable_text_and_shapes": true,
+  "equations_and_scientific_figures_embedded_as_images": true,
+  "preview_renderer": "same layout rendered with Pillow, with explicit Latin/CJK font fallback",
+  "actual_PowerPoint_or_LibreOffice_render_performed": false,
+  "text_layout": [
+    {
+      "slide": 1,
+      "text": "结构 / 损失 / 提示审计",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "独立小 Generalist 与 SharedJoint LegacyV2",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "基于实际代码和保存结果，区分已验证事实与解释假说",
+      "font_size": 13,
+      "requested_font_size": 13,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        1.36,
+        12.1,
+        0.38
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "01",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "核心问题：\n第五个“联合专家”是否独立？",
+      "font_size": 30,
+      "requested_font_size": 30,
+      "lines": 2,
+      "bounds": [
+        0.9,
+        2.35,
+        7.4,
+        1.2
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "输入编码、参数角色与监督路径共同决定差异。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.9,
+        3.95,
+        7.2,
+        0.8
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "本次交付",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        9.049999999999999,
+        2.18,
+        3.47,
+        0.4
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "5例真实可视化\n模型与损失公式\n五轮提示动作证据\nΔDice=0的机制",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 4,
+      "bounds": [
+        9.049999999999999,
+        2.81,
+        3.47,
+        2.2
+      ]
+    },
+    {
+      "slide": 1,
+      "text": "模型比较：test100 / best checkpoints\n提示审计：val80 / GT模拟人工点框；与自动提示流水线结果分开报告。",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 2,
+      "bounds": [
+        0.7,
+        5.65,
+        11.6,
+        0.75
+      ]
+    },
+    {
+      "slide": 2,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 2,
+      "text": "先把结论分成“事实”和“假说”",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 2,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 2,
+      "text": "02",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 2,
+      "text": "已由代码与结果确认",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.79,
+        2.13,
+        5.57,
+        0.4
+      ]
+    },
+    {
+      "slide": 2,
+      "text": "小G是独立的第五专家；Shared第五节点复用主干J。\n\n两者有输入、local分母和J梯度路径差异。\n\njoint按最大错误块选点，会连续忽略小区域。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 6,
+      "bounds": [
+        0.79,
+        2.76,
+        5.57,
+        3.6500000000000004
+      ]
+    },
+    {
+      "slide": 2,
+      "text": "需要实验验证的解释",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        2.13,
+        5.57,
+        0.4
+      ]
+    },
+    {
+      "slide": 2,
+      "text": "角色分离可能减轻主干的多目标负担。\n\n小容量可能形成隐式约束，但没有G专属显式正则。\n\n权重与单seed性能不能证明因果。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 6,
+      "bounds": [
+        6.95,
+        2.76,
+        5.57,
+        3.6500000000000004
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "结构区别：独立联合估计 vs 共享主干节点",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "两个模型都做单轮专家通信，再融合logits；不是把mask拼接后重新解码。",
+      "font_size": 13,
+      "requested_font_size": 13,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        1.36,
+        12.1,
+        0.38
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "03",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "独立小G",
+      "font_size": 22,
+      "requested_font_size": 22,
+      "lines": 1,
+      "bounds": [
+        0.65,
+        1.9,
+        5.8,
+        0.4
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "4 MRI → 主干J → 直接旁路",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        2.62,
+        5.5,
+        0.32
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "4个单模态专家 + 独立G",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        3.45,
+        5.5,
+        0.32
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "五节点通信 → 专家混合",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        4.28,
+        5.5,
+        0.32
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "旁路J + 专家混合 → final",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        5.109999999999999,
+        5.5,
+        0.32
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "SharedJoint",
+      "font_size": 22,
+      "requested_font_size": 22,
+      "lines": 1,
+      "bounds": [
+        6.8,
+        1.9,
+        5.8,
+        0.4
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "4 MRI → 主干J → 直接旁路",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        2.62,
+        5.5,
+        0.32
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "4个单模态专家 + 同一个J",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        3.45,
+        5.5,
+        0.32
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "五节点通信 → 专家混合",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        4.28,
+        5.5,
+        0.32
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "旁路J + 专家混合 → final",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        5.109999999999999,
+        5.5,
+        0.32
+      ]
+    },
+    {
+      "slide": 3,
+      "text": "J与G都有多模态视野；独立参数、额外可用性编码和辅助目标分工才是关键。",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.75,
+        6.32,
+        11.9,
+        0.4
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "参数与实现：不只是把第五节点缩小",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "04",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "对比项",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        2.492068965517241,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "独立小G",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.4120689655172414,
+        2.03,
+        4.1610344827586205,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "SharedJoint",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.793103448275861,
+        2.03,
+        4.786896551724137,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "独立分割网络",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.66,
+        2.492068965517241,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "J + 4物理专家 + G",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.4120689655172414,
+        2.66,
+        4.1610344827586205,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "J + 4物理专家",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.793103448275861,
+        2.66,
+        4.786896551724137,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "第五节点宽度",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.29,
+        2.492068965517241,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "[8,16,32,64,80,80]",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.4120689655172414,
+        3.29,
+        4.1610344827586205,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "J: [32,64,128,256,320,320]",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.793103448275861,
+        3.29,
+        4.786896551724137,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "第五节点实现",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.92,
+        2.492068965517241,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "vendor UNet，独立参数",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.4120689655172414,
+        3.92,
+        4.1610344827586205,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "复用J / PlainConvUNet",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.793103448275861,
+        3.92,
+        4.786896551724137,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "唯一参数总量",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.55,
+        2.492068965517241,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "40,586,247",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.4120689655172414,
+        4.55,
+        4.1610344827586205,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "38,660,696",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.793103448275861,
+        4.55,
+        4.786896551724137,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "第五节点raw local",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.18,
+        2.492068965517241,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "有，G独立监督",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.4120689655172414,
+        5.18,
+        4.1610344827586205,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "无，J不重复计入local",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.793103448275861,
+        5.18,
+        4.786896551724137,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "第五节点refined",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.8100000000000005,
+        2.492068965517241,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "有，监督通信后G",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.4120689655172414,
+        5.8100000000000005,
+        4.1610344827586205,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "有，监督通信后J",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.793103448275861,
+        5.8100000000000005,
+        4.786896551724137,
+        0.53
+      ]
+    },
+    {
+      "slide": 4,
+      "text": "Shared只前向一次J，不detach；参数共享本身就是结构与训练差异。",
+      "font_size": 15,
+      "requested_font_size": 15,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.58,
+        11.6,
+        0.27
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "输入8通道：后4张图是“模态是否存在”",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "通道顺序：T1、T1ce、T2、FLAIR。J始终只接收前4张MRI。",
+      "font_size": 13,
+      "requested_font_size": 13,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        1.36,
+        12.1,
+        0.38
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "05",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "位置",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.13,
+        1.9028070175438596,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "内容",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        2.8228070175438598,
+        3.13,
+        4.025614035087719,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "T2缺失时的某体素",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        7.068421052631578,
+        3.13,
+        5.511578947368421,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "0–3",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.83,
+        1.9028070175438596,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "已屏蔽MRI强度",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        2.8228070175438598,
+        3.83,
+        4.025614035087719,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "[1.2, −0.7, 0, 0.4]",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        7.068421052631578,
+        3.83,
+        5.511578947368421,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "4–7",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.529999999999999,
+        1.9028070175438596,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "可用性0/1常量图",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        2.8228070175438598,
+        4.529999999999999,
+        4.025614035087719,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "[1, 1, 0, 1]",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        7.068421052631578,
+        4.529999999999999,
+        5.511578947368421,
+        0.6
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "解释作用",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.8400000000000001,
+        5.449999999999999,
+        11.649999999999999,
+        0.35
+      ]
+    },
+    {
+      "slide": 5,
+      "text": "G能区分“正常强度为0”与“模态不可用”；Shared的J卷积没有额外4张availability输入。",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.8400000000000001,
+        5.89,
+        11.649999999999999,
+        0.61
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "local → refined → fusion → final：四个位置",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "06",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "local",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.79,
+        2.18,
+        2.5300000000000002,
+        0.4
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "自身输入产生 zₘ",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.79,
+        2.81,
+        2.5300000000000002,
+        1.15
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "refined",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        3.87,
+        2.18,
+        2.5300000000000002,
+        0.4
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "z̃ₘ = zₘ + 0.1 Δₘ",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        3.87,
+        2.81,
+        2.5300000000000002,
+        1.15
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "fusion",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        2.18,
+        2.5300000000000002,
+        0.4
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "zE = Σ wₘ z̃ₘ",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        2.81,
+        2.5300000000000002,
+        1.15
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "final",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        10.03,
+        2.18,
+        2.5300000000000002,
+        0.4
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "zF = (1−β)zJ + βzE",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        10.03,
+        2.81,
+        2.5300000000000002,
+        1.15
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "local不是局部提示ROI；refined不是nnInteractive纠错结果。\n这里四个名字属于原分割模型训练计算图。",
+      "font_size": 23,
+      "requested_font_size": 23,
+      "lines": 2,
+      "bounds": [
+        0.8,
+        4.65,
+        11.8,
+        1.15
+      ]
+    },
+    {
+      "slide": 6,
+      "text": "所有z均为WT/TC/ET三个sigmoid区域头的logits。",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.02,
+        11.8,
+        0.5
+      ]
+    },
+    {
+      "slide": 7,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 7,
+      "text": "通信怎么发生：Q/K决定“听谁”，V传空间信息",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 7,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 7,
+      "text": "07",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 7,
+      "text": "先投影decoder特征，池化生成Q/K；V保留低分辨率空间图。\n纠错头读取本节点特征、消息和预测分歧。\n两个Legacy均为peer-only、无输出gate、单轮通信。",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 3,
+      "bounds": [
+        0.8,
+        4.25,
+        11.8,
+        1.8
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "w、β、α分别控制不同事情",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "08",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "量",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        0.9434615384615384,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "作用",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        1.8634615384615385,
+        2.03,
+        3.7357692307692307,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "当前设置",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        5.819230769230769,
+        2.03,
+        6.76076923076923,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "α",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.88,
+        0.9434615384615384,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "节点间消息分配",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        1.8634615384615385,
+        2.88,
+        3.7357692307692307,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "按接收节点、区域、发送节点计算",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        5.819230769230769,
+        2.88,
+        6.76076923076923,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "w",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.73,
+        0.9434615384615384,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "专家输出内部的混合",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        1.8634615384615385,
+        3.73,
+        3.7357692307692307,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "按MRI patch、区域，在有效节点中softmax",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        5.819230769230769,
+        3.73,
+        6.76076923076923,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "β",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.58,
+        0.9434615384615384,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "J旁路 / 专家混合的总比例",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        1.8634615384615385,
+        4.58,
+        3.7357692307692307,
+        0.75
+      ]
+    },
+    {
+      "slide": 8,
+      "text": "WT/TC/ET三个可学习全局标量",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        5.819230769230769,
+        4.58,
+        6.76076923076923,
+        0.75
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "相同test100：WT/TC略优，ET并非处处更优",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "Dice (%)；同一100例、各自checkpoint_best。15组合均值包含缺失模态。",
+      "font_size": 13,
+      "requested_font_size": 13,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        1.36,
+        12.1,
+        0.38
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "09",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "范围/模型",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        4.899230769230769,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "WT",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.819230769230768,
+        2.03,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "TC",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        8.146153846153846,
+        2.03,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "ET",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.473076923076922,
+        2.03,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "全模态 / 小G",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.7,
+        4.899230769230769,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "92.327",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.819230769230768,
+        2.7,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "93.324",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        8.146153846153846,
+        2.7,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "89.110",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.473076923076922,
+        2.7,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "全模态 / Shared",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.37,
+        4.899230769230769,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "92.031",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.819230769230768,
+        3.37,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "93.008",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        8.146153846153846,
+        3.37,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "89.200",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.473076923076922,
+        3.37,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "15组合 / 小G",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.04,
+        4.899230769230769,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "89.025",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.819230769230768,
+        4.04,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "85.853",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        8.146153846153846,
+        4.04,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "77.557",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.473076923076922,
+        4.04,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "15组合 / Shared",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.71,
+        4.899230769230769,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "88.775",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.819230769230768,
+        4.71,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "85.524",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        8.146153846153846,
+        4.71,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "77.320",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.473076923076922,
+        4.71,
+        2.1069230769230765,
+        0.5700000000000001
+      ]
+    },
+    {
+      "slide": 9,
+      "text": "全模态小G−Shared：WT +0.296pp，TC +0.316pp，ET −0.090pp。\n描述观察趋势；不把约0.3pp写成“巨大提升”。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 2,
+      "bounds": [
+        0.8,
+        5.8,
+        11.8,
+        0.8
+      ]
+    },
+    {
+      "slide": 10,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 10,
+      "text": "基础区域损失 L_R：BCE减去soft Dice",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 10,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 10,
+      "text": "10",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 10,
+      "text": "p = sigmoid(z)，通道为WT/TC/ET；先按患者/区域计算Dice，再平均。\nBCE与Dice系数均为1；ε=10⁻⁵。\n因此总loss可以为负，不能靠其绝对大小判断训练强弱。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 3,
+      "bounds": [
+        0.8,
+        4.65,
+        11.7,
+        1.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "main：最高层final + 主干粗尺度深监督",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "11",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "网格",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.18,
+        3.813333333333333,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "被监督输出",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        4.7333333333333325,
+        3.18,
+        5.157777777777778,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "深监督权重",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        10.111111111111109,
+        3.18,
+        2.4688888888888885,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "128×160×112",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.68,
+        3.813333333333333,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "最终融合final",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        4.7333333333333325,
+        3.68,
+        5.157777777777778,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "8/15",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        10.111111111111109,
+        3.68,
+        2.4688888888888885,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "64×80×56",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.18,
+        3.813333333333333,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "J粗尺度",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        4.7333333333333325,
+        4.18,
+        5.157777777777778,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "4/15",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        10.111111111111109,
+        4.18,
+        2.4688888888888885,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "32×40×28",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.68,
+        3.813333333333333,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "J粗尺度",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        4.7333333333333325,
+        4.68,
+        5.157777777777778,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "2/15",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        10.111111111111109,
+        4.68,
+        2.4688888888888885,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "16×20×14",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.18,
+        3.813333333333333,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "J粗尺度",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        4.7333333333333325,
+        5.18,
+        5.157777777777778,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "1/15",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        10.111111111111109,
+        5.18,
+        2.4688888888888885,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "8×10×7",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.68,
+        3.813333333333333,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "J最粗尺度",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        4.7333333333333325,
+        5.68,
+        5.157777777777778,
+        0.4
+      ]
+    },
+    {
+      "slide": 11,
+      "text": "0",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        10.111111111111109,
+        5.68,
+        2.4688888888888885,
+        0.4
+      ]
+    },
+    {
+      "slide": 12,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 12,
+      "text": "exclusive第一步：把嵌套概率变成互斥概率",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 12,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 12,
+      "text": "12",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 12,
+      "text": "数值例子",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.8400000000000001,
+        4.43,
+        11.649999999999999,
+        0.4
+      ]
+    },
+    {
+      "slide": 12,
+      "text": "(WT,TC,ET) = (0.9,0.8,0.2)\n→ (BG,ED,NCR,ET) = (0.1,0.1,0.6,0.2)\nWT概率高，仍可能把内部水肿和核心组成分错。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 3,
+      "bounds": [
+        0.8400000000000001,
+        5.0600000000000005,
+        11.649999999999999,
+        1.15
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "exclusive第二步：直接监督ED / NCR / ET组成",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "13",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "该患者GT中存在此类",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.8400000000000001,
+        3.23,
+        5.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "使用 1 − soft Dice(qᵣ,tᵣ)，\n按该患者/该类计算。\n再对3类、所有患者取平均。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 3,
+      "bounds": [
+        0.8400000000000001,
+        3.86,
+        5.5,
+        1.4500000000000002
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "该患者GT中没有此类",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.970000000000001,
+        3.23,
+        5.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "使用 mean(qᵣ) 惩罚假阳性，\n避免空类别Dice近奇异。\n背景不进入这项平均。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 3,
+      "bounds": [
+        6.970000000000001,
+        3.86,
+        5.5,
+        1.4500000000000002
+      ]
+    },
+    {
+      "slide": 13,
+      "text": "exclusive没有惩罚WT与TC的正常重叠；它针对互斥组织组成。",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        5.95,
+        11.6,
+        0.55
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "hierarchy：惩罚原始概率违反嵌套关系",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "14",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "合法例子",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.8400000000000001,
+        3.48,
+        5.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "(0.9,0.8,0.2) → 惩罚0\nWT ≥ TC ≥ ET\n模型原始概率已满足包含关系。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 3,
+      "bounds": [
+        0.8400000000000001,
+        4.109999999999999,
+        5.5,
+        1.2000000000000002
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "违反例子",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.970000000000001,
+        3.48,
+        5.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "(0.4,0.7,0.6) → 惩罚0.3\nTC > WT\n梯度推动WT增大、TC减小。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 3,
+      "bounds": [
+        6.970000000000001,
+        4.109999999999999,
+        5.5,
+        1.2000000000000002
+      ]
+    },
+    {
+      "slide": 14,
+      "text": "0.1与0.05是设定系数，不表示损失或梯度的10%与5%。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.0,
+        11.7,
+        0.5
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "local：独立G与Shared的直接监督预算不同",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "15",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "融合阶段每个物理专家系数",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.43,
+        4.62,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "小G",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        4.43,
+        3.4099999999999997,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "Shared",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.17,
+        4.43,
+        3.4099999999999997,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "4模态",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.069999999999999,
+        4.62,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "0.25/5 = 0.05",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        5.069999999999999,
+        3.4099999999999997,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "0.25/4 = 0.0625",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.17,
+        5.069999999999999,
+        3.4099999999999997,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "1模态",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.71,
+        4.62,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "0.25/2 = 0.125",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        5.71,
+        3.4099999999999997,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "0.25/1 = 0.25",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.17,
+        5.71,
+        3.4099999999999997,
+        0.54
+      ]
+    },
+    {
+      "slide": 15,
+      "text": "同样外部0.25，归一化分母不同；这是显式loss系数，不是实测梯度范数。",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.35,
+        11.6,
+        0.35
+      ]
+    },
+    {
+      "slide": 16,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 16,
+      "text": "fusion：混合专家本身必须具备分割能力",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 16,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 16,
+      "text": "16",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 16,
+      "text": "为什么额外监督",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.8400000000000001,
+        3.5300000000000002,
+        5.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 16,
+      "text": "若只监督final，当β较小时，专家混合得到的最终监督会减弱。\n\nfusion直接让专家混合对齐GT。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 4,
+      "bounds": [
+        0.8400000000000001,
+        4.16,
+        5.5,
+        1.9500000000000002
+      ]
+    },
+    {
+      "slide": 16,
+      "text": "梯度流向",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.970000000000001,
+        3.5300000000000002,
+        5.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 16,
+      "text": "路由w、专家、已开启的通信模块。\n\n不直接更新β；Shared中还通过第五节点及消息路径更新J。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 4,
+      "bounds": [
+        6.970000000000001,
+        4.16,
+        5.5,
+        1.9500000000000002
+      ]
+    },
+    {
+      "slide": 17,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 17,
+      "text": "refined：逐节点监督通信后的分割",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 17,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 17,
+      "text": "17",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 17,
+      "text": "每个通信后节点都直接受监督，不再乘路由w；小w节点也不能隐藏。\n第五项：独立G监督 z̃G；Shared监督 z̃J。\n相同logits下，L₊与L_R梯度相同；关键是监督位置、路径和λ(t)。",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 3,
+      "bounds": [
+        0.8,
+        4.35,
+        11.6,
+        1.65
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "三阶段日程：同一batch，一个总loss反传",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "18",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "epoch（从0计）",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        2.1069230769230765,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "启用内容",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.026923076923077,
+        2.03,
+        3.503076923076923,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "总损失",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        6.75,
+        2.03,
+        5.83,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "0–49",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.98,
+        2.1069230769230765,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "完整模态，分支预热",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.026923076923077,
+        2.98,
+        3.503076923076923,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "main + local",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        6.75,
+        2.98,
+        5.83,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "50–99",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.9299999999999997,
+        2.1069230769230765,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "模态丢弃、路由、β",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.026923076923077,
+        3.9299999999999997,
+        3.503076923076923,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "main + 0.25 local + 0.25 fusion",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        6.75,
+        3.9299999999999997,
+        5.83,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "100–299",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.88,
+        2.1069230769230765,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "再开启1轮通信",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        3.026923076923077,
+        4.88,
+        3.503076923076923,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "上述 + λ(t) refined",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        6.75,
+        4.88,
+        5.83,
+        0.85
+      ]
+    },
+    {
+      "slide": 18,
+      "text": "epoch100为0，119升至0.1；不是一开始全部辅助项都满权重。",
+      "font_size": 15,
+      "requested_font_size": 15,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.45,
+        11.6,
+        0.3
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "反向传播：Shared让J承担额外监督路径",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "19",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "参数",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        1.6003539823008848,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "独立G",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        2.5203539823008847,
+        2.03,
+        4.2773451327433625,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "SharedJoint",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        7.0176991150442465,
+        2.03,
+        5.562300884955753,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "J",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.69,
+        1.6003539823008848,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "main旁路 + 粗尺度",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        2.5203539823008847,
+        2.69,
+        4.2773451327433625,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "同左 + fusion/refined + 发送消息",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        7.0176991150442465,
+        2.69,
+        5.562300884955753,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "物理专家",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.35,
+        1.6003539823008848,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "local + main/fusion/refined",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        2.5203539823008847,
+        3.35,
+        4.2773451327433625,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "同类路径，local分母不同",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        7.0176991150442465,
+        3.35,
+        5.562300884955753,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "G",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.01,
+        1.6003539823008848,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "独立参数，四类监督路径",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        2.5203539823008847,
+        4.01,
+        4.2773451327433625,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "不存在独立G参数",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        7.0176991150442465,
+        4.01,
+        5.562300884955753,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "w / β",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.67,
+        1.6003539823008848,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "w: main+fusion；β: main",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        2.5203539823008847,
+        4.67,
+        4.2773451327433625,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "同左",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        7.0176991150442465,
+        4.67,
+        5.562300884955753,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "QKV/纠错头",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.33,
+        1.6003539823008848,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "开启后的main/fusion/refined",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        2.5203539823008847,
+        5.33,
+        4.2773451327433625,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "同类loss，但节点包含共享J",
+      "font_size": 16,
+      "requested_font_size": 16,
+      "lines": 1,
+      "bounds": [
+        7.0176991150442465,
+        5.33,
+        5.562300884955753,
+        0.56
+      ]
+    },
+    {
+      "slide": 19,
+      "text": "路径增多不等于已证明“梯度冲突”；需实测各loss对J的梯度余弦。",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.4,
+        11.5,
+        0.35
+      ]
+    },
+    {
+      "slide": 20,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 20,
+      "text": "“只监督最高分辨率”不等于只训练最后一层",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 20,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 20,
+      "text": "20",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 20,
+      "text": "专家和小G",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.79,
+        2.13,
+        5.57,
+        0.4
+      ]
+    },
+    {
+      "slide": 20,
+      "text": "最高分辨率3头输出与同尺寸GT比较。\n\nencoder / 瓶颈 / decoder均通过链式法则获得梯度。\n\n仅未使用的粗尺度分割头冻结。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 6,
+      "bounds": [
+        0.79,
+        2.76,
+        5.57,
+        3.6500000000000004
+      ]
+    },
+    {
+      "slide": 20,
+      "text": "J与最终输出",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        2.13,
+        5.57,
+        0.4
+      ]
+    },
+    {
+      "slide": 20,
+      "text": "main最高层监督final融合结果，粗层监督J。\n\n同一优化器SGD：lr0.01、momentum0.99、weight decay3e−5。\n\nbatch2、300epochs、250iter/epoch；梯度裁剪12。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 7,
+      "bounds": [
+        6.95,
+        2.76,
+        5.57,
+        3.6500000000000004
+      ]
+    },
+    {
+      "slide": 21,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 21,
+      "text": "全模态输出路径系数：先乘β，再看专家占比",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 21,
+      "text": "每个区域：J旁路 + β×各节点w = 1。图中第五列为通信后的G或J。",
+      "font_size": 13,
+      "requested_font_size": 13,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        1.36,
+        12.1,
+        0.38
+      ]
+    },
+    {
+      "slide": 21,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 21,
+      "text": "21",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 22,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 22,
+      "text": "15种模态组合：专家内部条件路由w",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 22,
+      "text": "同一100例、各自best；缺失物理专家权重为0，第五节点一直可用。",
+      "font_size": 13,
+      "requested_font_size": 13,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        1.36,
+        12.1,
+        0.38
+      ]
+    },
+    {
+      "slide": 22,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 22,
+      "text": "22",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 23,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 23,
+      "text": "15种模态组合：β×w与J直接旁路",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 23,
+      "text": "把主干路径放回图中，才能比较两个模型的实际logit混合。",
+      "font_size": 13,
+      "requested_font_size": 13,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        1.36,
+        12.1,
+        0.38
+      ]
+    },
+    {
+      "slide": 23,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 23,
+      "text": "23",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "Shared的β高，并不代表忽略了主干J",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "24",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "区域",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.2800000000000002,
+        1.4407843137254903,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "小G的J旁路",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3607843137254902,
+        3.2800000000000002,
+        4.050588235294118,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "Shared raw J展开系数",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.631372549019607,
+        3.2800000000000002,
+        5.948627450980394,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "WT",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.9400000000000004,
+        1.4407843137254903,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "38.294%",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3607843137254902,
+        3.9400000000000004,
+        4.050588235294118,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "38.280%",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.631372549019607,
+        3.9400000000000004,
+        5.948627450980394,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "TC",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.6000000000000005,
+        1.4407843137254903,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "45.970%",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3607843137254902,
+        4.6000000000000005,
+        4.050588235294118,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "41.744%",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.631372549019607,
+        4.6000000000000005,
+        5.948627450980394,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "ET",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.26,
+        1.4407843137254903,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "44.288%",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3607843137254902,
+        5.26,
+        4.050588235294118,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "41.729%",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.631372549019607,
+        5.26,
+        5.948627450980394,
+        0.56
+      ]
+    },
+    {
+      "slide": 24,
+      "text": "WT几乎相等；“Shared只留15%的J所以变差”不成立。",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.18,
+        11.6,
+        0.5
+      ]
+    },
+    {
+      "slide": 25,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 25,
+      "text": "可以讲的故事：把直接分割与多模态协商分工",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 25,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 25,
+      "text": "25",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 25,
+      "text": "结构动机",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.79,
+        2.13,
+        5.57,
+        0.4
+      ]
+    },
+    {
+      "slide": 25,
+      "text": "强J保留直接预测与多尺度监督。\n\n轻量G编码缺失信息，独立监督后参与通信，提供额外联合估计。\n\n主干与通信节点有不同参数角色。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 6,
+      "bounds": [
+        0.79,
+        2.76,
+        5.57,
+        3.6500000000000004
+      ]
+    },
+    {
+      "slide": 25,
+      "text": "证据边界",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        2.13,
+        5.57,
+        0.4
+      ]
+    },
+    {
+      "slide": 25,
+      "text": "小容量可作为隐式约束假说。\n\n没有G专属熵、KL、独立性或多样性正则。\n\nexclusive/hierarchy双方共有；当前单seed结果不证明唯一原因。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 6,
+      "bounds": [
+        6.95,
+        2.76,
+        5.57,
+        3.6500000000000004
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "模型对照",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "把故事做实：五个最有信息量的受控对照",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "26",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "优先项",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        1.176153846153846,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "控制什么",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0961538461538463,
+        2.03,
+        4.4338461538461535,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "回答什么",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.749999999999999,
+        2.03,
+        5.83,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "1",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.75,
+        1.176153846153846,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "Shared也输入4张availability图",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0961538461538463,
+        2.75,
+        4.4338461538461535,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "是否来自缺失信息编码",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.749999999999999,
+        2.75,
+        5.83,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "2",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.4699999999999998,
+        1.176153846153846,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "对齐物理专家local显式系数",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0961538461538463,
+        3.4699999999999998,
+        4.4338461538461535,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "是否来自监督预算差异",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.749999999999999,
+        3.4699999999999998,
+        5.83,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "3",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.19,
+        1.176153846153846,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "固定 / 对齐β",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0961538461538463,
+        4.19,
+        4.4338461538461535,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "是否来自混合比例",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.749999999999999,
+        4.19,
+        5.83,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "4",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.91,
+        1.176153846153846,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "匹配参数量，多seed配对",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0961538461538463,
+        4.91,
+        4.4338461538461535,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "是否稳定、是否仅容量差异",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.749999999999999,
+        4.91,
+        5.83,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "5",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.63,
+        1.176153846153846,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "记录梯度余弦与误差相关",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0961538461538463,
+        5.63,
+        4.4338461538461535,
+        0.62
+      ]
+    },
+    {
+      "slide": 26,
+      "text": "角色分离的优化/互补证据",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.749999999999999,
+        5.63,
+        5.83,
+        0.62
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "提示协议",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "ED / ET / NCR / joint：错误来源，不是四个输出头",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "27",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "条件",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        1.4088461538461536,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "候选错误",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3288461538461536,
+        2.03,
+        4.4338461538461535,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "实际head",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.982692307692306,
+        2.03,
+        5.597307692307692,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "ED",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.83,
+        1.4088461538461536,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "仅ED的FN与FP",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3288461538461536,
+        2.83,
+        4.4338461538461535,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "由当前类→GT类决定",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.982692307692306,
+        2.83,
+        5.597307692307692,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "ET",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.63,
+        1.4088461538461536,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "仅ET的FN与FP",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3288461538461536,
+        3.63,
+        4.4338461538461535,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "可能是WT / TC / ET",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.982692307692306,
+        3.63,
+        5.597307692307692,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "NCR",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.430000000000001,
+        1.4088461538461536,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "仅NCR的FN与FP",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3288461538461536,
+        4.430000000000001,
+        4.4338461538461535,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "例如NCR→ET为ET+",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.982692307692306,
+        4.430000000000001,
+        5.597307692307692,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "joint",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.23,
+        1.4088461538461536,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "3类×FN/FP一起竞争",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        2.3288461538461536,
+        5.23,
+        4.4338461538461535,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "三类共享总预算5轮",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        6.982692307692306,
+        5.23,
+        5.597307692307692,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 27,
+      "text": "四个target各自从同一个初始mask重启；不是先ED再ET再NCR逐段累加。",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.28,
+        11.5,
+        0.45
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "提示协议",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "五个点：每轮重算错误，贪心选择最大连通域",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "28",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "① 当前mask vs GT",
+      "font_size": 19.5,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.8400000000000001,
+        2.18,
+        2.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "按原子组织形成FN、FP",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 2,
+      "bounds": [
+        0.8400000000000001,
+        2.81,
+        2.5,
+        1.85
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "② 最大错误块",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        3.9,
+        2.18,
+        2.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "所有候选中体素数最多",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 2,
+      "bounds": [
+        3.9,
+        2.81,
+        2.5,
+        1.85
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "③ 内部中心",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.960000000000001,
+        2.18,
+        2.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "距离边界最远，并列抽签",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 2,
+      "bounds": [
+        6.960000000000001,
+        2.81,
+        2.5,
+        1.85
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "④ 执行并更新",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        10.02,
+        2.18,
+        2.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "下一轮重新计算当前错误",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 2,
+      "bounds": [
+        10.02,
+        2.81,
+        2.5,
+        1.85
+      ]
+    },
+    {
+      "slide": 28,
+      "text": "不按最低Dice选择，不做区域体积归一化，不给ET/NCR保留名额。\n因此较大的ED错误可能连续占满5轮。",
+      "font_size": 22,
+      "requested_font_size": 22,
+      "lines": 2,
+      "bounds": [
+        0.8,
+        5.3,
+        11.6,
+        1.0
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "提示协议",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "低Dice不等于错误体素最多：joint为什么没选ET",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "29",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "下一轮",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        1.1244444444444446,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "ED最大错误块",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0444444444444447,
+        2.03,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "NCR最大错误块",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.94017094017094,
+        2.03,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "ET最大错误块",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.8358974358974365,
+        2.03,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "实际选择",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        10.731623931623933,
+        2.03,
+        1.8483760683760686,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "1",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.7800000000000002,
+        1.1244444444444446,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "9821",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0444444444444447,
+        2.7800000000000002,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "14",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.94017094017094,
+        2.7800000000000002,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "490",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.8358974358974365,
+        2.7800000000000002,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "ED",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        10.731623931623933,
+        2.7800000000000002,
+        1.8483760683760686,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "2",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.5300000000000002,
+        1.1244444444444446,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "8671",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0444444444444447,
+        3.5300000000000002,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "14",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.94017094017094,
+        3.5300000000000002,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "490",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.8358974358974365,
+        3.5300000000000002,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "ED",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        10.731623931623933,
+        3.5300000000000002,
+        1.8483760683760686,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "4",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.28,
+        1.1244444444444446,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "6556",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.0444444444444447,
+        4.28,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "14",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.94017094017094,
+        4.28,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "490",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.8358974358974365,
+        4.28,
+        2.6757264957264955,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "ED",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        10.731623931623933,
+        4.28,
+        1.8483760683760686,
+        0.65
+      ]
+    },
+    {
+      "slide": 29,
+      "text": "00432：ET Dice低于80%，但每轮ED块更大。\n五轮joint都操作WT；ET二值mask与初始完全一致，ΔDice精确为0。",
+      "font_size": 22,
+      "requested_font_size": 22,
+      "lines": 2,
+      "bounds": [
+        0.8,
+        5.3,
+        11.7,
+        1.15
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "提示协议",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "点、框、点＋框：数量与信息量不同",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "30",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "方案",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        1.716,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "预算5的含义",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        2.636,
+        2.03,
+        3.6519999999999997,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "额外几何信息",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        6.507999999999999,
+        2.03,
+        6.072,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "点",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.93,
+        1.716,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "5轮 / 5点",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        2.636,
+        2.93,
+        3.6519999999999997,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "一个位置 + head + 正负方向",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        6.507999999999999,
+        2.93,
+        6.072,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "框",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.83,
+        1.716,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "5轮 / 5框",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        2.636,
+        3.83,
+        3.6519999999999997,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "axis2单层矩形，padding2，上限64",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        6.507999999999999,
+        3.83,
+        6.072,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "点＋框",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.73,
+        1.716,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "5轮 / 5点+5框",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        2.636,
+        4.73,
+        3.6519999999999997,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "每轮同一错误生成一对标注",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        6.507999999999999,
+        4.73,
+        6.072,
+        0.8
+      ]
+    },
+    {
+      "slide": 30,
+      "text": "当前位置、类型及框几何均由GT教师给出，是模拟人工实验。\n2D提示框与96³编辑ROI是两件事。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 2,
+      "bounds": [
+        0.8,
+        5.95,
+        11.7,
+        0.75
+      ]
+    },
+    {
+      "slide": 31,
+      "text": "提示协议",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 31,
+      "text": "没有“下降就撤回，再换一个点挑最好结果”",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 31,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 31,
+      "text": "31",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 31,
+      "text": "实际执行",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.79,
+        2.13,
+        5.57,
+        0.4
+      ]
+    },
+    {
+      "slide": 31,
+      "text": "每轮只选一个错误、运行一次更新。\n\n记录实际Dice，然后保留当前mask。\n\n下一轮从更新后的错误分布再选择。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 5,
+      "bounds": [
+        0.79,
+        2.76,
+        5.57,
+        3.6500000000000004
+      ]
+    },
+    {
+      "slide": 31,
+      "text": "00054的实际负例",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        6.95,
+        2.13,
+        5.57,
+        0.4
+      ]
+    },
+    {
+      "slide": 31,
+      "text": "ET初始79.688%。\n\n五点81.129%；五框78.870%；五轮点＋框78.711%。\n\n退步没有被隐藏或撤回。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 6,
+      "bounds": [
+        6.95,
+        2.76,
+        5.57,
+        3.6500000000000004
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "ΔDICE = 0",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "为什么能完全不变：单头、方向、空间与来源类约束",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "32",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "约束",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        1.43,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "当前协议",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        2.35,
+        2.03,
+        4.51,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "对不变的解释",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.079999999999999,
+        2.03,
+        5.5,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "单头",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.76,
+        1.43,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "只保留动作head的delta",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        2.35,
+        2.76,
+        4.51,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "WT动作不自动修改全部区域",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.079999999999999,
+        2.76,
+        5.5,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "空间",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.49,
+        1.43,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "ROI内，点/框周围8mm",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        2.35,
+        3.49,
+        4.51,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "范围外保持原样",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.079999999999999,
+        3.49,
+        5.5,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "方向",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.22,
+        1.43,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "include只增，exclude只减",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        2.35,
+        4.22,
+        4.51,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "反方向proposal会被挡住",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.079999999999999,
+        4.22,
+        5.5,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "来源类",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.95,
+        1.43,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "点仅允许改原预测同类；框不限",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        2.35,
+        4.95,
+        4.51,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "ED点支持可避开原NCR/ET",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.079999999999999,
+        4.95,
+        5.5,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "层级",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.68,
+        1.43,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "保证ET⊆TC⊆WT及点击约束",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        2.35,
+        5.68,
+        4.51,
+        0.63
+      ]
+    },
+    {
+      "slide": 32,
+      "text": "允许联动，但不是必定联动",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        7.079999999999999,
+        5.68,
+        5.5,
+        0.63
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "ΔDICE = 0",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "ΔDice=0的直接证据：预算没有分给该区域",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "33",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "病例 / 区域",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        2.6399999999999997,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "joint五轮动作",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        3.56,
+        2.03,
+        3.5199999999999996,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "实际二值mask",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.299999999999999,
+        2.03,
+        5.28,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "00432 / TC、ET",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.83,
+        2.6399999999999997,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "全为ED错误 → WT",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        3.56,
+        2.83,
+        3.5199999999999996,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "三种提示均与初始完全相同",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.299999999999999,
+        2.83,
+        5.28,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "00340 / TC、ET",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.63,
+        2.6399999999999997,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "全为ED错误 → WT",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        3.56,
+        3.63,
+        3.5199999999999996,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "三种提示均与初始完全相同",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.299999999999999,
+        3.63,
+        5.28,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "00061 / TC、ET",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.430000000000001,
+        2.6399999999999997,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "全为ED错误 → WT−",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        3.56,
+        4.430000000000001,
+        3.5199999999999996,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "点/框相同；点＋框少量联动",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.299999999999999,
+        4.430000000000001,
+        5.28,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "00043 / WT（点）",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.23,
+        2.6399999999999997,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "全为ED→ET / ET+",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        3.56,
+        5.23,
+        3.5199999999999996,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "WT不变，TC与ET改善",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        7.299999999999999,
+        5.23,
+        5.28,
+        0.7000000000000001
+      ]
+    },
+    {
+      "slide": 33,
+      "text": "表中的+0.000是提升0个百分点，不是Dice变成0；已用实际mask核验。",
+      "font_size": 19,
+      "requested_font_size": 19,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.25,
+        11.7,
+        0.4
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "ΔDICE = 0",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "给ET单独预算后：可以改善，也可以退步",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "34",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "病例",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "提示",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.7862068965517244,
+        2.03,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "初始ET",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.872413793103448,
+        2.03,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "joint第5轮",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.958620689655172,
+        2.03,
+        2.492068965517241,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "ET-only第5轮",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.670689655172414,
+        2.03,
+        2.909310344827586,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "00432",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.59,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "点",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.7862068965517244,
+        2.59,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "76.209",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.872413793103448,
+        2.59,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "76.209",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.958620689655172,
+        2.59,
+        2.492068965517241,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "79.977",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.670689655172414,
+        2.59,
+        2.909310344827586,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "00432",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.1500000000000004,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "框",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.7862068965517244,
+        3.1500000000000004,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "76.209",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.872413793103448,
+        3.1500000000000004,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "76.209",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.958620689655172,
+        3.1500000000000004,
+        2.492068965517241,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "75.851",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.670689655172414,
+        3.1500000000000004,
+        2.909310344827586,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "00432",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.71,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "点＋框",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.7862068965517244,
+        3.71,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "76.209",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.872413793103448,
+        3.71,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "76.209",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.958620689655172,
+        3.71,
+        2.492068965517241,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "81.240",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.670689655172414,
+        3.71,
+        2.909310344827586,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "00061",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.2700000000000005,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "点",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.7862068965517244,
+        4.2700000000000005,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "79.816",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.872413793103448,
+        4.2700000000000005,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "79.816",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.958620689655172,
+        4.2700000000000005,
+        2.492068965517241,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "74.648",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.670689655172414,
+        4.2700000000000005,
+        2.909310344827586,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "00061",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.83,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "框",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.7862068965517244,
+        4.83,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "79.816",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.872413793103448,
+        4.83,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "79.816",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.958620689655172,
+        4.83,
+        2.492068965517241,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "78.625",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.670689655172414,
+        4.83,
+        2.909310344827586,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "00061",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.390000000000001,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "点＋框",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        2.7862068965517244,
+        5.390000000000001,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "79.816",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        4.872413793103448,
+        5.390000000000001,
+        1.8662068965517242,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "80.060",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        6.958620689655172,
+        5.390000000000001,
+        2.492068965517241,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "73.899",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 1,
+      "bounds": [
+        9.670689655172414,
+        5.390000000000001,
+        2.909310344827586,
+        0.4600000000000001
+      ]
+    },
+    {
+      "slide": 34,
+      "text": "joint存在预算偏向；专门提示某区域仍不保证Dice单调上升。单位：%。",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.35,
+        11.6,
+        0.35
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "病例可视化",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "五例病例图：固定层面、显示实际误差",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "35",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "病例",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.03,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "入选区域",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        3.12,
+        2.03,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "初始WT",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        2.03,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "初始TC",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        7.959999999999999,
+        2.03,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "初始ET",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.379999999999999,
+        2.03,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "00043",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        2.68,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "TC",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        3.12,
+        2.68,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "98.055",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        2.68,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "75.703",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        7.959999999999999,
+        2.68,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "47.339",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.379999999999999,
+        2.68,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "00054",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.33,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "ET",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        3.12,
+        3.33,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "93.894",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        3.33,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "93.380",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        7.959999999999999,
+        3.33,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "79.688",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.379999999999999,
+        3.33,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "00061",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        3.9800000000000004,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "WT,ET",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        3.12,
+        3.9800000000000004,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "70.371",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        3.9800000000000004,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "91.363",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        7.959999999999999,
+        3.9800000000000004,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "79.816",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.379999999999999,
+        3.9800000000000004,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "00340",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        4.63,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "WT",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        3.12,
+        4.63,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "76.191",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        4.63,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "95.953",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        7.959999999999999,
+        4.63,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "95.263",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.379999999999999,
+        4.63,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "00432",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        0.7,
+        5.28,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "ET",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        3.12,
+        5.28,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "91.956",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        5.539999999999999,
+        5.28,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "83.024",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        7.959999999999999,
+        5.28,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "76.209",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 1,
+      "bounds": [
+        10.379999999999999,
+        5.28,
+        2.1999999999999997,
+        0.55
+      ]
+    },
+    {
+      "slide": 35,
+      "text": "TP绿色、FP粉色、FN蓝色；三种提示从同一初始mask分别开始。",
+      "font_size": 17,
+      "requested_font_size": 17,
+      "lines": 1,
+      "bounds": [
+        0.8,
+        6.35,
+        11.6,
+        0.35
+      ]
+    },
+    {
+      "slide": 36,
+      "text": "病例可视化",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 36,
+      "text": "BraTS2021_00043：TC改善，WT可保持不变",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 36,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 36,
+      "text": "36",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 36,
+      "text": "如何读这例",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        9.17,
+        2.23,
+        3.3400000000000003,
+        0.4
+      ]
+    },
+    {
+      "slide": 36,
+      "text": "点方案5轮均ED→ET。\nET+同时纳入TC，原WT无需改变。\n\nET：47.339→68.132%。\nTC：75.703→84.563%。",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 6,
+      "bounds": [
+        9.17,
+        2.86,
+        3.3400000000000003,
+        3.3
+      ]
+    },
+    {
+      "slide": 37,
+      "text": "病例可视化",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 37,
+      "text": "BraTS2021_00054：正确提示也可能退步",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 37,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 37,
+      "text": "37",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 37,
+      "text": "如何读这例",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        9.17,
+        2.23,
+        3.3400000000000003,
+        0.4
+      ]
+    },
+    {
+      "slide": 37,
+      "text": "五点使ET提高。\n框和点＋框却使ET下降，所有动作仍被保留。\n\n这不是GT选择“最佳提示”的结果。",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 6,
+      "bounds": [
+        9.17,
+        2.86,
+        3.3400000000000003,
+        3.3
+      ]
+    },
+    {
+      "slide": 38,
+      "text": "病例可视化",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 38,
+      "text": "BraTS2021_00061：ED错误主导预算",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 38,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 38,
+      "text": "38",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 38,
+      "text": "如何读这例",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        9.17,
+        2.23,
+        3.3400000000000003,
+        0.4
+      ]
+    },
+    {
+      "slide": 38,
+      "text": "五轮joint都来自ED错误、操作WT−。\n\n点/框的TC、ET精确不变。\n点＋框存在少量层级联动。",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 5,
+      "bounds": [
+        9.17,
+        2.86,
+        3.3400000000000003,
+        3.3
+      ]
+    },
+    {
+      "slide": 39,
+      "text": "病例可视化",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 39,
+      "text": "BraTS2021_00340：WT改善，核心无需被改动",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 39,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 39,
+      "text": "39",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 39,
+      "text": "如何读这例",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        9.17,
+        2.23,
+        3.3400000000000003,
+        0.4
+      ]
+    },
+    {
+      "slide": 39,
+      "text": "五轮都选择ED错误，操作WT。\n\n三种提示均使TC/ET二值mask完全保持原样。",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 5,
+      "bounds": [
+        9.17,
+        2.86,
+        3.3400000000000003,
+        3.3
+      ]
+    },
+    {
+      "slide": 40,
+      "text": "病例可视化",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 40,
+      "text": "BraTS2021_00432：ET低分，但没有获得joint预算",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 40,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 40,
+      "text": "40",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 40,
+      "text": "如何读这例",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        9.17,
+        2.23,
+        3.3400000000000003,
+        0.4
+      ]
+    },
+    {
+      "slide": 40,
+      "text": "五轮均选择ED错误、操作WT。\n\nTC/ET三种提示均精确不变。\nET-only点可达79.977%。",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 5,
+      "bounds": [
+        9.17,
+        2.86,
+        3.3400000000000003,
+        3.3
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "收束与复现",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.27,
+        11.9,
+        0.27
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "结论：按“结构事实 → 监督路径 → 实测现象”汇报",
+      "font_size": 28,
+      "requested_font_size": 28,
+      "lines": 1,
+      "bounds": [
+        0.55,
+        0.67,
+        12.2,
+        0.63
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "BraTS2021 · 源码 / 保存结果核验 · 2026-11-12",
+      "font_size": 9,
+      "requested_font_size": 9,
+      "lines": 1,
+      "bounds": [
+        0.57,
+        7.14,
+        11.4,
+        0.2
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "41",
+      "font_size": 11,
+      "requested_font_size": 11,
+      "lines": 1,
+      "bounds": [
+        12.05,
+        7.12,
+        0.7,
+        0.24
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "模型叙事",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        0.8400000000000001,
+        2.13,
+        3.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "轻量独立G提供补充联合估计。\n\n与共享J的区别包含输入、参数角色和梯度预算。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 5,
+      "bounds": [
+        0.8400000000000001,
+        2.76,
+        3.5,
+        2.25
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "损失叙事",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        4.920000000000001,
+        2.13,
+        3.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "local / fusion / refined监督不同位置。\n\nexclusive与hierarchy是双方共有约束。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 5,
+      "bounds": [
+        4.920000000000001,
+        2.76,
+        3.5,
+        2.25
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "提示叙事",
+      "font_size": 21,
+      "requested_font_size": 21,
+      "lines": 1,
+      "bounds": [
+        9.0,
+        2.13,
+        3.5,
+        0.4
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "joint贪心最大错误块会偏向大ED。\n\n未获预算 + 受限更新可使TC/ET精确不变。",
+      "font_size": 20,
+      "requested_font_size": 20,
+      "lines": 5,
+      "bounds": [
+        9.0,
+        2.76,
+        3.5,
+        2.25
+      ]
+    },
+    {
+      "slide": 41,
+      "text": "可复核产物：完整公式Markdown、五例PNG、逐轮CSV、错误块竞争表、源码哈希与审计JSON。\n原实验与训练流水线均未改动。",
+      "font_size": 18,
+      "requested_font_size": 18,
+      "lines": 2,
+      "bounds": [
+        0.8,
+        5.65,
+        11.6,
+        0.85
+      ]
+    }
+  ]
+}

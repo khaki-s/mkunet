@@ -1,0 +1,628 @@
+{
+  "schema": "sam3_component_validation_v1",
+  "policy": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v2/independent_directions/policy.joblib",
+    "sha256": "5680e45567482ded5ab775ad66653bf0079026f3ea02f1102317a0de22a017ac"
+  },
+  "cohort": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v2/cohort.json",
+    "sha256": "29d8335885e8dc91d93e3506754dec5c9cef5735ced7c3cf54e920ebd226b8cc"
+  },
+  "case_count": 5,
+  "predictions": [
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v2/independent_directions/predictions/BraTS2021_00094/prediction.json",
+      "sha256": "a528f1e06d14d72063d161cf844171dbfcc199301da5bb581526363392c08e4e"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v2/independent_directions/predictions/BraTS2021_00096/prediction.json",
+      "sha256": "ed1e4252c69a51e0fbb4672495c1952b78abd5c26fb83a1fc7023a2a6b764348"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v2/independent_directions/predictions/BraTS2021_00099/prediction.json",
+      "sha256": "a3bcf2a92de8cc5d072a84b425c4756ba6f62a027a4de5b5934b8c959f63ba7b"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v2/independent_directions/predictions/BraTS2021_00105/prediction.json",
+      "sha256": "4a40bae1003cfb7edc45f7626be9cddeee57b4a399584015d2ebdc3f7aab1614"
+    },
+    {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_components/train20_val5_v2/independent_directions/predictions/BraTS2021_00134/prediction.json",
+      "sha256": "b66870b46af08bd90fb0f98949e71bed3dbf1f96d2ab236bea3d48d40415660a"
+    }
+  ],
+  "regions": {
+    "WT": {
+      "n": 5,
+      "baseline_pct": 94.24060374843678,
+      "final_pct": 94.24316098844714,
+      "gain_pp": 0.002557240010347961
+    },
+    "TC": {
+      "n": 5,
+      "baseline_pct": 79.74211277385736,
+      "final_pct": 80.94743256042862,
+      "gain_pp": 1.2053197865712693
+    },
+    "ET": {
+      "n": 5,
+      "baseline_pct": 86.5373803392088,
+      "final_pct": 86.52476132343222,
+      "gain_pp": -0.012619015776549336
+    },
+    "ED": {
+      "n": 5,
+      "baseline_pct": 78.52001894268177,
+      "final_pct": 78.67824293853538,
+      "gain_pp": 0.15822399585360913
+    },
+    "NCR": {
+      "n": 5,
+      "baseline_pct": 72.14754983382227,
+      "final_pct": 73.89105923604517,
+      "gain_pp": 1.7435094022228959
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "BraTS2021_00094",
+      "regions": {
+        "WT": {
+          "baseline_pct": 97.36375494546498,
+          "final_pct": 97.38502822244841,
+          "gain_pp": 0.02127327698343562,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 95.83991518117708,
+          "final_pct": 95.83991518117708,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 82.72120858499046,
+          "final_pct": 82.7182689881403,
+          "gain_pp": -0.0029395968501599867,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 91.56148208469055,
+          "final_pct": 91.60840687041227,
+          "gain_pp": 0.04692478572172476,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 96.65958585350825,
+          "final_pct": 96.65566752876126,
+          "gain_pp": -0.0039183247469876115,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "prompt": {
+            "kind": "point_box",
+            "head": "WT",
+            "positive": false,
+            "operation": "exclude",
+            "voxel": [
+              115,
+              144,
+              71
+            ],
+            "anchor": [
+              115,
+              144,
+              71
+            ],
+            "box_start": [
+              114,
+              142,
+              71
+            ],
+            "box_stop": [
+              117,
+              146,
+              72
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 156,
+            "group": 1,
+            "component_voxels": 520,
+            "component_slices": 17,
+            "anchor_probability": 0.7973690032958984
+          },
+          "threshold": 0.4,
+          "voxels": 77,
+          "predicted_gain_pp": 0.010357588621609267
+        },
+        {
+          "head": "TC",
+          "stop": true
+        },
+        {
+          "head": "ET",
+          "prompt": {
+            "kind": "point_box",
+            "head": "ET",
+            "positive": false,
+            "operation": "exclude",
+            "voxel": [
+              91,
+              195,
+              79
+            ],
+            "anchor": [
+              91,
+              195,
+              79
+            ],
+            "box_start": [
+              82,
+              191,
+              79
+            ],
+            "box_stop": [
+              93,
+              197,
+              80
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 1,
+            "group": 5,
+            "component_voxels": 10167,
+            "component_slices": 54,
+            "anchor_probability": 0.6297162175178528
+          },
+          "threshold": 0.5,
+          "voxels": 5,
+          "predicted_gain_pp": 0.033906953193779066
+        }
+      ]
+    },
+    {
+      "case_id": "BraTS2021_00096",
+      "regions": {
+        "WT": {
+          "baseline_pct": 96.2030477991732,
+          "final_pct": 96.1935914900263,
+          "gain_pp": -0.009456309146915753,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 97.8780982840273,
+          "final_pct": 97.8780982840273,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 94.99776532471552,
+          "final_pct": 94.99776532471552,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 94.70261348005502,
+          "final_pct": 94.690445663598,
+          "gain_pp": -0.012167816457020475,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 97.86693753174201,
+          "final_pct": 97.86693753174201,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "prompt": {
+            "kind": "point_box",
+            "head": "WT",
+            "positive": false,
+            "operation": "exclude",
+            "voxel": [
+              103,
+              114,
+              70
+            ],
+            "anchor": [
+              103,
+              114,
+              70
+            ],
+            "box_start": [
+              101,
+              113,
+              70
+            ],
+            "box_stop": [
+              106,
+              121,
+              71
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 31,
+            "group": 1,
+            "component_voxels": 59,
+            "component_slices": 6,
+            "anchor_probability": 0.7178008556365967
+          },
+          "threshold": 0.4,
+          "voxels": 21,
+          "predicted_gain_pp": 0.008768779808151654
+        },
+        {
+          "head": "TC",
+          "stop": true
+        },
+        {
+          "head": "ET",
+          "stop": true
+        }
+      ]
+    },
+    {
+      "case_id": "BraTS2021_00099",
+      "regions": {
+        "WT": {
+          "baseline_pct": 91.44722364849997,
+          "final_pct": 91.44722364849997,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 96.17596932253942,
+          "final_pct": 96.17596932253942,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 90.68466730954677,
+          "final_pct": 90.65830721003135,
+          "gain_pp": -0.026360099515421176,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 87.9073974167751,
+          "final_pct": 87.9073974167751,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 96.79990482988342,
+          "final_pct": 96.77112445739431,
+          "gain_pp": -0.02878037248911225,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "stop": true
+        },
+        {
+          "head": "TC",
+          "stop": true
+        },
+        {
+          "head": "ET",
+          "prompt": {
+            "kind": "point_box",
+            "head": "ET",
+            "positive": false,
+            "operation": "exclude",
+            "voxel": [
+              85,
+              176,
+              103
+            ],
+            "anchor": [
+              85,
+              176,
+              103
+            ],
+            "box_start": [
+              84,
+              175,
+              103
+            ],
+            "box_stop": [
+              87,
+              178,
+              104
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 1,
+            "group": 5,
+            "component_voxels": 175,
+            "component_slices": 9,
+            "anchor_probability": 0.7815121412277222
+          },
+          "threshold": 0.4,
+          "voxels": 5,
+          "predicted_gain_pp": 0.05300066831361413
+        }
+      ]
+    },
+    {
+      "case_id": "BraTS2021_00105",
+      "regions": {
+        "WT": {
+          "baseline_pct": 94.72971341583707,
+          "final_pct": 94.73888794002109,
+          "gain_pp": 0.009174524184019095,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 92.43864675039082,
+          "final_pct": 92.6513415625693,
+          "gain_pp": 0.21269481217848218,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 83.77810049375545,
+          "final_pct": 83.77810049375545,
+          "gain_pp": 0.0,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 88.99809642205042,
+          "final_pct": 89.09327642244587,
+          "gain_pp": 0.09518000039544505,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 68.67991095804108,
+          "final_pct": 69.93802702428121,
+          "gain_pp": 1.2581160662401336,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "prompt": {
+            "kind": "point_box",
+            "head": "WT",
+            "positive": false,
+            "operation": "exclude",
+            "voxel": [
+              123,
+              157,
+              103
+            ],
+            "anchor": [
+              123,
+              157,
+              103
+            ],
+            "box_start": [
+              120,
+              152,
+              103
+            ],
+            "box_stop": [
+              125,
+              159,
+              104
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 2,
+            "group": 1,
+            "component_voxels": 273,
+            "component_slices": 16,
+            "anchor_probability": 0.7315431237220764
+          },
+          "threshold": 0.4,
+          "voxels": 35,
+          "predicted_gain_pp": 0.009203802279641361
+        },
+        {
+          "head": "TC",
+          "prompt": {
+            "kind": "point_box",
+            "head": "TC",
+            "positive": true,
+            "operation": "include",
+            "voxel": [
+              164,
+              125,
+              85
+            ],
+            "anchor": [
+              164,
+              125,
+              85
+            ],
+            "box_start": [
+              153,
+              114,
+              85
+            ],
+            "box_stop": [
+              176,
+              137,
+              86
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 1,
+            "group": 2,
+            "component_voxels": 41774,
+            "component_slices": 67,
+            "anchor_probability": 0.964223325252533
+          },
+          "threshold": 0.4,
+          "voxels": 1597,
+          "predicted_gain_pp": 0.6357491649591329
+        },
+        {
+          "head": "ET",
+          "stop": true
+        }
+      ]
+    },
+    {
+      "case_id": "BraTS2021_00134",
+      "regions": {
+        "WT": {
+          "baseline_pct": 91.45927893320872,
+          "final_pct": 91.45107364123992,
+          "gain_pp": -0.008205291968799155,
+          "new_fp_in_empty_gt": 0
+        },
+        "TC": {
+          "baseline_pct": 16.377934331152172,
+          "final_pct": 22.191838451830037,
+          "gain_pp": 5.813904120677865,
+          "new_fp_in_empty_gt": 0
+        },
+        "ET": {
+          "baseline_pct": 80.50515998303567,
+          "final_pct": 80.4713646005185,
+          "gain_pp": -0.03379538251716552,
+          "new_fp_in_empty_gt": 0
+        },
+        "ED": {
+          "baseline_pct": 29.43050530983779,
+          "final_pct": 30.091688319445687,
+          "gain_pp": 0.6611830096078963,
+          "new_fp_in_empty_gt": 0
+        },
+        "NCR": {
+          "baseline_pct": 0.731409995936611,
+          "final_pct": 8.223539638047056,
+          "gain_pp": 7.492129642110445,
+          "new_fp_in_empty_gt": 0
+        }
+      },
+      "actions": [
+        {
+          "head": "WT",
+          "prompt": {
+            "kind": "point_box",
+            "head": "WT",
+            "positive": false,
+            "operation": "exclude",
+            "voxel": [
+              140,
+              111,
+              96
+            ],
+            "anchor": [
+              140,
+              111,
+              96
+            ],
+            "box_start": [
+              139,
+              110,
+              96
+            ],
+            "box_stop": [
+              142,
+              113,
+              97
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 14,
+            "group": 1,
+            "component_voxels": 40,
+            "component_slices": 6,
+            "anchor_probability": 0.7285838723182678
+          },
+          "threshold": 0.4,
+          "voxels": 22,
+          "predicted_gain_pp": 0.00822553150559636
+        },
+        {
+          "head": "TC",
+          "prompt": {
+            "kind": "point_box",
+            "head": "TC",
+            "positive": true,
+            "operation": "include",
+            "voxel": [
+              115,
+              105,
+              88
+            ],
+            "anchor": [
+              115,
+              105,
+              88
+            ],
+            "box_start": [
+              108,
+              94,
+              88
+            ],
+            "box_stop": [
+              127,
+              117,
+              89
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 1,
+            "group": 2,
+            "component_voxels": 26767,
+            "component_slices": 47,
+            "anchor_probability": 0.9288003444671631
+          },
+          "threshold": 0.5,
+          "voxels": 3943,
+          "predicted_gain_pp": 7.972311190537956
+        },
+        {
+          "head": "ET",
+          "prompt": {
+            "kind": "point_box",
+            "head": "ET",
+            "positive": false,
+            "operation": "exclude",
+            "voxel": [
+              130,
+              105,
+              98
+            ],
+            "anchor": [
+              130,
+              105,
+              98
+            ],
+            "box_start": [
+              128,
+              100,
+              98
+            ],
+            "box_stop": [
+              134,
+              107,
+              99
+            ],
+            "box_axis": 2,
+            "source": "SAM3_3d_disagreement",
+            "component": 4,
+            "group": 5,
+            "component_voxels": 214,
+            "component_slices": 11,
+            "anchor_probability": 0.7144238948822021
+          },
+          "threshold": 0.7,
+          "voxels": 6,
+          "predicted_gain_pp": 0.026127503208022262
+        }
+      ]
+    }
+  ]
+}

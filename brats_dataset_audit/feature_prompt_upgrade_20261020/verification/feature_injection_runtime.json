@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "scope": "CPU synthetic file inference; no trained performance claim",
+  "checks": [
+    {
+      "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureLocal300",
+      "strict_checkpoint_discovery": true,
+      "deep_supervision_false": true,
+      "single_T1ce_file": true,
+      "exported_shape": [
+        28,
+        32,
+        24
+      ],
+      "affine_preserved": true,
+      "tta_forwards": 2,
+      "routing_rows": 15,
+      "hidden_channel_invariance": true,
+      "aux_and_plain_output_equal": true,
+      "feature_attention_npz_export": true
+    },
+    {
+      "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureComm300",
+      "strict_checkpoint_discovery": true,
+      "deep_supervision_false": true,
+      "single_T1ce_file": true,
+      "exported_shape": [
+        28,
+        32,
+        24
+      ],
+      "affine_preserved": true,
+      "tta_forwards": 2,
+      "routing_rows": 15,
+      "hidden_channel_invariance": true,
+      "aux_and_plain_output_equal": true,
+      "feature_attention_npz_export": true
+    }
+  ]
+}

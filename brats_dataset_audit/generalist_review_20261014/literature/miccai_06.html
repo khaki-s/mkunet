@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Begin Jekyll SEO tag v2.7.1 -->
+<title>BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery | MICCAI 2026 - Open Access</title>
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery" />
+<meta name="author" content="Long, Ziyang AND Li, Xinqi AND Chen, Junzhou AND Gao, Yifan AND Li, Debiao AND Yang, Hsin-Jung" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Abstract Recent medical VLM and agent studies are often evaluated on 2D images or short tool-calling tasks, while practical MRI analysis requires long, interdependent workflows over 3D/4D volumetric data. In such workflows, reactive tool-calling agents are vulnerable to cascading failures caused by incorrect intermediate references, incompatible tool arguments, and weak control over cross-step dependencies. We present BCER (Brain–Cerebellum–Extremity–Reflector), a controller architecture for reliable long-horizon MRI workflow execution. BCER separates high-level planning from execution and supports bounded local recovery. We evaluate BCER on a multi-organ MRI benchmark spanning brain, prostate, and cardiac tasks with both short and long-chain workflows, under matched task contracts across controller variants and multiple backbone models. Compared with reactive baselines, BCER consistently improves end-to-end execution, with the largest gains on long-chain workflows. BCER also supports auditability by preserving explicit links between final outputs and intermediate artifacts and measurements. Code and benchmark are available at https://github.com/Albertlongzi/BCER. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/0902_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository https://github.com/Albertlongzi/BCER Link to the Dataset(s) N/A BibTex @InProceedings{LonZiy_BCER_MICCAI2026,         author = { Long, Ziyang AND Li, Xinqi AND Chen, Junzhou AND Gao, Yifan AND Li, Debiao AND Yang, Hsin-Jung},         title = { { BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16879},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes BCER, a hierarchical agent controller that separates planning from execution to handle long, interdependent MRI analysis workflows over 3D/4D data. It claims improvements over reactive baselines on benchmark datasets. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The identification of three specific failure modes — incorrect intermediate references, incompatible tool arguments, and weak cross-step dependency control — makes the contribution significant. Repair-and-retry instead of full workflow restarts” is a concrete and distinguishing architectural commitment. Preserving traceable links between final outputs and intermediate artifacts has direct clinical relevance — regulatory and research pipelines require provenance. Matched task contracts across controller variants and multiple backbone models suggests an attempt at systematic ablation. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The core ideas are clinically motivated and technically sound in direction — but the paper has significant gaps in architectural specificity, metric rigor, and terminological precision. Plan-execution separation with local recovery has precedent in classical HTN planning, DEPS, and reflexion-style architectures. It is not very clear how BCER is different from them or provides a comparative analysis. Success Rate (SR) is described as “satisfying the full task-specific contract,” but the contract is never formally defined. Is SR binary per workflow or averaged across steps? For 3D/4D outputs like segmentation masks or registration fields, what constitutes success—Dice above a threshold, anatomical plausibility, or exact match? Similarly, Task Completion Rate (TCR) is “the number of workflow completion steps with required contract outputs”. Does that mean steps that produced any output, or steps that produced correct outputs? With reference to total planned steps, total executed steps, or total reference workflow steps? Could a high TCR produce clinically meaningless results? Please rate the clarity and organization of this paper Poor Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? Lack of clarity in evaluation metrics is a major factor Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #2 Please describe the contribution of the paper The main contribution of the paper is a reliable execution control for long-horizon MRI pipelines. It proposes an integrated system where the brain orchestrates the analysis plan, cerebellum creates executable workflow graph with symbolic artifact binding, extremity are the standardized MRI tool library and Reflector, an error corrector that retries only failed nodes with minimal patches instead of restarting entire workflows. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The authors provide clear problem statement and describe multiple tasks across multiple datasets. Via ablation studies, their evaluation shows that the performance improvement comes from the execution control. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The components of the system are not novel by themselves, though the integration and evaluations are meaningful making the work a bit incremental. Comparisons with expert evaluations are not provided. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The authors claimed to release the source code and/or dataset upon acceptance of the submission. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper reads like a strong engineering project rather than a novel analytic algorithm. Furthermore, no direct comparison with expert generated outcomes were provided. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #3 Please describe the contribution of the paper This paper introduces BCER (Brain–Cerebellum–Extremity–Reflector), a structured controller architecture for reliable long-horizon MRI workflow execution. Unlike conventional reactive LLM-based agents, the framework separates high-level planning, execution, tool interaction, and failure recovery. The system treats MRI analysis as a multi-step workflow problem rather than isolated tasks and introduces symbolic artifact binding and bounded local recovery to improve execution reliability. The paper also proposes a task-contract benchmark across multiple MRI domains and evaluates performance using success rate and task completion rate. The results show strong improvements in long-chain workflows compared to reactive baselines. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The paper addresses a highly relevant and underexplored problem in medical AI, namely reliable execution of multi-step MRI workflows. The architecture is well-designed with clear modular separation between planning, execution, and recovery. The integration of symbolic artifact binding is particularly useful for handling intermediate dependencies in medical pipelines. The experimental results are strong and clearly demonstrate large improvements over baselines, especially in long-chain tasks where reactive agents fail. The benchmark is well-constructed with multiple datasets and task types, and the use of task contracts is a meaningful evaluation strategy. The work is also practically relevant, with emphasis on auditability and traceability which are important for clinical adoption. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The novelty is primarily at the system integration level rather than introducing fundamentally new methodology. Many components such as ReAct-style agents, reflection mechanisms, and modular tool frameworks already exist in prior work. The paper lacks mathematical formulation or theoretical guarantees regarding stability or convergence. Comparisons are limited mostly to ReAct variants, and stronger or more recent baselines in medical agent systems are missing. The framework assumes a curated and standardized tool library, which may not reflect real-world clinical environments. The dataset size is relatively limited and evaluation is constrained to predefined task contracts. There is no clinical validation or human-in-the-loop evaluation to demonstrate real-world impact. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The authors claimed to release the source code and/or dataset upon acceptance of the submission. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? This paper addresses an important and practical problem in medical AI, namely reliable execution of long-horizon workflows. The proposed BCER framework is well-designed and demonstrates strong empirical improvements, especially for long-chain tasks where existing approaches fail. However, the novelty is largely at the system integration level, and the lack of theoretical contribution and limited baseline comparisons reduce its overall strength. Despite these limitations, the practical value and clear improvements make it slightly above the acceptance threshold. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Author Feedback Thank the reviewers and Area Chair for the constructive comments and for recognizing the importance of reliable long-horizon MRI workflow execution. Here, we respond to the three main clarification points raised by the reviews and AC. First, regarding SR and TCR, we agree that the submitted definition was too concise. Each case is evaluated against a fixed task contract specifying the input, goal, allowed tools, required workflow milestones, and required deliverables. Success Rate (SR) is binary at the case/workflow level: a run is successful only if all required milestones and deliverables are completed and pass the corresponding contract validators. Task Completion Rate (TCR) is a milestone-level measure: it is the fraction of required contract milestones whose specified outputs are produced and validated, using the reference contract milestones as the denominator rather than attempted or generated steps. Thus, arbitrary files or free-form answers do not count toward TCR. TCR measures partial contract completion, whereas SR measures full end-to-end contract satisfaction. These metrics evaluate controller-level execution reliability rather than clinical diagnostic accuracy or the intrinsic performance of individual MRI algorithms. Second, regarding related architectures, we do not claim that plan/execution separation, tool use, or reflection is independently new. BCER instead integrates these ideas for long-horizon volumetric MRI workflows, where intermediate images, masks, measurements, spatial metadata, and cross-step dependencies must be handled as first-class execution objects. Unlike general HTN or DEPS-style planning, BCER does not search over an open-ended symbolic domain or treat an LLM plan as directly executable. The Brain produces a constrained plan sketch, while the Cerebellum compiles it into a typed, case-scoped workflow graph with dependency resolution and symbolic artifact binding. Unlike broad Reflexion/Self-Refine-style revision, the Reflector performs bounded local repair only on failed nodes or small affected sub-workflows, preserving valid upstream results. Compared with medical agents focused mainly on diagnosis reasoning, VQA, or short tool use, BCER targets reliable execution and provenance of multi-step MRI processing pipelines. Third, regarding clinical validation and expert-generated outcomes, we agree that this is an important limitation. This study evaluates controller reliability under fixed MRI workflow contracts; it is not a prospective clinical validation study and does not claim to replace expert-generated reports or clinician judgment. Expert knowledge enters through task definitions, public benchmark annotations when available, predefined deliverables, and rule/tool interfaces. The intended benefit is complementary to expert review: BCER links final outputs to intermediate artifacts, measurements, tool calls, error traces, and recovery decisions, supporting reproducible and auditable clinical research workflows. Prospective clinician-in-the-loop validation remains necessary before clinical deployment. As noted above, we will incorporate these clarifications into the camera-ready version. Meta-Review Meta-review #1 Your recommendation Provisional Accept Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. This paper presents a novel AI agent for planning, executing, and verifying long-horizon MRI workflows. As acknowledged by all reviewers, this paper tackles an important and practical problem in MRI analysis. The motivation is well-stated, and the framework is evaluated on multiple tasks (short- and long-tasks) across multiple MRI datasets spanning three different body regions. Overall, the relevance of this work to the MICCAI community encourages my decision to provisionally accept the paper. However, I strongly advise the authors to address the few weaknesses raised by the reviewers: Clarify the evaluation metrics. R1 found unclear descriptions of metrics like “Success Rate” and “Task Completion Rate”. Position the contribution with respect to similar methods pointed out by reviewers: classical HTN planning, DEPS, reflection-style architectures, and other AI medical agents. Absence of clinical validation or human-in-the-loop evaluation. I suggest that the authors add a few sentences to better highlight the framework’s differences and benefits relative to expert-generated outcomes. back to top" />
+<meta property="og:description" content="Abstract Recent medical VLM and agent studies are often evaluated on 2D images or short tool-calling tasks, while practical MRI analysis requires long, interdependent workflows over 3D/4D volumetric data. In such workflows, reactive tool-calling agents are vulnerable to cascading failures caused by incorrect intermediate references, incompatible tool arguments, and weak control over cross-step dependencies. We present BCER (Brain–Cerebellum–Extremity–Reflector), a controller architecture for reliable long-horizon MRI workflow execution. BCER separates high-level planning from execution and supports bounded local recovery. We evaluate BCER on a multi-organ MRI benchmark spanning brain, prostate, and cardiac tasks with both short and long-chain workflows, under matched task contracts across controller variants and multiple backbone models. Compared with reactive baselines, BCER consistently improves end-to-end execution, with the largest gains on long-chain workflows. BCER also supports auditability by preserving explicit links between final outputs and intermediate artifacts and measurements. Code and benchmark are available at https://github.com/Albertlongzi/BCER. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/0902_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository https://github.com/Albertlongzi/BCER Link to the Dataset(s) N/A BibTex @InProceedings{LonZiy_BCER_MICCAI2026,         author = { Long, Ziyang AND Li, Xinqi AND Chen, Junzhou AND Gao, Yifan AND Li, Debiao AND Yang, Hsin-Jung},         title = { { BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16879},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes BCER, a hierarchical agent controller that separates planning from execution to handle long, interdependent MRI analysis workflows over 3D/4D data. It claims improvements over reactive baselines on benchmark datasets. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The identification of three specific failure modes — incorrect intermediate references, incompatible tool arguments, and weak cross-step dependency control — makes the contribution significant. Repair-and-retry instead of full workflow restarts” is a concrete and distinguishing architectural commitment. Preserving traceable links between final outputs and intermediate artifacts has direct clinical relevance — regulatory and research pipelines require provenance. Matched task contracts across controller variants and multiple backbone models suggests an attempt at systematic ablation. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The core ideas are clinically motivated and technically sound in direction — but the paper has significant gaps in architectural specificity, metric rigor, and terminological precision. Plan-execution separation with local recovery has precedent in classical HTN planning, DEPS, and reflexion-style architectures. It is not very clear how BCER is different from them or provides a comparative analysis. Success Rate (SR) is described as “satisfying the full task-specific contract,” but the contract is never formally defined. Is SR binary per workflow or averaged across steps? For 3D/4D outputs like segmentation masks or registration fields, what constitutes success—Dice above a threshold, anatomical plausibility, or exact match? Similarly, Task Completion Rate (TCR) is “the number of workflow completion steps with required contract outputs”. Does that mean steps that produced any output, or steps that produced correct outputs? With reference to total planned steps, total executed steps, or total reference workflow steps? Could a high TCR produce clinically meaningless results? Please rate the clarity and organization of this paper Poor Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? Lack of clarity in evaluation metrics is a major factor Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #2 Please describe the contribution of the paper The main contribution of the paper is a reliable execution control for long-horizon MRI pipelines. It proposes an integrated system where the brain orchestrates the analysis plan, cerebellum creates executable workflow graph with symbolic artifact binding, extremity are the standardized MRI tool library and Reflector, an error corrector that retries only failed nodes with minimal patches instead of restarting entire workflows. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The authors provide clear problem statement and describe multiple tasks across multiple datasets. Via ablation studies, their evaluation shows that the performance improvement comes from the execution control. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The components of the system are not novel by themselves, though the integration and evaluations are meaningful making the work a bit incremental. Comparisons with expert evaluations are not provided. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The authors claimed to release the source code and/or dataset upon acceptance of the submission. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper reads like a strong engineering project rather than a novel analytic algorithm. Furthermore, no direct comparison with expert generated outcomes were provided. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #3 Please describe the contribution of the paper This paper introduces BCER (Brain–Cerebellum–Extremity–Reflector), a structured controller architecture for reliable long-horizon MRI workflow execution. Unlike conventional reactive LLM-based agents, the framework separates high-level planning, execution, tool interaction, and failure recovery. The system treats MRI analysis as a multi-step workflow problem rather than isolated tasks and introduces symbolic artifact binding and bounded local recovery to improve execution reliability. The paper also proposes a task-contract benchmark across multiple MRI domains and evaluates performance using success rate and task completion rate. The results show strong improvements in long-chain workflows compared to reactive baselines. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The paper addresses a highly relevant and underexplored problem in medical AI, namely reliable execution of multi-step MRI workflows. The architecture is well-designed with clear modular separation between planning, execution, and recovery. The integration of symbolic artifact binding is particularly useful for handling intermediate dependencies in medical pipelines. The experimental results are strong and clearly demonstrate large improvements over baselines, especially in long-chain tasks where reactive agents fail. The benchmark is well-constructed with multiple datasets and task types, and the use of task contracts is a meaningful evaluation strategy. The work is also practically relevant, with emphasis on auditability and traceability which are important for clinical adoption. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The novelty is primarily at the system integration level rather than introducing fundamentally new methodology. Many components such as ReAct-style agents, reflection mechanisms, and modular tool frameworks already exist in prior work. The paper lacks mathematical formulation or theoretical guarantees regarding stability or convergence. Comparisons are limited mostly to ReAct variants, and stronger or more recent baselines in medical agent systems are missing. The framework assumes a curated and standardized tool library, which may not reflect real-world clinical environments. The dataset size is relatively limited and evaluation is constrained to predefined task contracts. There is no clinical validation or human-in-the-loop evaluation to demonstrate real-world impact. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The authors claimed to release the source code and/or dataset upon acceptance of the submission. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? This paper addresses an important and practical problem in medical AI, namely reliable execution of long-horizon workflows. The proposed BCER framework is well-designed and demonstrates strong empirical improvements, especially for long-chain tasks where existing approaches fail. However, the novelty is largely at the system integration level, and the lack of theoretical contribution and limited baseline comparisons reduce its overall strength. Despite these limitations, the practical value and clear improvements make it slightly above the acceptance threshold. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Author Feedback Thank the reviewers and Area Chair for the constructive comments and for recognizing the importance of reliable long-horizon MRI workflow execution. Here, we respond to the three main clarification points raised by the reviews and AC. First, regarding SR and TCR, we agree that the submitted definition was too concise. Each case is evaluated against a fixed task contract specifying the input, goal, allowed tools, required workflow milestones, and required deliverables. Success Rate (SR) is binary at the case/workflow level: a run is successful only if all required milestones and deliverables are completed and pass the corresponding contract validators. Task Completion Rate (TCR) is a milestone-level measure: it is the fraction of required contract milestones whose specified outputs are produced and validated, using the reference contract milestones as the denominator rather than attempted or generated steps. Thus, arbitrary files or free-form answers do not count toward TCR. TCR measures partial contract completion, whereas SR measures full end-to-end contract satisfaction. These metrics evaluate controller-level execution reliability rather than clinical diagnostic accuracy or the intrinsic performance of individual MRI algorithms. Second, regarding related architectures, we do not claim that plan/execution separation, tool use, or reflection is independently new. BCER instead integrates these ideas for long-horizon volumetric MRI workflows, where intermediate images, masks, measurements, spatial metadata, and cross-step dependencies must be handled as first-class execution objects. Unlike general HTN or DEPS-style planning, BCER does not search over an open-ended symbolic domain or treat an LLM plan as directly executable. The Brain produces a constrained plan sketch, while the Cerebellum compiles it into a typed, case-scoped workflow graph with dependency resolution and symbolic artifact binding. Unlike broad Reflexion/Self-Refine-style revision, the Reflector performs bounded local repair only on failed nodes or small affected sub-workflows, preserving valid upstream results. Compared with medical agents focused mainly on diagnosis reasoning, VQA, or short tool use, BCER targets reliable execution and provenance of multi-step MRI processing pipelines. Third, regarding clinical validation and expert-generated outcomes, we agree that this is an important limitation. This study evaluates controller reliability under fixed MRI workflow contracts; it is not a prospective clinical validation study and does not claim to replace expert-generated reports or clinician judgment. Expert knowledge enters through task definitions, public benchmark annotations when available, predefined deliverables, and rule/tool interfaces. The intended benefit is complementary to expert review: BCER links final outputs to intermediate artifacts, measurements, tool calls, error traces, and recovery decisions, supporting reproducible and auditable clinical research workflows. Prospective clinician-in-the-loop validation remains necessary before clinical deployment. As noted above, we will incorporate these clarifications into the camera-ready version. Meta-Review Meta-review #1 Your recommendation Provisional Accept Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. This paper presents a novel AI agent for planning, executing, and verifying long-horizon MRI workflows. As acknowledged by all reviewers, this paper tackles an important and practical problem in MRI analysis. The motivation is well-stated, and the framework is evaluated on multiple tasks (short- and long-tasks) across multiple MRI datasets spanning three different body regions. Overall, the relevance of this work to the MICCAI community encourages my decision to provisionally accept the paper. However, I strongly advise the authors to address the few weaknesses raised by the reviewers: Clarify the evaluation metrics. R1 found unclear descriptions of metrics like “Success Rate” and “Task Completion Rate”. Position the contribution with respect to similar methods pointed out by reviewers: classical HTN planning, DEPS, reflection-style architectures, and other AI medical agents. Absence of clinical validation or human-in-the-loop evaluation. I suggest that the authors add a few sentences to better highlight the framework’s differences and benefits relative to expert-generated outcomes. back to top" />
+<link rel="canonical" href="https://papers.miccai.org/miccai-2026/0090-Paper0902" />
+<meta property="og:url" content="https://papers.miccai.org/miccai-2026/0090-Paper0902" />
+<meta property="og:site_name" content="MICCAI 2026 - Open Access" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-09-21T00:00:00-04:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery" />
+<script type="application/ld+json">
+{"@type":"BlogPosting","headline":"BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery","dateModified":"2026-09-21T00:00:00-04:00","datePublished":"2026-09-21T00:00:00-04:00","url":"https://papers.miccai.org/miccai-2026/0090-Paper0902","mainEntityOfPage":{"@type":"WebPage","@id":"https://papers.miccai.org/miccai-2026/0090-Paper0902"},"author":{"@type":"Person","name":"Long, Ziyang AND Li, Xinqi AND Chen, Junzhou AND Gao, Yifan AND Li, Debiao AND Yang, Hsin-Jung"},"description":"Abstract Recent medical VLM and agent studies are often evaluated on 2D images or short tool-calling tasks, while practical MRI analysis requires long, interdependent workflows over 3D/4D volumetric data. In such workflows, reactive tool-calling agents are vulnerable to cascading failures caused by incorrect intermediate references, incompatible tool arguments, and weak control over cross-step dependencies. We present BCER (Brain–Cerebellum–Extremity–Reflector), a controller architecture for reliable long-horizon MRI workflow execution. BCER separates high-level planning from execution and supports bounded local recovery. We evaluate BCER on a multi-organ MRI benchmark spanning brain, prostate, and cardiac tasks with both short and long-chain workflows, under matched task contracts across controller variants and multiple backbone models. Compared with reactive baselines, BCER consistently improves end-to-end execution, with the largest gains on long-chain workflows. BCER also supports auditability by preserving explicit links between final outputs and intermediate artifacts and measurements. Code and benchmark are available at https://github.com/Albertlongzi/BCER. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/0902_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: Not Submitted Link to the Code Repository https://github.com/Albertlongzi/BCER Link to the Dataset(s) N/A BibTex @InProceedings{LonZiy_BCER_MICCAI2026,         author = { Long, Ziyang AND Li, Xinqi AND Chen, Junzhou AND Gao, Yifan AND Li, Debiao AND Yang, Hsin-Jung},         title = { { BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16879},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes BCER, a hierarchical agent controller that separates planning from execution to handle long, interdependent MRI analysis workflows over 3D/4D data. It claims improvements over reactive baselines on benchmark datasets. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The identification of three specific failure modes — incorrect intermediate references, incompatible tool arguments, and weak cross-step dependency control — makes the contribution significant. Repair-and-retry instead of full workflow restarts” is a concrete and distinguishing architectural commitment. Preserving traceable links between final outputs and intermediate artifacts has direct clinical relevance — regulatory and research pipelines require provenance. Matched task contracts across controller variants and multiple backbone models suggests an attempt at systematic ablation. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The core ideas are clinically motivated and technically sound in direction — but the paper has significant gaps in architectural specificity, metric rigor, and terminological precision. Plan-execution separation with local recovery has precedent in classical HTN planning, DEPS, and reflexion-style architectures. It is not very clear how BCER is different from them or provides a comparative analysis. Success Rate (SR) is described as “satisfying the full task-specific contract,” but the contract is never formally defined. Is SR binary per workflow or averaged across steps? For 3D/4D outputs like segmentation masks or registration fields, what constitutes success—Dice above a threshold, anatomical plausibility, or exact match? Similarly, Task Completion Rate (TCR) is “the number of workflow completion steps with required contract outputs”. Does that mean steps that produced any output, or steps that produced correct outputs? With reference to total planned steps, total executed steps, or total reference workflow steps? Could a high TCR produce clinically meaningless results? Please rate the clarity and organization of this paper Poor Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? Lack of clarity in evaluation metrics is a major factor Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #2 Please describe the contribution of the paper The main contribution of the paper is a reliable execution control for long-horizon MRI pipelines. It proposes an integrated system where the brain orchestrates the analysis plan, cerebellum creates executable workflow graph with symbolic artifact binding, extremity are the standardized MRI tool library and Reflector, an error corrector that retries only failed nodes with minimal patches instead of restarting entire workflows. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The authors provide clear problem statement and describe multiple tasks across multiple datasets. Via ablation studies, their evaluation shows that the performance improvement comes from the execution control. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The components of the system are not novel by themselves, though the integration and evaluations are meaningful making the work a bit incremental. Comparisons with expert evaluations are not provided. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The authors claimed to release the source code and/or dataset upon acceptance of the submission. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The paper reads like a strong engineering project rather than a novel analytic algorithm. Furthermore, no direct comparison with expert generated outcomes were provided. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Review #3 Please describe the contribution of the paper This paper introduces BCER (Brain–Cerebellum–Extremity–Reflector), a structured controller architecture for reliable long-horizon MRI workflow execution. Unlike conventional reactive LLM-based agents, the framework separates high-level planning, execution, tool interaction, and failure recovery. The system treats MRI analysis as a multi-step workflow problem rather than isolated tasks and introduces symbolic artifact binding and bounded local recovery to improve execution reliability. The paper also proposes a task-contract benchmark across multiple MRI domains and evaluates performance using success rate and task completion rate. The results show strong improvements in long-chain workflows compared to reactive baselines. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The paper addresses a highly relevant and underexplored problem in medical AI, namely reliable execution of multi-step MRI workflows. The architecture is well-designed with clear modular separation between planning, execution, and recovery. The integration of symbolic artifact binding is particularly useful for handling intermediate dependencies in medical pipelines. The experimental results are strong and clearly demonstrate large improvements over baselines, especially in long-chain tasks where reactive agents fail. The benchmark is well-constructed with multiple datasets and task types, and the use of task contracts is a meaningful evaluation strategy. The work is also practically relevant, with emphasis on auditability and traceability which are important for clinical adoption. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The novelty is primarily at the system integration level rather than introducing fundamentally new methodology. Many components such as ReAct-style agents, reflection mechanisms, and modular tool frameworks already exist in prior work. The paper lacks mathematical formulation or theoretical guarantees regarding stability or convergence. Comparisons are limited mostly to ReAct variants, and stronger or more recent baselines in medical agent systems are missing. The framework assumes a curated and standardized tool library, which may not reflect real-world clinical environments. The dataset size is relatively limited and evaluation is constrained to predefined task contracts. There is no clinical validation or human-in-the-loop evaluation to demonstrate real-world impact. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The authors claimed to release the source code and/or dataset upon acceptance of the submission. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? This paper addresses an important and practical problem in medical AI, namely reliable execution of long-horizon workflows. The proposed BCER framework is well-designed and demonstrates strong empirical improvements, especially for long-chain tasks where existing approaches fail. However, the novelty is largely at the system integration level, and the lack of theoretical contribution and limited baseline comparisons reduce its overall strength. Despite these limitations, the practical value and clear improvements make it slightly above the acceptance threshold. Reviewer confidence Confident but not absolutely certain (3) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Author Feedback Thank the reviewers and Area Chair for the constructive comments and for recognizing the importance of reliable long-horizon MRI workflow execution. Here, we respond to the three main clarification points raised by the reviews and AC. First, regarding SR and TCR, we agree that the submitted definition was too concise. Each case is evaluated against a fixed task contract specifying the input, goal, allowed tools, required workflow milestones, and required deliverables. Success Rate (SR) is binary at the case/workflow level: a run is successful only if all required milestones and deliverables are completed and pass the corresponding contract validators. Task Completion Rate (TCR) is a milestone-level measure: it is the fraction of required contract milestones whose specified outputs are produced and validated, using the reference contract milestones as the denominator rather than attempted or generated steps. Thus, arbitrary files or free-form answers do not count toward TCR. TCR measures partial contract completion, whereas SR measures full end-to-end contract satisfaction. These metrics evaluate controller-level execution reliability rather than clinical diagnostic accuracy or the intrinsic performance of individual MRI algorithms. Second, regarding related architectures, we do not claim that plan/execution separation, tool use, or reflection is independently new. BCER instead integrates these ideas for long-horizon volumetric MRI workflows, where intermediate images, masks, measurements, spatial metadata, and cross-step dependencies must be handled as first-class execution objects. Unlike general HTN or DEPS-style planning, BCER does not search over an open-ended symbolic domain or treat an LLM plan as directly executable. The Brain produces a constrained plan sketch, while the Cerebellum compiles it into a typed, case-scoped workflow graph with dependency resolution and symbolic artifact binding. Unlike broad Reflexion/Self-Refine-style revision, the Reflector performs bounded local repair only on failed nodes or small affected sub-workflows, preserving valid upstream results. Compared with medical agents focused mainly on diagnosis reasoning, VQA, or short tool use, BCER targets reliable execution and provenance of multi-step MRI processing pipelines. Third, regarding clinical validation and expert-generated outcomes, we agree that this is an important limitation. This study evaluates controller reliability under fixed MRI workflow contracts; it is not a prospective clinical validation study and does not claim to replace expert-generated reports or clinician judgment. Expert knowledge enters through task definitions, public benchmark annotations when available, predefined deliverables, and rule/tool interfaces. The intended benefit is complementary to expert review: BCER links final outputs to intermediate artifacts, measurements, tool calls, error traces, and recovery decisions, supporting reproducible and auditable clinical research workflows. Prospective clinician-in-the-loop validation remains necessary before clinical deployment. As noted above, we will incorporate these clarifications into the camera-ready version. Meta-Review Meta-review #1 Your recommendation Provisional Accept Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. This paper presents a novel AI agent for planning, executing, and verifying long-horizon MRI workflows. As acknowledged by all reviewers, this paper tackles an important and practical problem in MRI analysis. The motivation is well-stated, and the framework is evaluated on multiple tasks (short- and long-tasks) across multiple MRI datasets spanning three different body regions. Overall, the relevance of this work to the MICCAI community encourages my decision to provisionally accept the paper. However, I strongly advise the authors to address the few weaknesses raised by the reviewers: Clarify the evaluation metrics. R1 found unclear descriptions of metrics like “Success Rate” and “Task Completion Rate”. Position the contribution with respect to similar methods pointed out by reviewers: classical HTN planning, DEPS, reflection-style architectures, and other AI medical agents. Absence of clinical validation or human-in-the-loop evaluation. I suggest that the authors add a few sentences to better highlight the framework’s differences and benefits relative to expert-generated outcomes. back to top","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<meta
+  name="keywords"
+  content="Long, Ziyang,Li, Xinqi,Chen, Junzhou,Gao, Yifan,Li, Debiao,Yang, Hsin-Jung" />
+
+
+<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+
+<link rel="apple-touch-icon" sizes="57x57" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-57x57.png"/>
+<link rel="apple-touch-icon" sizes="60x60" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-60x60.png"/>
+<link rel="apple-touch-icon" sizes="72x72" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-72x72.png"/>
+<link rel="apple-touch-icon" sizes="76x76" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-76x76.png"/>
+<link rel="apple-touch-icon" sizes="114x114" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-114x114.png"/>
+<link rel="apple-touch-icon" sizes="120x120" href=".https://conferences.miccai.org/2026/files/images/favicon/apple-icon-120x120.png"/>
+<link rel="apple-touch-icon" sizes="144x144" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-144x144.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-180x180.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="https://conferences.miccai.org/2026/files/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="96x96" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-96x96.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-16x16.png"/>
+
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="MICCAI 2026 - Open Access - "
+  href="/miccai-2026/feed.xml" />
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="/miccai-2026/assets/css/base.css" />
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="/miccai-2026/assets/css/highlight.css" />
+
+<!--[if lt IE 9]>
+  <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+<!--<script
+
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async>
+</script>
+
+-->
+
+<!-- <script src="/assets/scripts/jekyllpaper.js" async></script> -->
+<script src="/miccai-2026/assets/scripts/jekyllpaper.js" async></script>
+<script
+  src="https://unpkg.com/mermaid@8.5.1/dist/mermaid.min.js"
+  onload="javascript:loadMermaid();"
+  async>
+</script>
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$', '$'], ["\\(", "\\)"] ],
+      displayMath: [ ['$$', '$$'], ["\\[", "\\]"] ],
+      processEscapes: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+    //,
+    //displayAlign: "left",
+    //displayIndent: "2em"
+  });
+</script>
+<!--<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML" type="text/javascript"></script> -->
+
+  </head>
+  <body>
+    <div class="container-wrapper">
+      <header class="container-header">
+        <div class="header-info">
+
+  <p style="text-align:center;"><img src="/miccai-2026/assets/images/miccai2026-banner.png" alt="MICCAI banner" width="100%"></p>
+  <br><br>
+  <span class="header-info-name">MICCAI 2026 - Open Access</span>
+  <span class="header-info-desc"></span>
+  <br><br>
+  <span>
+<!--
+<h2><i><font color="green">This page contains the open access versions of the MICCAI 2026 papers, provided by the MICCAI Society in agreement with Springer. 
+  These versions have a content identical to the accepted versions, and only differ in the format and added watermark; the final published version of the proceedings is available on <a href="https://conferences.miccai.org/2026/en/PROCEEDINGS.html" target="_blank">SpringerLink</a>.
+  They are made available here to facilitate timely dissemination of research work, in line with the MICCAI Society's commitment to open science. Copyright and all rights therein are retained by authors or by other copyright holders. Anyone copying this material is expected to adhere to the terms and conditions invoked by each author's copyright.
+</i></h2></font>
+-->
+<h2><i><font color="green">This page contains the open access versions of the MICCAI 2026 papers, provided by the MICCAI Society in agreement with Springer. 
+  These versions have a content identical to the accepted versions, and only differ in the format and added watermark; the final published version of the proceedings is available on <a href="https://link.springer.com/book/10.1007/978-3-032-38059-3" target=_blank">SpringerLink</a>.
+  They are made available here to facilitate timely dissemination of research work, in line with the MICCAI Society's commitment to open science. Copyright and all rights therein are retained by authors or by other copyright holders. Anyone copying this material is expected to adhere to the terms and conditions invoked by each author's copyright.
+</i></h2></font>
+
+<br>
+</span>
+</div>
+<!--
+
+<nav class="header-nav">
+  <ul class="header-main-nav">
+    <h2> 
+    
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/"> 
+        
+          <b>List of Papers</b> |
+        
+      </a>
+    </li>
+      
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/categories"> 
+        
+          <b>Browse by Subject Areas</b> |
+        
+      </a>
+    </li>
+      
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/tags"> 
+        
+          <b>Author List</b> |
+        
+      </a>
+    </li>
+      
+    </h2>
+  </ul>
+</nav>
+-->
+      </header>
+      <main class="container-main">
+        <!-- <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script> -->
+
+<article class="container-post">
+  <div class="post-title">
+    <h1><span style="color:#1040a7"><b>BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery</b></span></h1>
+  </div>
+  
+  <div class="post-author print-post-author">
+    <span>Kitty K. Wong</span>
+  </div>
+  <div class="post-tags">
+    <!--<span>Author List</span>-->
+    <span><b> <h2>Author(s): </h2></b></span>
+    
+    <a href="/miccai-2026/tags#Long, Ziyang"
+      class="post-category">
+      Long, Ziyang
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Li, Xinqi"
+      class="post-category">
+      Li, Xinqi
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Chen, Junzhou"
+      class="post-category">
+      Chen, Junzhou
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Gao, Yifan"
+      class="post-category">
+      Gao, Yifan
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Li, Debiao"
+      class="post-category">
+      Li, Debiao
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Yang, Hsin-Jung"
+      class="post-category">
+      Yang, Hsin-Jung
+    </a> |  
+    
+  </div>
+  
+
+  <hr>
+    
+   
+  <div class="post-content">
+    <!--
+    <div class="post-categories">
+      <h2><span style="color:#1040a7">Paper Topic(s):</span></h2> 
+      
+      
+      <a 
+        href="/miccai-2026/categories#Body -> Whole-body / Multi-organ / Other"
+        class="post-category">
+        Body -> Whole-body / Multi-organ / Other
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> MRI"
+        class="post-category">
+        Modalities -> MRI
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Anomaly / Lesion Detection"
+        class="post-category">
+        Applications -> Anomaly / Lesion Detection
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Computer-Aided Diagnosis"
+        class="post-category">
+        Applications -> Computer-Aided Diagnosis
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Evaluation / Benchmarking / Reproducibility"
+        class="post-category">
+        Machine Learning -> Evaluation / Benchmarking / Reproducibility
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Multimodal Models / LLMs / VLMs"
+        class="post-category">
+        Machine Learning -> Multimodal Models / LLMs / VLMs
+      </a>
+      
+    
+    </div>
+    <div class="post-tags">
+      
+      <h2><span style="color:#1040a7">Author(s):</span></h2> 
+      
+      <a href="/miccai-2026/tags#Long, Ziyang"
+        class="post-tags">
+        Long, Ziyang
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Li, Xinqi"
+        class="post-tags">
+        Li, Xinqi
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Chen, Junzhou"
+        class="post-tags">
+        Chen, Junzhou
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Gao, Yifan"
+        class="post-tags">
+        Gao, Yifan
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Li, Debiao"
+        class="post-tags">
+        Li, Debiao
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Yang, Hsin-Jung"
+        class="post-tags">
+        Yang, Hsin-Jung
+      </a> |  
+      
+    </div>
+  -->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+
+    .sidenav {
+      width: 200px;
+      position: fixed;
+      z-index: 1;
+      top: 350px;
+      left: 0px;
+      background: #eee;
+      overflow-x: hidden;
+      padding: 0px 0;
+    }
+  
+    .sidenav a {
+      padding: 6px 8px 6px 16px;
+      text-decoration: none;
+      font-size: 16px;
+      color: #2196F3;
+      color: #FF4500;
+      display: block;
+    }
+  
+    .sidenav a:hover {
+      color: #064579;
+    }
+    </style>
+  </head>
+
+  <div class="sidenav">
+    <a href="#abstract-id">Paper Info</a>
+    <a href="#review-id">Reviews</a>
+    <a href="#authorFeedback-id">Author Feedback</a>
+    <a href="#metareview-id">Meta-Review</a>
+    <!-- <a href="#postrebuttal-id">Post-rebuttal Meta-Reviews</a> -->
+    <a href="">Back to top</a>
+    <hr style="height:1px;border-width:0;color:#FF4500;background-color:gray">
+    
+      <a href="/miccai-2026/"> 
+        
+          List of Papers
+        
+      </a>
+      
+      <a href="/miccai-2026/categories"> 
+        
+          Browse by Subject Areas
+        
+      </a>
+      
+      <a href="/miccai-2026/tags"> 
+        
+          Author List
+        
+      </a>
+      
+    
+
+  </div>
+
+    <h1 id="abstract-id">Abstract</h1>
+<p>Recent medical VLM and agent studies are often evaluated on 2D images or short tool-calling tasks, while practical MRI analysis requires long, interdependent workflows over 3D/4D volumetric data. In such workflows, reactive tool-calling agents are vulnerable to cascading failures caused by incorrect intermediate references, incompatible tool arguments, and weak control over cross-step dependencies. We present BCER (Brain–Cerebellum–Extremity–Reflector), a controller architecture for reliable long-horizon MRI workflow execution. BCER separates high-level planning from execution and supports bounded local recovery. We evaluate BCER on a multi-organ MRI benchmark spanning brain, prostate, and cardiac tasks with both short and long-chain workflows, under matched task contracts across controller variants and multiple backbone models. Compared with reactive baselines, BCER consistently improves end-to-end execution, with the largest gains on long-chain workflows. BCER also supports auditability by preserving explicit links between final outputs and intermediate artifacts and measurements. Code and benchmark are available at https://github.com/Albertlongzi/BCER.
+<br /><br /></p>
+
+<h1 id="link-id">Links to Paper and Supplementary Materials</h1>
+<p>Main Paper (Open Access Version): <a href="https://papers.miccai.org/miccai-2026/paper/0902_paper.pdf" target="_blank">https://papers.miccai.org/miccai-2026/paper/0902_paper.pdf</a></p>
+
+<p>SharedIt Link: Not yet available</p>
+
+<p>SpringerLink (DOI): Not yet available</p>
+
+<p>Supplementary Material: Not Submitted
+<br /><br /></p>
+
+<h1 id="code-id">Link to the Code Repository</h1>
+<p><a href="https://github.com/Albertlongzi/BCER">https://github.com/Albertlongzi/BCER</a>
+<br /><br /></p>
+
+<h1 id="dataset-id">Link to the Dataset(s)</h1>
+<p>N/A
+<br /><br /></p>
+
+<h1 id="bibtex-id">BibTex</h1>
+<pre><code class="language-{verbatim}">@InProceedings{LonZiy_BCER_MICCAI2026,
+        author = { Long, Ziyang AND Li, Xinqi AND Chen, Junzhou AND Gao, Yifan AND Li, Debiao AND Yang, Hsin-Jung},
+        title = { { BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery } },
+        booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+        year = {2026},
+        publisher = {Springer Nature Switzerland},
+        volume = {LNCS 16879},
+        month = {September},
+        page = {pending}
+}
+
+</code></pre>
+
+<hr />
+<h1 id="review-id">Reviews</h1>
+
+<h3 id="review-1">Review #1</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The paper proposes BCER, a hierarchical agent controller that separates planning from execution to handle long, interdependent MRI analysis workflows over 3D/4D data. It claims improvements over reactive baselines on benchmark datasets.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>The identification of three specific failure modes — incorrect intermediate references, incompatible tool arguments, and weak cross-step dependency control — makes the contribution significant.</p>
+
+      <p>Repair-and-retry instead of full workflow restarts” is a concrete and distinguishing architectural commitment.</p>
+
+      <p>Preserving traceable links between final outputs and intermediate artifacts has direct clinical relevance — regulatory and research pipelines require provenance.</p>
+
+      <p>Matched task contracts across controller variants and multiple backbone models suggests an attempt at systematic ablation.</p>
+
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>The core ideas are clinically motivated and technically sound in direction — but the paper has significant gaps in architectural specificity, metric rigor, and terminological precision.</p>
+
+      <p>Plan-execution separation with local recovery has precedent in classical HTN planning, DEPS, and reflexion-style architectures. It is not very clear how BCER is different from them or provides a comparative analysis.</p>
+
+      <p>Success Rate (SR) is described as “satisfying the full task-specific contract,” but the contract is never formally defined. Is SR binary per workflow or averaged across steps? For 3D/4D outputs like segmentation masks or registration fields, what constitutes success—Dice above a threshold, anatomical plausibility, or exact match?</p>
+
+      <p>Similarly, Task Completion Rate (TCR) is “the number of workflow completion steps with required contract outputs”. Does that mean steps that produced any output, or steps that produced correct outputs? With reference to total planned steps, total executed steps, or total reference workflow steps? Could a high TCR produce clinically meaningless results?</p>
+
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Poor</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission has provided an anonymized link to the source code, dataset, or any other dependencies.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>Lack of clarity in evaluation metrics is a major factor</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Confident but not absolutely certain (3)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h3 id="review-2">Review #2</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The main contribution of the paper is a reliable execution control for long-horizon MRI pipelines. It proposes an integrated system where the brain orchestrates the analysis plan, cerebellum creates executable workflow graph with symbolic artifact binding, extremity are the standardized MRI tool library and Reflector, an error corrector that retries only failed nodes with minimal patches instead of restarting entire workflows.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>The authors provide clear problem statement and describe multiple tasks across multiple datasets. Via ablation studies, their evaluation shows that the performance improvement comes from the execution control.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>The components of the system are not novel by themselves, though the integration and evaluations are meaningful making the work a bit incremental. Comparisons with expert evaluations are not provided.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Satisfactory</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The authors claimed to release the source code and/or dataset upon acceptance of the submission.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>The paper reads like a strong engineering project rather than a novel analytic algorithm. Furthermore, no direct comparison with expert generated outcomes were provided.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Somewhat confident (2)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h3 id="review-3">Review #3</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>This paper introduces BCER (Brain–Cerebellum–Extremity–Reflector), a structured controller architecture for reliable long-horizon MRI workflow execution. Unlike conventional reactive LLM-based agents, the framework separates high-level planning, execution, tool interaction, and failure recovery. The system treats MRI analysis as a multi-step workflow problem rather than isolated tasks and introduces symbolic artifact binding and bounded local recovery to improve execution reliability. The paper also proposes a task-contract benchmark across multiple MRI domains and evaluates performance using success rate and task completion rate. The results show strong improvements in long-chain workflows compared to reactive baselines.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>The paper addresses a highly relevant and underexplored problem in medical AI, namely reliable execution of multi-step MRI workflows. The architecture is well-designed with clear modular separation between planning, execution, and recovery. The integration of symbolic artifact binding is particularly useful for handling intermediate dependencies in medical pipelines. The experimental results are strong and clearly demonstrate large improvements over baselines, especially in long-chain tasks where reactive agents fail. The benchmark is well-constructed with multiple datasets and task types, and the use of task contracts is a meaningful evaluation strategy. The work is also practically relevant, with emphasis on auditability and traceability which are important for clinical adoption.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>The novelty is primarily at the system integration level rather than introducing fundamentally new methodology. Many components such as ReAct-style agents, reflection mechanisms, and modular tool frameworks already exist in prior work. The paper lacks mathematical formulation or theoretical guarantees regarding stability or convergence. Comparisons are limited mostly to ReAct variants, and stronger or more recent baselines in medical agent systems are missing. The framework assumes a curated and standardized tool library, which may not reflect real-world clinical environments. The dataset size is relatively limited and evaluation is constrained to predefined task contracts. There is no clinical validation or human-in-the-loop evaluation to demonstrate real-world impact.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Good</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The authors claimed to release the source code and/or dataset upon acceptance of the submission.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>This paper addresses an important and practical problem in medical AI, namely reliable execution of long-horizon workflows. The proposed BCER framework is well-designed and demonstrates strong empirical improvements, especially for long-chain tasks where existing approaches fail. However, the novelty is largely at the system integration level, and the lack of theoretical contribution and limited baseline comparisons reduce its overall strength. Despite these limitations, the practical value and clear improvements make it slightly above the acceptance threshold.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Confident but not absolutely certain (3)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+</ul>
+
+<h2><br /><br /></h2>
+<h1 id="authorFeedback-id">Author Feedback</h1>
+<blockquote>
+  <p>Thank the reviewers and Area Chair for the constructive comments and for recognizing the importance of reliable long-horizon MRI workflow execution. Here, we respond to the three main clarification points raised by the reviews and AC.</p>
+
+  <p>First, regarding SR and TCR, we agree that the submitted definition was too concise. Each case is evaluated against a fixed task contract specifying the input, goal, allowed tools, required workflow milestones, and required deliverables. Success Rate (SR) is binary at the case/workflow level: a run is successful only if all required milestones and deliverables are completed and pass the corresponding contract validators. Task Completion Rate (TCR) is a milestone-level measure: it is the fraction of required contract milestones whose specified outputs are produced and validated, using the reference contract milestones as the denominator rather than attempted or generated steps. Thus, arbitrary files or free-form answers do not count toward TCR. TCR measures partial contract completion, whereas SR measures full end-to-end contract satisfaction. These metrics evaluate controller-level execution reliability rather than clinical diagnostic accuracy or the intrinsic performance of individual MRI algorithms.</p>
+
+  <p>Second, regarding related architectures, we do not claim that plan/execution separation, tool use, or reflection is independently new. BCER instead integrates these ideas for long-horizon volumetric MRI workflows, where intermediate images, masks, measurements, spatial metadata, and cross-step dependencies must be handled as first-class execution objects. Unlike general HTN or DEPS-style planning, BCER does not search over an open-ended symbolic domain or treat an LLM plan as directly executable. The Brain produces a constrained plan sketch, while the Cerebellum compiles it into a typed, case-scoped workflow graph with dependency resolution and symbolic artifact binding. Unlike broad Reflexion/Self-Refine-style revision, the Reflector performs bounded local repair only on failed nodes or small affected sub-workflows, preserving valid upstream results. Compared with medical agents focused mainly on diagnosis reasoning, VQA, or short tool use, BCER targets reliable execution and provenance of multi-step MRI processing pipelines.</p>
+
+  <p>Third, regarding clinical validation and expert-generated outcomes, we agree that this is an important limitation. This study evaluates controller reliability under fixed MRI workflow contracts; it is not a prospective clinical validation study and does not claim to replace expert-generated reports or clinician judgment. Expert knowledge enters through task definitions, public benchmark annotations when available, predefined deliverables, and rule/tool interfaces. The intended benefit is complementary to expert review: BCER links final outputs to intermediate artifacts, measurements, tool calls, error traces, and recovery decisions, supporting reproducible and auditable clinical research workflows. Prospective clinician-in-the-loop validation remains necessary before clinical deployment.</p>
+
+  <p>As noted above, we will incorporate these clarifications into the camera-ready version.</p>
+</blockquote>
+
+<p><br /><br /></p>
+
+<hr />
+<h1 id="metareview-id">Meta-Review</h1>
+
+<h2 id="meta-review-1">Meta-review #1</h2>
+<ul>
+  <li><strong>Your recommendation</strong>
+    <blockquote>
+      <p>Provisional Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your decision.  In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal.</strong>
+    <blockquote>
+      <p>This paper presents a novel AI agent for planning, executing, and verifying long-horizon MRI workflows. As acknowledged by all reviewers, this paper tackles an important and practical problem in MRI analysis. The motivation is well-stated, and the framework is evaluated on multiple tasks (short- and long-tasks) across multiple MRI datasets spanning three different body regions. Overall, the relevance of this work to the MICCAI community encourages my decision to provisionally accept the paper. 
+However, I strongly advise the authors to address the few weaknesses raised by the reviewers:</p>
+      <ul>
+        <li>Clarify the evaluation metrics. R1 found unclear descriptions of metrics like “Success Rate” and “Task Completion Rate”.</li>
+        <li>Position the contribution with respect to similar methods pointed out by reviewers: classical HTN planning, DEPS, reflection-style architectures, and other AI medical agents.</li>
+        <li>Absence of clinical validation or human-in-the-loop evaluation. I suggest that the authors add a few sentences to better highlight the framework’s differences and benefits relative to expert-generated outcomes.</li>
+      </ul>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br />
+<a href=""><b>back to top</b></a></p>
+
+<hr />
+
+
+  </div>
+
+  <div class="post-info">
+    <!--
+    <div class="post-date">
+      Poster presentation date:  
+      2026-09-21
+      -->
+      <!--
+      
+        ,
+        updated at 
+        2026-09-21
+      
+      .
+      
+    </div>
+    -->
+    <!--
+    
+    <div class="post-author">
+      Author: Kitty K. Wong
+    </div>
+    
+    -->
+    <div class="post-categories">
+      <span><b>Topic(s): </b></span>
+      
+      <a 
+        href="/miccai-2026/categories#Body -> Whole-body / Multi-organ / Other"
+        class="post-category">
+        Body -> Whole-body / Multi-organ / Other
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> MRI"
+        class="post-category">
+        Modalities -> MRI
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Anomaly / Lesion Detection"
+        class="post-category">
+        Applications -> Anomaly / Lesion Detection
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Computer-Aided Diagnosis"
+        class="post-category">
+        Applications -> Computer-Aided Diagnosis
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Evaluation / Benchmarking / Reproducibility"
+        class="post-category">
+        Machine Learning -> Evaluation / Benchmarking / Reproducibility
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Multimodal Models / LLMs / VLMs"
+        class="post-category">
+        Machine Learning -> Multimodal Models / LLMs / VLMs
+      </a> |
+      
+    </div>
+    <div class="post-tags">
+      <!--<span>Author List</span>-->
+      <span><b> Author(s): </b></span>
+      
+      <a href="/miccai-2026/tags#Long, Ziyang"
+        class="post-category">
+        Long, Ziyang
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Li, Xinqi"
+        class="post-category">
+        Li, Xinqi
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Chen, Junzhou"
+        class="post-category">
+        Chen, Junzhou
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Gao, Yifan"
+        class="post-category">
+        Gao, Yifan
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Li, Debiao"
+        class="post-category">
+        Li, Debiao
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Yang, Hsin-Jung"
+        class="post-category">
+        Yang, Hsin-Jung
+      </a> |  
+      
+    </div>
+    <div class="post-other">
+      
+      <div>
+        <span><b>
+          Next paper: 
+        </b>
+        </span>
+        <a href="/miccai-2026/0091-Paper4838.html">
+          BC-MultiSet: A Multi-target Dataset and Benchmark for Clinical Tasks in Breast Cancer
+        </a>
+      </div>
+      
+      
+      <div>
+        <span><b>
+          Previous paper: 
+        </b>
+        </span>
+        <a href="/miccai-2026/0089-Paper5303.html">
+          Bayesian Topological Analysis of Brain Networks
+        </a>
+      </div>
+      
+    </div>
+    
+  </div>
+</article>
+
+      </main>
+      <footer class="container-footer">
+        <div class="footer-copyright">
+  <span class="footer-copyright-text float-left">
+    Copyright &copy; 2026. The MICCAI Society
+  </span>
+  
+  <span class="footer-copyright-text float-right">
+    MICCAI 2026 Open Access</a>.
+  </span>
+
+</div>
+
+
+      </footer>
+    </div>
+  </body>
+</html>

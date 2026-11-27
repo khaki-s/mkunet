@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-26",
+  "markdown_checks": {
+    "01_GENERALIST_SIZE_AND_FUSION.md": {
+      "bash_json_blocks": 1,
+      "syntax": "pass"
+    },
+    "02_INTERACTIVE_PAPERS_TRAIN_TEST.md": {
+      "bash_json_blocks": 0,
+      "syntax": "pass"
+    },
+    "03_CODE_AND_COMMANDS.md": {
+      "bash_json_blocks": 5,
+      "syntax": "pass"
+    },
+    "README.md": {
+      "bash_json_blocks": 0,
+      "syntax": "pass"
+    }
+  },
+  "python_ast": "pass",
+  "tests": {
+    "test_prompt_controller.py": {
+      "tests": 10,
+      "result": "pass",
+      "coverage": "registered slice box vs 3D ROI; strict LLM binding; native-to-ROI coordinates; unsupported 3D boxes rejected; CLI replay"
+    },
+    "test_core.py": {
+      "tests": 15,
+      "result": "pass",
+      "coverage": "existing model/loss, partial labels, transaction/undo and split guards"
+    },
+    "test_training_targets.py": {
+      "tests": 1,
+      "result": "pass",
+      "coverage": "synthetic CPU optimizer, ET-only targets, explicit residual bound and checkpoint load"
+    },
+    "test_validation.py": {
+      "tests": 1,
+      "result": "pass",
+      "coverage": "synthetic evaluation/replay; test whitelist and frozen protocol; mock official backend reuse"
+    }
+  },
+  "real_patient_training_or_inference": false,
+  "real_qwen_generation_tested": false,
+  "real_nninteractive_pretrained_inference_tested": false,
+  "custom_corrector_box_training_implemented": false,
+  "custom_corrector_training_prompts": "error-driven points, selectable WT/TC/ET targets",
+  "official_nninteractive_box_path": "registered slice box, 3D editing ROI; capability guard for optional future 3D boxes",
+  "unet_weights_updated": false
+}

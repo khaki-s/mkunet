@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Begin Jekyll SEO tag v2.7.1 -->
+<title>Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval | MICCAI 2026 - Open Access</title>
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval" />
+<meta name="author" content="Xia, Wangding AND Du, Ye AND Lin, Jiashi AND Wang, Meng AND Shi, Danli AND Wang, Shujun" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Abstract Large-scale pretrained foundation models have revolutionized general medical screening, but often falter on rare diseases because such conditions are underrepresented in real-world clinical datasets. While retrieval-augmented diagnosis attempts to mitigate this, conventional static methods frequently succumb to the hubness problem, retrieving visually similar but semantically incorrect common diseases. To address this, we propose Evo-RAD, a self-evolving agentic framework that transforms evidence acquisition into a dynamic decision-making task. We formulate retrieval as a Markov Decision Process (MDP) where a graph-based agent observes the reference set state and executes actions to purge discordant evidence (DELETE), acquire pathologically consistent samples (INSERT), or conclude the evolution (TERMINATE). Optimized via Group Relative Policy Optimization (GRPO) with a homogeneity-aware reward,the agent learns to maximize the diagnostic homogeneity of the support reference set. Experiments on retinal disease benchmarks show that Evo-RAD substantially improves rare-disease diagnosis, outperforming retinal foundation models by +21.04%, while also surpassing retrieval-based and parameter-efficient fine-tuning methods by +3.56%. Code is available at https://github.com/SDH-Lab/Evo-RAD. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/1081_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: https://papers.miccai.org/miccai-2026/supp/1081_supp.zip Link to the Code Repository https://github.com/SDH-Lab/Evo-RAD Link to the Dataset(s) N/A BibTex @InProceedings{XiaWan_EvoRAD_MICCAI2026,         author = { Xia, Wangding AND Du, Ye AND Lin, Jiashi AND Wang, Meng AND Shi, Danli AND Wang, Shujun},         title = { { Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16886},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes Evo-RAD, a self-evolving agentic retrieval-augmented diagnosis framework for rare disease diagnosis, reforming it as a dynamic decision-making task. It formulates retrieval as a Markov Decision Process where a graph-based policy agent iteratively refines the reference set through insertion, deletion, and termination actions. The agent is trained using Group Relative Policy Optimization with a homogeneity-aware reward to maximize diagnostic coherence, demonstrating improved performance over foundation models and parameter-efficient fine-tuning methods on curated datasets. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The formulation of retrieval as a sequential Markov Decision Process with discrete actions is a novel and interesting alternative to traditional static nearest-neighbor retrieval. The motivation behind this formulation is well justified by the so-called hubness problem in rare disease diagnosis. The proposed homogeneity-aware reward is validated through the ablation studies, showing the individual contributions of the trajectory-level and step-level reward components. The visualization demo provided in the supplementary material effectively illustrates the iterative reference set refinement process, offering intuitive clarification of the proposed framework. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The evaluation is restricted to custom splits derived from a single clinical dataset, raising questions about whether the dataset and findings are generalizable. There lacks a practicality analysis regarding the computational cost and latency introduced by the iterative graph updates and foundation model dependency, particularly compared with static retrieval and foundation model baselines. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The proposed framework is thorough, and its motivation is well-justified within the medical domain context. While concerns regarding generalizability and computational cost remain, the publicly available repository relieves some of them. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The authors have sufficiently addressed the main concerns regarding generalizability and efficiency of the proposed framework. Review #2 Please describe the contribution of the paper This paper proposes Evo-RAD, an agentic retrieval framework for rare retinal disease diagnosis. Its main contribution is to move beyond static nearest-neighbor retrieval by modeling evidence selection as a sequential decision process, in which a graph-based policy iteratively removes inconsistent references, inserts more relevant cases, and stops when the retrieved evidence becomes sufficiently coherent. The paper further introduces a homogeneity-aware reward and GRPO-based training scheme, and demonstrates improved performance over foundation-model, static-retrieval, and PEFT baselines. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The novelty lies in reformulating retrieval-augmented diagnosis as a sequential evidence refinement process, rather than relying on static nearest-neighbor retrieval. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. I highly recommend the authors address a few points regarding the initial retrieval stage. Specifically, the paper is missing a natural intermediate baseline: an initial Top-K retrieval followed by a trainable re-ranking module, such as a RefineNet. If there happens to be at least one correct rare-disease sample within the initial K=8 candidates, could a well-trained re-ranking network identify it and yield a correct diagnosis? Without this baseline, it is difficult to determine whether the performance gain comes from the sophisticated multi-step agent architecture or merely from introducing a learnable scoring mechanism over the retrieved set. Additionally, the paper lacks direct quantitative data, such as Recall@K or Hits@K, for the initial reference set to empirically support the hubness problem claim. If the ground-truth rare disease samples are frequently already present in the initial Top-8, the mechanism of fetching new candidates from the external buffer might be considered over-engineered. Conversely, showing that the initial Recall@8 is critically low would serve as the ultimate justification for why the agent must pull in new evidence from the broader pool. These questions are not meant to dismiss the value of the agentic approach, which I find highly compelling, but rather to help the authors theoretically and empirically rule out simpler alternatives. I look forward to reading the authors’ response and seeing this excellent work become even stronger. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? I give this paper a weak accept because it addresses an important and difficult problem, proposes a clearly novel formulation, and reports strong empirical results. In particular, the idea of evolving the retrieved evidence set through sequential DELETE/INSERT/TERMINATE decisions is interesting and appears to be a meaningful step beyond static retrieval. The paper is well written and the overall technical contribution is solid. My main reservation is that the necessity of the full agentic formulation is not yet completely established. The paper lacks comparison to a simpler reranking/refinement baseline on top of the same initial retrieval set, and it does not report initial retrieval quality metrics that would more directly justify the need for iterative evidence evolution. For this reason, I view the work as accept-worthy but not yet strong enough for a higher score. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. Authors have addressed my concern. Review #3 Please describe the contribution of the paper The paper’s main contribution is to reformulate retrieval-augmented diagnosis for rare retinal diseases as a multi-step evidence refinement problem rather than a one-shot nearest-neighbor lookup. The key motivation is that conventional retrieval often returns visually similar but pathologically/semantically mismatched reference cases, especially under rare-disease class imbalance and hubness, which can bias diagnosis toward common diseases. To address this, the authors propose Evo-RAD, an agentic retrieval framework that models reference-set construction as a Markov Decision Process. Starting from an initial top-K retrieved set, a graph-based policy iteratively performs DELETE, INSERT, and TERMINATE actions to remove discordant references, add more diagnostically consistent cases, and stop when the support set becomes sufficiently coherent. The policy is trained with GRPO and a homogeneity-aware reward that encourages correct diagnosis, increased label purity, and stronger semantic consistency in the evolved evidence set. In this way, the paper’s core contribution is not just a new retrieval module, but a shift from static similarity-based retrieval to dynamic, decision-driven evidence search for rare disease diagnosis, which leads to improved performance on retinal benchmarks. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. (1) the paper identifies a concrete failure mode of static retrieval for rare retinal disease diagnosis—hubness causes retrieval of visually similar but pathologically mismatched common-disease references—and builds the entire method around fixing that problem; (2) it introduces a specific and interesting formulation, casting retrieval refinement as an MDP with DELETE, INSERT, and TERMINATE actions instead of a one-shot top-K lookup; (3) the graph state is a meaningful design choice because it models both query relevance and agreement among retrieved references, rather than treating cases independently; (4) the homogeneity-aware reward is well aligned with the task, explicitly optimizing diagnosis accuracy, label purity improvement, and semantic density of the support set; and (5) the method shows sizable gains over strong retinal FM, static retrieval, and PEFT baselines, with ablations showing that the state design and reward components materially contribute to performance. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. Major weaknesses: (1) the paper has limited clinical validation: evaluation is entirely retrospective on curated benchmarks from Retina Image Bank, with no external-hospital test set, reader study, workflow study, or prospective evidence of clinical feasibility; (2) the method’s final diagnosis is still a majority vote over retrieved labels, so the overall system remains heavily dependent on the quality and label correctness of the retrieval database, and the paper does not test robustness to noisy labels or open-world cases; (3) the training objective is quite strongly supervised, since trajectory reward and step rewards explicitly depend on the ground-truth label and whether inserted/deleted samples are correct, which may make the setting less realistic than the inference-time problem; (4) the method also depends on LLM-based clinical tag expansion using GPT-5.1, but the paper gives limited detail on prompt design, variability, or sensitivity of this component; and (5) while results are strong, the evaluation could be more convincing with statistical significance testing, per-class analysis, and stronger evidence that gains hold beyond this curated single-label setup. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? I recommend acceptance because the paper addresses a clear and important problem in rare retinal disease diagnosis, where standard retrieval often returns visually similar but pathologically mismatched references, and it proposes a well-motivated solution that directly targets this failure mode. The core idea of turning retrieval into a multi-step evidence refinement process via an MDP with DELETE/INSERT/TERMINATE actions is interesting and more appropriate than one-shot top-K retrieval for this setting. The graph-based state and homogeneity-aware reward are also well aligned with the goal of building a diagnostically coherent support set rather than relying only on visual similarity. Empirically, the gains over strong retinal foundation-model, static-retrieval, and PEFT baselines are substantial, and the ablations support that the key design choices matter. While I do have concerns about the lack of stronger clinical validation and the reliance on curated retrospective data, I think the paper’s problem formulation, technical design, and experimental improvements make it a meaningful and relevant contribution for MICCAI Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Author Feedback We sincerely thank the AC and reviewers for recognizing Evo-RAD as a novel and meaningful step beyond static retrieval. All quantitative clarifications below are from original experimental logs, saved inference arrays, and analysis records omitted due to space limits. We did not change the model, data split, training protocol, or evaluation setting after review. To Review 1: Q1: About dataset. Retina-31 and Rare-20 are curated from the ASRS Retina Image Bank, a globally crowdsourced repository, rather than a single hospital. They inherently possess multi-center, multi-device, and diverse characteristics, thus representing distinct heterogeneous distributions. Q2：Computational cost. Evo-RAD adds minimal overhead, increasing latency from 9.27ms to 15.86ms per image: a 6.59ms difference where each iterative update costs only 0.66 ms. Notably, the foundation model is run once for initial embeddings and is not re-executed during iterations. Evo-RAD maintains high efficiency at 3780 images per minute, fully satisfying the throughput demands of real-world clinical applications. To Review 2: Q1: Top-K retrieval followed by a trainable refinement. This simple baseline achieves only 56.57±0.37% on Retina-31, significantly trailing Evo-RAD’s 65.33±0.28%. This gap proves our performance gain stems from more than just a learnable scorer; while static re-rankers are restricted to a fixed, often noisy initial set, Evo-RAD dynamically optimizes evidence composition. By using INSERT to recover missing relevant data and DELETE to purge visually similar distractors before TERMINATE, it overcomes the inherent limitations of static sets where the correct sample is often initially missing or overwhelmed. Q2: Quantitative metrics for initial retrieval. We evaluated the initial static retrieval and found a Recall@8 of only 44.57%. Because the diagnosis relies on hard voting, this low initial purity means correct samples are heavily overwhelmed by noisy distractors, confirming that fetching new candidates is essential rather than over-engineered. By the terminal step, Evo-RAD successfully increases the recall to 55.76±1.25%. This substantial +11.19% absolute gain demonstrates that our dynamic agent effectively purges misleading references and inserts coherent rare-disease evidence, far exceeding the capabilities of a static fixed-set re-ranker. To Review 3: Q1: Clinical Validation. Thanks for the suggestion. Prospective clinical trials and reader studies are beyond this paper’s current scope and reserved for future work. Q2: Dependency on Database Quality &amp; Noisy Labels. Evo-RAD mitigates dependency on database quality via its DELETE action, which functions as an intrinsic noise filter. Unlike passive static retrieval, Evo-RAD removes contradictory evidence, yielding a +3.9% improvement under 10% label noise. Crucially, this relative margin widened to +8.7% at 20% noise, validating its robustness. Q3: Training Objective. Using ground-truth rewards is a common practice for RL training, yet the inference process remains fully autonomous without any label access. Q4: Dependence on LLMs. LLMs are utilized only offline for descriptor generation and are not queried during inference, ensuring Evo-RAD is LLM-agnostic. Stability tests on Rare-20 confirm this, with consistent accuracy across Qwen-3 (45.98%±0.43%), GPT-5.1 (46.28%±0.56%), and GPT-5.5 (46.56%±0.45%). Q5: Statistical Significance &amp; Per-Class Analysis. Paired t-tests confirm statistically significant improvements over best-performing baselines, including RAC (p=0.0077) and static retrieval (p=0.0108), while per-class analysis highlights remarkable robustness in long-tail scenarios, specifically on rare diseases like Retinoschisis (+30.71% ACC, only n=16 training images), Macular dystrophy (+24.89%, n=14), Choroideremia (+16.32%, n=14), and Susac’s syndrome (+14.20%, n=15), proving iterative evolution effectively circumvents clinical data scarcity. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper addresses an important rare retinal disease diagnosis problem and proposes a clearly motivated agentic retrieval framework that reformulates evidence selection as a sequential refinement process. The reviewers generally recognize the novelty of the MDP formulation, the graph-based policy, and the homogeneity-aware reward, and the reported gains over foundation-model, static-retrieval, and PEFT baselines are promising. The main unresolved issue is whether the full multi-step agent is necessary compared with simpler alternatives, such as Top-K retrieval followed by a trainable re-ranking/refinement module. The authors should also report initial Recall@K/Hits@K, computational cost, latency, statistical significance, and more detailed per-class or robustness analyses. If the rebuttal can clarify these points, especially the necessity of INSERT/DELETE/TERMINATE actions beyond simpler re-ranking, the paper would be suitable for acceptance. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The rebuttal directly addresses the main concern by adding the missing re-ranking baseline and initial retrieval metrics, showing that the full iterative INSERT/DELETE/TERMINATE design improves beyond static refinement. Given the strong post-rebuttal support from reviewers and the clarified efficiency, robustness, and statistical significance, the paper is suitable for acceptance. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. Following the rebuttal round, the paper now has three accepts. I also recommend acceptance. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. All reviewers provided final positive scores. back to top" />
+<meta property="og:description" content="Abstract Large-scale pretrained foundation models have revolutionized general medical screening, but often falter on rare diseases because such conditions are underrepresented in real-world clinical datasets. While retrieval-augmented diagnosis attempts to mitigate this, conventional static methods frequently succumb to the hubness problem, retrieving visually similar but semantically incorrect common diseases. To address this, we propose Evo-RAD, a self-evolving agentic framework that transforms evidence acquisition into a dynamic decision-making task. We formulate retrieval as a Markov Decision Process (MDP) where a graph-based agent observes the reference set state and executes actions to purge discordant evidence (DELETE), acquire pathologically consistent samples (INSERT), or conclude the evolution (TERMINATE). Optimized via Group Relative Policy Optimization (GRPO) with a homogeneity-aware reward,the agent learns to maximize the diagnostic homogeneity of the support reference set. Experiments on retinal disease benchmarks show that Evo-RAD substantially improves rare-disease diagnosis, outperforming retinal foundation models by +21.04%, while also surpassing retrieval-based and parameter-efficient fine-tuning methods by +3.56%. Code is available at https://github.com/SDH-Lab/Evo-RAD. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/1081_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: https://papers.miccai.org/miccai-2026/supp/1081_supp.zip Link to the Code Repository https://github.com/SDH-Lab/Evo-RAD Link to the Dataset(s) N/A BibTex @InProceedings{XiaWan_EvoRAD_MICCAI2026,         author = { Xia, Wangding AND Du, Ye AND Lin, Jiashi AND Wang, Meng AND Shi, Danli AND Wang, Shujun},         title = { { Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16886},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes Evo-RAD, a self-evolving agentic retrieval-augmented diagnosis framework for rare disease diagnosis, reforming it as a dynamic decision-making task. It formulates retrieval as a Markov Decision Process where a graph-based policy agent iteratively refines the reference set through insertion, deletion, and termination actions. The agent is trained using Group Relative Policy Optimization with a homogeneity-aware reward to maximize diagnostic coherence, demonstrating improved performance over foundation models and parameter-efficient fine-tuning methods on curated datasets. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The formulation of retrieval as a sequential Markov Decision Process with discrete actions is a novel and interesting alternative to traditional static nearest-neighbor retrieval. The motivation behind this formulation is well justified by the so-called hubness problem in rare disease diagnosis. The proposed homogeneity-aware reward is validated through the ablation studies, showing the individual contributions of the trajectory-level and step-level reward components. The visualization demo provided in the supplementary material effectively illustrates the iterative reference set refinement process, offering intuitive clarification of the proposed framework. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The evaluation is restricted to custom splits derived from a single clinical dataset, raising questions about whether the dataset and findings are generalizable. There lacks a practicality analysis regarding the computational cost and latency introduced by the iterative graph updates and foundation model dependency, particularly compared with static retrieval and foundation model baselines. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The proposed framework is thorough, and its motivation is well-justified within the medical domain context. While concerns regarding generalizability and computational cost remain, the publicly available repository relieves some of them. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The authors have sufficiently addressed the main concerns regarding generalizability and efficiency of the proposed framework. Review #2 Please describe the contribution of the paper This paper proposes Evo-RAD, an agentic retrieval framework for rare retinal disease diagnosis. Its main contribution is to move beyond static nearest-neighbor retrieval by modeling evidence selection as a sequential decision process, in which a graph-based policy iteratively removes inconsistent references, inserts more relevant cases, and stops when the retrieved evidence becomes sufficiently coherent. The paper further introduces a homogeneity-aware reward and GRPO-based training scheme, and demonstrates improved performance over foundation-model, static-retrieval, and PEFT baselines. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The novelty lies in reformulating retrieval-augmented diagnosis as a sequential evidence refinement process, rather than relying on static nearest-neighbor retrieval. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. I highly recommend the authors address a few points regarding the initial retrieval stage. Specifically, the paper is missing a natural intermediate baseline: an initial Top-K retrieval followed by a trainable re-ranking module, such as a RefineNet. If there happens to be at least one correct rare-disease sample within the initial K=8 candidates, could a well-trained re-ranking network identify it and yield a correct diagnosis? Without this baseline, it is difficult to determine whether the performance gain comes from the sophisticated multi-step agent architecture or merely from introducing a learnable scoring mechanism over the retrieved set. Additionally, the paper lacks direct quantitative data, such as Recall@K or Hits@K, for the initial reference set to empirically support the hubness problem claim. If the ground-truth rare disease samples are frequently already present in the initial Top-8, the mechanism of fetching new candidates from the external buffer might be considered over-engineered. Conversely, showing that the initial Recall@8 is critically low would serve as the ultimate justification for why the agent must pull in new evidence from the broader pool. These questions are not meant to dismiss the value of the agentic approach, which I find highly compelling, but rather to help the authors theoretically and empirically rule out simpler alternatives. I look forward to reading the authors’ response and seeing this excellent work become even stronger. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? I give this paper a weak accept because it addresses an important and difficult problem, proposes a clearly novel formulation, and reports strong empirical results. In particular, the idea of evolving the retrieved evidence set through sequential DELETE/INSERT/TERMINATE decisions is interesting and appears to be a meaningful step beyond static retrieval. The paper is well written and the overall technical contribution is solid. My main reservation is that the necessity of the full agentic formulation is not yet completely established. The paper lacks comparison to a simpler reranking/refinement baseline on top of the same initial retrieval set, and it does not report initial retrieval quality metrics that would more directly justify the need for iterative evidence evolution. For this reason, I view the work as accept-worthy but not yet strong enough for a higher score. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. Authors have addressed my concern. Review #3 Please describe the contribution of the paper The paper’s main contribution is to reformulate retrieval-augmented diagnosis for rare retinal diseases as a multi-step evidence refinement problem rather than a one-shot nearest-neighbor lookup. The key motivation is that conventional retrieval often returns visually similar but pathologically/semantically mismatched reference cases, especially under rare-disease class imbalance and hubness, which can bias diagnosis toward common diseases. To address this, the authors propose Evo-RAD, an agentic retrieval framework that models reference-set construction as a Markov Decision Process. Starting from an initial top-K retrieved set, a graph-based policy iteratively performs DELETE, INSERT, and TERMINATE actions to remove discordant references, add more diagnostically consistent cases, and stop when the support set becomes sufficiently coherent. The policy is trained with GRPO and a homogeneity-aware reward that encourages correct diagnosis, increased label purity, and stronger semantic consistency in the evolved evidence set. In this way, the paper’s core contribution is not just a new retrieval module, but a shift from static similarity-based retrieval to dynamic, decision-driven evidence search for rare disease diagnosis, which leads to improved performance on retinal benchmarks. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. (1) the paper identifies a concrete failure mode of static retrieval for rare retinal disease diagnosis—hubness causes retrieval of visually similar but pathologically mismatched common-disease references—and builds the entire method around fixing that problem; (2) it introduces a specific and interesting formulation, casting retrieval refinement as an MDP with DELETE, INSERT, and TERMINATE actions instead of a one-shot top-K lookup; (3) the graph state is a meaningful design choice because it models both query relevance and agreement among retrieved references, rather than treating cases independently; (4) the homogeneity-aware reward is well aligned with the task, explicitly optimizing diagnosis accuracy, label purity improvement, and semantic density of the support set; and (5) the method shows sizable gains over strong retinal FM, static retrieval, and PEFT baselines, with ablations showing that the state design and reward components materially contribute to performance. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. Major weaknesses: (1) the paper has limited clinical validation: evaluation is entirely retrospective on curated benchmarks from Retina Image Bank, with no external-hospital test set, reader study, workflow study, or prospective evidence of clinical feasibility; (2) the method’s final diagnosis is still a majority vote over retrieved labels, so the overall system remains heavily dependent on the quality and label correctness of the retrieval database, and the paper does not test robustness to noisy labels or open-world cases; (3) the training objective is quite strongly supervised, since trajectory reward and step rewards explicitly depend on the ground-truth label and whether inserted/deleted samples are correct, which may make the setting less realistic than the inference-time problem; (4) the method also depends on LLM-based clinical tag expansion using GPT-5.1, but the paper gives limited detail on prompt design, variability, or sensitivity of this component; and (5) while results are strong, the evaluation could be more convincing with statistical significance testing, per-class analysis, and stronger evidence that gains hold beyond this curated single-label setup. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? I recommend acceptance because the paper addresses a clear and important problem in rare retinal disease diagnosis, where standard retrieval often returns visually similar but pathologically mismatched references, and it proposes a well-motivated solution that directly targets this failure mode. The core idea of turning retrieval into a multi-step evidence refinement process via an MDP with DELETE/INSERT/TERMINATE actions is interesting and more appropriate than one-shot top-K retrieval for this setting. The graph-based state and homogeneity-aware reward are also well aligned with the goal of building a diagnostically coherent support set rather than relying only on visual similarity. Empirically, the gains over strong retinal foundation-model, static-retrieval, and PEFT baselines are substantial, and the ablations support that the key design choices matter. While I do have concerns about the lack of stronger clinical validation and the reliance on curated retrospective data, I think the paper’s problem formulation, technical design, and experimental improvements make it a meaningful and relevant contribution for MICCAI Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Author Feedback We sincerely thank the AC and reviewers for recognizing Evo-RAD as a novel and meaningful step beyond static retrieval. All quantitative clarifications below are from original experimental logs, saved inference arrays, and analysis records omitted due to space limits. We did not change the model, data split, training protocol, or evaluation setting after review. To Review 1: Q1: About dataset. Retina-31 and Rare-20 are curated from the ASRS Retina Image Bank, a globally crowdsourced repository, rather than a single hospital. They inherently possess multi-center, multi-device, and diverse characteristics, thus representing distinct heterogeneous distributions. Q2：Computational cost. Evo-RAD adds minimal overhead, increasing latency from 9.27ms to 15.86ms per image: a 6.59ms difference where each iterative update costs only 0.66 ms. Notably, the foundation model is run once for initial embeddings and is not re-executed during iterations. Evo-RAD maintains high efficiency at 3780 images per minute, fully satisfying the throughput demands of real-world clinical applications. To Review 2: Q1: Top-K retrieval followed by a trainable refinement. This simple baseline achieves only 56.57±0.37% on Retina-31, significantly trailing Evo-RAD’s 65.33±0.28%. This gap proves our performance gain stems from more than just a learnable scorer; while static re-rankers are restricted to a fixed, often noisy initial set, Evo-RAD dynamically optimizes evidence composition. By using INSERT to recover missing relevant data and DELETE to purge visually similar distractors before TERMINATE, it overcomes the inherent limitations of static sets where the correct sample is often initially missing or overwhelmed. Q2: Quantitative metrics for initial retrieval. We evaluated the initial static retrieval and found a Recall@8 of only 44.57%. Because the diagnosis relies on hard voting, this low initial purity means correct samples are heavily overwhelmed by noisy distractors, confirming that fetching new candidates is essential rather than over-engineered. By the terminal step, Evo-RAD successfully increases the recall to 55.76±1.25%. This substantial +11.19% absolute gain demonstrates that our dynamic agent effectively purges misleading references and inserts coherent rare-disease evidence, far exceeding the capabilities of a static fixed-set re-ranker. To Review 3: Q1: Clinical Validation. Thanks for the suggestion. Prospective clinical trials and reader studies are beyond this paper’s current scope and reserved for future work. Q2: Dependency on Database Quality &amp; Noisy Labels. Evo-RAD mitigates dependency on database quality via its DELETE action, which functions as an intrinsic noise filter. Unlike passive static retrieval, Evo-RAD removes contradictory evidence, yielding a +3.9% improvement under 10% label noise. Crucially, this relative margin widened to +8.7% at 20% noise, validating its robustness. Q3: Training Objective. Using ground-truth rewards is a common practice for RL training, yet the inference process remains fully autonomous without any label access. Q4: Dependence on LLMs. LLMs are utilized only offline for descriptor generation and are not queried during inference, ensuring Evo-RAD is LLM-agnostic. Stability tests on Rare-20 confirm this, with consistent accuracy across Qwen-3 (45.98%±0.43%), GPT-5.1 (46.28%±0.56%), and GPT-5.5 (46.56%±0.45%). Q5: Statistical Significance &amp; Per-Class Analysis. Paired t-tests confirm statistically significant improvements over best-performing baselines, including RAC (p=0.0077) and static retrieval (p=0.0108), while per-class analysis highlights remarkable robustness in long-tail scenarios, specifically on rare diseases like Retinoschisis (+30.71% ACC, only n=16 training images), Macular dystrophy (+24.89%, n=14), Choroideremia (+16.32%, n=14), and Susac’s syndrome (+14.20%, n=15), proving iterative evolution effectively circumvents clinical data scarcity. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper addresses an important rare retinal disease diagnosis problem and proposes a clearly motivated agentic retrieval framework that reformulates evidence selection as a sequential refinement process. The reviewers generally recognize the novelty of the MDP formulation, the graph-based policy, and the homogeneity-aware reward, and the reported gains over foundation-model, static-retrieval, and PEFT baselines are promising. The main unresolved issue is whether the full multi-step agent is necessary compared with simpler alternatives, such as Top-K retrieval followed by a trainable re-ranking/refinement module. The authors should also report initial Recall@K/Hits@K, computational cost, latency, statistical significance, and more detailed per-class or robustness analyses. If the rebuttal can clarify these points, especially the necessity of INSERT/DELETE/TERMINATE actions beyond simpler re-ranking, the paper would be suitable for acceptance. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The rebuttal directly addresses the main concern by adding the missing re-ranking baseline and initial retrieval metrics, showing that the full iterative INSERT/DELETE/TERMINATE design improves beyond static refinement. Given the strong post-rebuttal support from reviewers and the clarified efficiency, robustness, and statistical significance, the paper is suitable for acceptance. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. Following the rebuttal round, the paper now has three accepts. I also recommend acceptance. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. All reviewers provided final positive scores. back to top" />
+<link rel="canonical" href="https://papers.miccai.org/miccai-2026/0360-Paper1081" />
+<meta property="og:url" content="https://papers.miccai.org/miccai-2026/0360-Paper1081" />
+<meta property="og:site_name" content="MICCAI 2026 - Open Access" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-09-21T00:00:00-04:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval" />
+<script type="application/ld+json">
+{"@type":"BlogPosting","headline":"Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval","dateModified":"2026-09-21T00:00:00-04:00","datePublished":"2026-09-21T00:00:00-04:00","url":"https://papers.miccai.org/miccai-2026/0360-Paper1081","mainEntityOfPage":{"@type":"WebPage","@id":"https://papers.miccai.org/miccai-2026/0360-Paper1081"},"author":{"@type":"Person","name":"Xia, Wangding AND Du, Ye AND Lin, Jiashi AND Wang, Meng AND Shi, Danli AND Wang, Shujun"},"description":"Abstract Large-scale pretrained foundation models have revolutionized general medical screening, but often falter on rare diseases because such conditions are underrepresented in real-world clinical datasets. While retrieval-augmented diagnosis attempts to mitigate this, conventional static methods frequently succumb to the hubness problem, retrieving visually similar but semantically incorrect common diseases. To address this, we propose Evo-RAD, a self-evolving agentic framework that transforms evidence acquisition into a dynamic decision-making task. We formulate retrieval as a Markov Decision Process (MDP) where a graph-based agent observes the reference set state and executes actions to purge discordant evidence (DELETE), acquire pathologically consistent samples (INSERT), or conclude the evolution (TERMINATE). Optimized via Group Relative Policy Optimization (GRPO) with a homogeneity-aware reward,the agent learns to maximize the diagnostic homogeneity of the support reference set. Experiments on retinal disease benchmarks show that Evo-RAD substantially improves rare-disease diagnosis, outperforming retinal foundation models by +21.04%, while also surpassing retrieval-based and parameter-efficient fine-tuning methods by +3.56%. Code is available at https://github.com/SDH-Lab/Evo-RAD. Links to Paper and Supplementary Materials Main Paper (Open Access Version): https://papers.miccai.org/miccai-2026/paper/1081_paper.pdf SharedIt Link: Not yet available SpringerLink (DOI): Not yet available Supplementary Material: https://papers.miccai.org/miccai-2026/supp/1081_supp.zip Link to the Code Repository https://github.com/SDH-Lab/Evo-RAD Link to the Dataset(s) N/A BibTex @InProceedings{XiaWan_EvoRAD_MICCAI2026,         author = { Xia, Wangding AND Du, Ye AND Lin, Jiashi AND Wang, Meng AND Shi, Danli AND Wang, Shujun},         title = { { Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval } },         booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},         year = {2026}, publisher = {Springer Nature Switzerland},         volume = {LNCS 16886},         month = {September},        page = {pending} } Reviews Review #1 Please describe the contribution of the paper The paper proposes Evo-RAD, a self-evolving agentic retrieval-augmented diagnosis framework for rare disease diagnosis, reforming it as a dynamic decision-making task. It formulates retrieval as a Markov Decision Process where a graph-based policy agent iteratively refines the reference set through insertion, deletion, and termination actions. The agent is trained using Group Relative Policy Optimization with a homogeneity-aware reward to maximize diagnostic coherence, demonstrating improved performance over foundation models and parameter-efficient fine-tuning methods on curated datasets. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The formulation of retrieval as a sequential Markov Decision Process with discrete actions is a novel and interesting alternative to traditional static nearest-neighbor retrieval. The motivation behind this formulation is well justified by the so-called hubness problem in rare disease diagnosis. The proposed homogeneity-aware reward is validated through the ablation studies, showing the individual contributions of the trajectory-level and step-level reward components. The visualization demo provided in the supplementary material effectively illustrates the iterative reference set refinement process, offering intuitive clarification of the proposed framework. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. The evaluation is restricted to custom splits derived from a single clinical dataset, raising questions about whether the dataset and findings are generalizable. There lacks a practicality analysis regarding the computational cost and latency introduced by the iterative graph updates and foundation model dependency, particularly compared with static retrieval and foundation model baselines. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? The proposed framework is thorough, and its motivation is well-justified within the medical domain context. While concerns regarding generalizability and computational cost remain, the publicly available repository relieves some of them. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. The authors have sufficiently addressed the main concerns regarding generalizability and efficiency of the proposed framework. Review #2 Please describe the contribution of the paper This paper proposes Evo-RAD, an agentic retrieval framework for rare retinal disease diagnosis. Its main contribution is to move beyond static nearest-neighbor retrieval by modeling evidence selection as a sequential decision process, in which a graph-based policy iteratively removes inconsistent references, inserts more relevant cases, and stops when the retrieved evidence becomes sufficiently coherent. The paper further introduces a homogeneity-aware reward and GRPO-based training scheme, and demonstrates improved performance over foundation-model, static-retrieval, and PEFT baselines. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. The novelty lies in reformulating retrieval-augmented diagnosis as a sequential evidence refinement process, rather than relying on static nearest-neighbor retrieval. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. I highly recommend the authors address a few points regarding the initial retrieval stage. Specifically, the paper is missing a natural intermediate baseline: an initial Top-K retrieval followed by a trainable re-ranking module, such as a RefineNet. If there happens to be at least one correct rare-disease sample within the initial K=8 candidates, could a well-trained re-ranking network identify it and yield a correct diagnosis? Without this baseline, it is difficult to determine whether the performance gain comes from the sophisticated multi-step agent architecture or merely from introducing a learnable scoring mechanism over the retrieved set. Additionally, the paper lacks direct quantitative data, such as Recall@K or Hits@K, for the initial reference set to empirically support the hubness problem claim. If the ground-truth rare disease samples are frequently already present in the initial Top-8, the mechanism of fetching new candidates from the external buffer might be considered over-engineered. Conversely, showing that the initial Recall@8 is critically low would serve as the ultimate justification for why the agent must pull in new evidence from the broader pool. These questions are not meant to dismiss the value of the agentic approach, which I find highly compelling, but rather to help the authors theoretically and empirically rule out simpler alternatives. I look forward to reading the authors’ response and seeing this excellent work become even stronger. Please rate the clarity and organization of this paper Good Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? I give this paper a weak accept because it addresses an important and difficult problem, proposes a clearly novel formulation, and reports strong empirical results. In particular, the idea of evolving the retrieved evidence set through sequential DELETE/INSERT/TERMINATE decisions is interesting and appears to be a meaningful step beyond static retrieval. The paper is well written and the overall technical contribution is solid. My main reservation is that the necessity of the full agentic formulation is not yet completely established. The paper lacks comparison to a simpler reranking/refinement baseline on top of the same initial retrieval set, and it does not report initial retrieval quality metrics that would more directly justify the need for iterative evidence evolution. For this reason, I view the work as accept-worthy but not yet strong enough for a higher score. Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. Accept [Post rebuttal] Please justify your final decision from above. Authors have addressed my concern. Review #3 Please describe the contribution of the paper The paper’s main contribution is to reformulate retrieval-augmented diagnosis for rare retinal diseases as a multi-step evidence refinement problem rather than a one-shot nearest-neighbor lookup. The key motivation is that conventional retrieval often returns visually similar but pathologically/semantically mismatched reference cases, especially under rare-disease class imbalance and hubness, which can bias diagnosis toward common diseases. To address this, the authors propose Evo-RAD, an agentic retrieval framework that models reference-set construction as a Markov Decision Process. Starting from an initial top-K retrieved set, a graph-based policy iteratively performs DELETE, INSERT, and TERMINATE actions to remove discordant references, add more diagnostically consistent cases, and stop when the support set becomes sufficiently coherent. The policy is trained with GRPO and a homogeneity-aware reward that encourages correct diagnosis, increased label purity, and stronger semantic consistency in the evolved evidence set. In this way, the paper’s core contribution is not just a new retrieval module, but a shift from static similarity-based retrieval to dynamic, decision-driven evidence search for rare disease diagnosis, which leads to improved performance on retinal benchmarks. Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting. (1) the paper identifies a concrete failure mode of static retrieval for rare retinal disease diagnosis—hubness causes retrieval of visually similar but pathologically mismatched common-disease references—and builds the entire method around fixing that problem; (2) it introduces a specific and interesting formulation, casting retrieval refinement as an MDP with DELETE, INSERT, and TERMINATE actions instead of a one-shot top-K lookup; (3) the graph state is a meaningful design choice because it models both query relevance and agreement among retrieved references, rather than treating cases independently; (4) the homogeneity-aware reward is well aligned with the task, explicitly optimizing diagnosis accuracy, label purity improvement, and semantic density of the support set; and (5) the method shows sizable gains over strong retinal FM, static retrieval, and PEFT baselines, with ablations showing that the state design and reward components materially contribute to performance. Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work. Major weaknesses: (1) the paper has limited clinical validation: evaluation is entirely retrospective on curated benchmarks from Retina Image Bank, with no external-hospital test set, reader study, workflow study, or prospective evidence of clinical feasibility; (2) the method’s final diagnosis is still a majority vote over retrieved labels, so the overall system remains heavily dependent on the quality and label correctness of the retrieval database, and the paper does not test robustness to noisy labels or open-world cases; (3) the training objective is quite strongly supervised, since trajectory reward and step rewards explicitly depend on the ground-truth label and whether inserted/deleted samples are correct, which may make the setting less realistic than the inference-time problem; (4) the method also depends on LLM-based clinical tag expansion using GPT-5.1, but the paper gives limited detail on prompt design, variability, or sensitivity of this component; and (5) while results are strong, the evaluation could be more convincing with statistical significance testing, per-class analysis, and stronger evidence that gains hold beyond this curated single-label setup. Please rate the clarity and organization of this paper Satisfactory Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance. The submission has provided an anonymized link to the source code, dataset, or any other dependencies. Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation? N/A Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html N/A Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making. (5) Accept — should be accepted, independent of rebuttal Please justify your recommendation. What were the major factors that led you to your overall score for this paper? I recommend acceptance because the paper addresses a clear and important problem in rare retinal disease diagnosis, where standard retrieval often returns visually similar but pathologically mismatched references, and it proposes a well-motivated solution that directly targets this failure mode. The core idea of turning retrieval into a multi-step evidence refinement process via an MDP with DELETE/INSERT/TERMINATE actions is interesting and more appropriate than one-shot top-K retrieval for this setting. The graph-based state and homogeneity-aware reward are also well aligned with the goal of building a diagnostically coherent support set rather than relying only on visual similarity. Empirically, the gains over strong retinal foundation-model, static-retrieval, and PEFT baselines are substantial, and the ablations support that the key design choices matter. While I do have concerns about the lack of stronger clinical validation and the reliance on curated retrospective data, I think the paper’s problem formulation, technical design, and experimental improvements make it a meaningful and relevant contribution for MICCAI Reviewer confidence Somewhat confident (2) [Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper. N/A [Post rebuttal] Please justify your final decision from above. N/A Author Feedback We sincerely thank the AC and reviewers for recognizing Evo-RAD as a novel and meaningful step beyond static retrieval. All quantitative clarifications below are from original experimental logs, saved inference arrays, and analysis records omitted due to space limits. We did not change the model, data split, training protocol, or evaluation setting after review. To Review 1: Q1: About dataset. Retina-31 and Rare-20 are curated from the ASRS Retina Image Bank, a globally crowdsourced repository, rather than a single hospital. They inherently possess multi-center, multi-device, and diverse characteristics, thus representing distinct heterogeneous distributions. Q2：Computational cost. Evo-RAD adds minimal overhead, increasing latency from 9.27ms to 15.86ms per image: a 6.59ms difference where each iterative update costs only 0.66 ms. Notably, the foundation model is run once for initial embeddings and is not re-executed during iterations. Evo-RAD maintains high efficiency at 3780 images per minute, fully satisfying the throughput demands of real-world clinical applications. To Review 2: Q1: Top-K retrieval followed by a trainable refinement. This simple baseline achieves only 56.57±0.37% on Retina-31, significantly trailing Evo-RAD’s 65.33±0.28%. This gap proves our performance gain stems from more than just a learnable scorer; while static re-rankers are restricted to a fixed, often noisy initial set, Evo-RAD dynamically optimizes evidence composition. By using INSERT to recover missing relevant data and DELETE to purge visually similar distractors before TERMINATE, it overcomes the inherent limitations of static sets where the correct sample is often initially missing or overwhelmed. Q2: Quantitative metrics for initial retrieval. We evaluated the initial static retrieval and found a Recall@8 of only 44.57%. Because the diagnosis relies on hard voting, this low initial purity means correct samples are heavily overwhelmed by noisy distractors, confirming that fetching new candidates is essential rather than over-engineered. By the terminal step, Evo-RAD successfully increases the recall to 55.76±1.25%. This substantial +11.19% absolute gain demonstrates that our dynamic agent effectively purges misleading references and inserts coherent rare-disease evidence, far exceeding the capabilities of a static fixed-set re-ranker. To Review 3: Q1: Clinical Validation. Thanks for the suggestion. Prospective clinical trials and reader studies are beyond this paper’s current scope and reserved for future work. Q2: Dependency on Database Quality &amp; Noisy Labels. Evo-RAD mitigates dependency on database quality via its DELETE action, which functions as an intrinsic noise filter. Unlike passive static retrieval, Evo-RAD removes contradictory evidence, yielding a +3.9% improvement under 10% label noise. Crucially, this relative margin widened to +8.7% at 20% noise, validating its robustness. Q3: Training Objective. Using ground-truth rewards is a common practice for RL training, yet the inference process remains fully autonomous without any label access. Q4: Dependence on LLMs. LLMs are utilized only offline for descriptor generation and are not queried during inference, ensuring Evo-RAD is LLM-agnostic. Stability tests on Rare-20 confirm this, with consistent accuracy across Qwen-3 (45.98%±0.43%), GPT-5.1 (46.28%±0.56%), and GPT-5.5 (46.56%±0.45%). Q5: Statistical Significance &amp; Per-Class Analysis. Paired t-tests confirm statistically significant improvements over best-performing baselines, including RAC (p=0.0077) and static retrieval (p=0.0108), while per-class analysis highlights remarkable robustness in long-tail scenarios, specifically on rare diseases like Retinoschisis (+30.71% ACC, only n=16 training images), Macular dystrophy (+24.89%, n=14), Choroideremia (+16.32%, n=14), and Susac’s syndrome (+14.20%, n=15), proving iterative evolution effectively circumvents clinical data scarcity. Meta-Review Meta-review #1 Your recommendation Invite for Rebuttal Please justify your decision. In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal. The paper addresses an important rare retinal disease diagnosis problem and proposes a clearly motivated agentic retrieval framework that reformulates evidence selection as a sequential refinement process. The reviewers generally recognize the novelty of the MDP formulation, the graph-based policy, and the homogeneity-aware reward, and the reported gains over foundation-model, static-retrieval, and PEFT baselines are promising. The main unresolved issue is whether the full multi-step agent is necessary compared with simpler alternatives, such as Top-K retrieval followed by a trainable re-ranking/refinement module. The authors should also report initial Recall@K/Hits@K, computational cost, latency, statistical significance, and more detailed per-class or robustness analyses. If the rebuttal can clarify these points, especially the necessity of INSERT/DELETE/TERMINATE actions beyond simpler re-ranking, the paper would be suitable for acceptance. After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. The rebuttal directly addresses the main concern by adding the missing re-ranking baseline and initial retrieval metrics, showing that the full iterative INSERT/DELETE/TERMINATE design improves beyond static refinement. Given the strong post-rebuttal support from reviewers and the clarified efficiency, robustness, and statistical significance, the paper is suitable for acceptance. Meta-review #2 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. Following the rebuttal round, the paper now has three accepts. I also recommend acceptance. Meta-review #3 After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal. Accept Please justify your recommendation. All reviewers provided final positive scores. back to top","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<meta
+  name="keywords"
+  content="Xia, Wangding,Du, Ye,Lin, Jiashi,Wang, Meng,Shi, Danli,Wang, Shujun" />
+
+
+<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+
+<link rel="apple-touch-icon" sizes="57x57" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-57x57.png"/>
+<link rel="apple-touch-icon" sizes="60x60" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-60x60.png"/>
+<link rel="apple-touch-icon" sizes="72x72" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-72x72.png"/>
+<link rel="apple-touch-icon" sizes="76x76" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-76x76.png"/>
+<link rel="apple-touch-icon" sizes="114x114" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-114x114.png"/>
+<link rel="apple-touch-icon" sizes="120x120" href=".https://conferences.miccai.org/2026/files/images/favicon/apple-icon-120x120.png"/>
+<link rel="apple-touch-icon" sizes="144x144" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-144x144.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="https://conferences.miccai.org/2026/files/images/favicon/apple-icon-180x180.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="https://conferences.miccai.org/2026/files/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="96x96" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-96x96.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://conferences.miccai.org/2026/files/images/favicon/favicon-16x16.png"/>
+
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="MICCAI 2026 - Open Access - "
+  href="/miccai-2026/feed.xml" />
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="/miccai-2026/assets/css/base.css" />
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="/miccai-2026/assets/css/highlight.css" />
+
+<!--[if lt IE 9]>
+  <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+<!--<script
+
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async>
+</script>
+
+-->
+
+<!-- <script src="/assets/scripts/jekyllpaper.js" async></script> -->
+<script src="/miccai-2026/assets/scripts/jekyllpaper.js" async></script>
+<script
+  src="https://unpkg.com/mermaid@8.5.1/dist/mermaid.min.js"
+  onload="javascript:loadMermaid();"
+  async>
+</script>
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$', '$'], ["\\(", "\\)"] ],
+      displayMath: [ ['$$', '$$'], ["\\[", "\\]"] ],
+      processEscapes: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+    //,
+    //displayAlign: "left",
+    //displayIndent: "2em"
+  });
+</script>
+<!--<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML" type="text/javascript"></script> -->
+
+  </head>
+  <body>
+    <div class="container-wrapper">
+      <header class="container-header">
+        <div class="header-info">
+
+  <p style="text-align:center;"><img src="/miccai-2026/assets/images/miccai2026-banner.png" alt="MICCAI banner" width="100%"></p>
+  <br><br>
+  <span class="header-info-name">MICCAI 2026 - Open Access</span>
+  <span class="header-info-desc"></span>
+  <br><br>
+  <span>
+<!--
+<h2><i><font color="green">This page contains the open access versions of the MICCAI 2026 papers, provided by the MICCAI Society in agreement with Springer. 
+  These versions have a content identical to the accepted versions, and only differ in the format and added watermark; the final published version of the proceedings is available on <a href="https://conferences.miccai.org/2026/en/PROCEEDINGS.html" target="_blank">SpringerLink</a>.
+  They are made available here to facilitate timely dissemination of research work, in line with the MICCAI Society's commitment to open science. Copyright and all rights therein are retained by authors or by other copyright holders. Anyone copying this material is expected to adhere to the terms and conditions invoked by each author's copyright.
+</i></h2></font>
+-->
+<h2><i><font color="green">This page contains the open access versions of the MICCAI 2026 papers, provided by the MICCAI Society in agreement with Springer. 
+  These versions have a content identical to the accepted versions, and only differ in the format and added watermark; the final published version of the proceedings is available on <a href="https://link.springer.com/book/10.1007/978-3-032-38059-3" target=_blank">SpringerLink</a>.
+  They are made available here to facilitate timely dissemination of research work, in line with the MICCAI Society's commitment to open science. Copyright and all rights therein are retained by authors or by other copyright holders. Anyone copying this material is expected to adhere to the terms and conditions invoked by each author's copyright.
+</i></h2></font>
+
+<br>
+</span>
+</div>
+<!--
+
+<nav class="header-nav">
+  <ul class="header-main-nav">
+    <h2> 
+    
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/"> 
+        
+          <b>List of Papers</b> |
+        
+      </a>
+    </li>
+      
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/categories"> 
+        
+          <b>Browse by Subject Areas</b> |
+        
+      </a>
+    </li>
+      
+    <li class="header-main-nav-item">
+      <a href="/miccai-2026/tags"> 
+        
+          <b>Author List</b> |
+        
+      </a>
+    </li>
+      
+    </h2>
+  </ul>
+</nav>
+-->
+      </header>
+      <main class="container-main">
+        <!-- <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script> -->
+
+<article class="container-post">
+  <div class="post-title">
+    <h1><span style="color:#1040a7"><b>Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval</b></span></h1>
+  </div>
+  
+  <div class="post-author print-post-author">
+    <span>Kitty K. Wong</span>
+  </div>
+  <div class="post-tags">
+    <!--<span>Author List</span>-->
+    <span><b> <h2>Author(s): </h2></b></span>
+    
+    <a href="/miccai-2026/tags#Xia, Wangding"
+      class="post-category">
+      Xia, Wangding
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Du, Ye"
+      class="post-category">
+      Du, Ye
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Lin, Jiashi"
+      class="post-category">
+      Lin, Jiashi
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Wang, Meng"
+      class="post-category">
+      Wang, Meng
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Shi, Danli"
+      class="post-category">
+      Shi, Danli
+    </a> |  
+    
+    <a href="/miccai-2026/tags#Wang, Shujun"
+      class="post-category">
+      Wang, Shujun
+    </a> |  
+    
+  </div>
+  
+
+  <hr>
+    
+   
+  <div class="post-content">
+    <!--
+    <div class="post-categories">
+      <h2><span style="color:#1040a7">Paper Topic(s):</span></h2> 
+      
+      
+      <a 
+        href="/miccai-2026/categories#Body -> Eye"
+        class="post-category">
+        Body -> Eye
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> Photograph / Video"
+        class="post-category">
+        Modalities -> Photograph / Video
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Computer-Aided Diagnosis"
+        class="post-category">
+        Applications -> Computer-Aided Diagnosis
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Reinforcement Learning / Control / Decision-Making"
+        class="post-category">
+        Machine Learning -> Reinforcement Learning / Control / Decision-Making
+      </a>
+      
+      <a 
+        href="/miccai-2026/categories#Special Topic -> AI for Neglected Diseases & Limited-Resource Settings"
+        class="post-category">
+        Special Topic -> AI for Neglected Diseases & Limited-Resource Settings
+      </a>
+      
+    
+    </div>
+    <div class="post-tags">
+      
+      <h2><span style="color:#1040a7">Author(s):</span></h2> 
+      
+      <a href="/miccai-2026/tags#Xia, Wangding"
+        class="post-tags">
+        Xia, Wangding
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Du, Ye"
+        class="post-tags">
+        Du, Ye
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Lin, Jiashi"
+        class="post-tags">
+        Lin, Jiashi
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Meng"
+        class="post-tags">
+        Wang, Meng
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Shi, Danli"
+        class="post-tags">
+        Shi, Danli
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Shujun"
+        class="post-tags">
+        Wang, Shujun
+      </a> |  
+      
+    </div>
+  -->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+
+    .sidenav {
+      width: 200px;
+      position: fixed;
+      z-index: 1;
+      top: 350px;
+      left: 0px;
+      background: #eee;
+      overflow-x: hidden;
+      padding: 0px 0;
+    }
+  
+    .sidenav a {
+      padding: 6px 8px 6px 16px;
+      text-decoration: none;
+      font-size: 16px;
+      color: #2196F3;
+      color: #FF4500;
+      display: block;
+    }
+  
+    .sidenav a:hover {
+      color: #064579;
+    }
+    </style>
+  </head>
+
+  <div class="sidenav">
+    <a href="#abstract-id">Paper Info</a>
+    <a href="#review-id">Reviews</a>
+    <a href="#authorFeedback-id">Author Feedback</a>
+    <a href="#metareview-id">Meta-Review</a>
+    <!-- <a href="#postrebuttal-id">Post-rebuttal Meta-Reviews</a> -->
+    <a href="">Back to top</a>
+    <hr style="height:1px;border-width:0;color:#FF4500;background-color:gray">
+    
+      <a href="/miccai-2026/"> 
+        
+          List of Papers
+        
+      </a>
+      
+      <a href="/miccai-2026/categories"> 
+        
+          Browse by Subject Areas
+        
+      </a>
+      
+      <a href="/miccai-2026/tags"> 
+        
+          Author List
+        
+      </a>
+      
+    
+
+  </div>
+
+    <h1 id="abstract-id">Abstract</h1>
+<p>Large-scale pretrained foundation models have revolutionized general medical screening, but often falter on rare diseases because such conditions are underrepresented in real-world clinical datasets. While retrieval-augmented diagnosis attempts to mitigate this, conventional static methods frequently succumb to the hubness problem, retrieving visually similar but semantically incorrect common diseases. To address this, we propose Evo-RAD, a self-evolving agentic framework that transforms evidence acquisition into a dynamic decision-making task. We formulate retrieval as a Markov Decision Process (MDP) where a graph-based agent observes the reference set state and executes actions to purge discordant evidence (DELETE), acquire pathologically consistent samples (INSERT), or conclude the evolution (TERMINATE). Optimized via Group Relative Policy Optimization (GRPO) with a homogeneity-aware reward,the agent learns to maximize the diagnostic homogeneity of the support reference set. Experiments on retinal disease benchmarks show that Evo-RAD substantially improves rare-disease diagnosis, outperforming retinal foundation models by +21.04%, while also surpassing retrieval-based and parameter-efficient fine-tuning methods by +3.56%. Code is available at https://github.com/SDH-Lab/Evo-RAD.
+<br /><br /></p>
+
+<h1 id="link-id">Links to Paper and Supplementary Materials</h1>
+<p>Main Paper (Open Access Version): <a href="https://papers.miccai.org/miccai-2026/paper/1081_paper.pdf" target="_blank">https://papers.miccai.org/miccai-2026/paper/1081_paper.pdf</a></p>
+
+<p>SharedIt Link: Not yet available</p>
+
+<p>SpringerLink (DOI): Not yet available</p>
+
+<p>Supplementary Material: <a href="https://papers.miccai.org/miccai-2026/supp/1081_supp.zip" target="_blank">https://papers.miccai.org/miccai-2026/supp/1081_supp.zip</a>
+<br /><br /></p>
+
+<h1 id="code-id">Link to the Code Repository</h1>
+<p><a href="https://github.com/SDH-Lab/Evo-RAD">https://github.com/SDH-Lab/Evo-RAD</a>
+<br /><br /></p>
+
+<h1 id="dataset-id">Link to the Dataset(s)</h1>
+<p>N/A
+<br /><br /></p>
+
+<h1 id="bibtex-id">BibTex</h1>
+<pre><code class="language-{verbatim}">@InProceedings{XiaWan_EvoRAD_MICCAI2026,
+        author = { Xia, Wangding AND Du, Ye AND Lin, Jiashi AND Wang, Meng AND Shi, Danli AND Wang, Shujun},
+        title = { { Evo-RAD: Navigating Rare Retinal Disease Diagnosis via Self-Evolving Agentic Retrieval } },
+        booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+        year = {2026},
+        publisher = {Springer Nature Switzerland},
+        volume = {LNCS 16886},
+        month = {September},
+        page = {pending}
+}
+
+</code></pre>
+
+<hr />
+<h1 id="review-id">Reviews</h1>
+
+<h3 id="review-1">Review #1</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The paper proposes Evo-RAD, a self-evolving agentic retrieval-augmented diagnosis framework for rare disease diagnosis, reforming it as a dynamic decision-making task. It formulates retrieval as a Markov Decision Process where a graph-based policy agent iteratively refines the reference set through insertion, deletion, and termination actions. The agent is trained using Group Relative Policy Optimization with a homogeneity-aware reward to maximize diagnostic coherence, demonstrating improved performance over foundation models and parameter-efficient fine-tuning methods on curated datasets.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <ul>
+        <li>
+          <p>The formulation of retrieval as a sequential Markov Decision Process with discrete actions is a novel and interesting alternative to traditional static nearest-neighbor retrieval. The motivation behind this formulation is well justified by the so-called hubness problem in rare disease diagnosis.</p>
+        </li>
+        <li>
+          <p>The proposed homogeneity-aware reward is validated through the ablation studies, showing the individual contributions of the trajectory-level and step-level reward components.</p>
+        </li>
+        <li>
+          <p>The visualization demo provided in the supplementary material effectively illustrates the iterative reference set refinement process, offering intuitive clarification of the proposed framework.</p>
+        </li>
+      </ul>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <ul>
+        <li>
+          <p>The evaluation is restricted to custom splits derived from a single clinical dataset, raising questions about whether the dataset and findings are generalizable.</p>
+        </li>
+        <li>
+          <p>There lacks a practicality analysis regarding the computational cost and latency introduced by the iterative graph updates and foundation model dependency, particularly compared with static retrieval and foundation model baselines.</p>
+        </li>
+      </ul>
+
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Good</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission has provided an anonymized link to the source code, dataset, or any other dependencies.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(4) Weak Accept — marginally above the acceptance threshold, but would not mind if rejected, dependent on rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>The proposed framework is thorough, and its motivation is well-justified within the medical domain context. While concerns regarding generalizability and computational cost remain, the publicly available repository relieves some of them.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Somewhat confident (2)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>The authors have sufficiently addressed the main concerns regarding generalizability and efficiency of the proposed framework.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h3 id="review-2">Review #2</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>This paper proposes Evo-RAD, an agentic retrieval framework for rare retinal disease diagnosis. Its main contribution is to move beyond static nearest-neighbor retrieval by modeling evidence selection as a sequential decision process, in which a graph-based policy iteratively removes inconsistent references, inserts more relevant cases, and stops when the retrieved evidence becomes sufficiently coherent. The paper further introduces a homogeneity-aware reward and GRPO-based training scheme, and demonstrates improved performance over foundation-model, static-retrieval, and PEFT baselines.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>The novelty lies in reformulating retrieval-augmented diagnosis as a sequential evidence refinement process, rather than relying on static nearest-neighbor retrieval.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>I highly recommend the authors address a few points regarding the initial retrieval stage. Specifically, the paper is missing a natural intermediate baseline: an initial Top-K retrieval followed by a trainable re-ranking module, such as a RefineNet. If there happens to be at least one correct rare-disease sample within the initial K=8 candidates, could a well-trained re-ranking network identify it and yield a correct diagnosis? Without this baseline, it is difficult to determine whether the performance gain comes from the sophisticated multi-step agent architecture or merely from introducing a learnable scoring mechanism over the retrieved set. Additionally, the paper lacks direct quantitative data, such as Recall@K or Hits@K, for the initial reference set to empirically support the hubness problem claim. If the ground-truth rare disease samples are frequently already present in the initial Top-8, the mechanism of fetching new candidates from the external buffer might be considered over-engineered. Conversely, showing that the initial Recall@8 is critically low would serve as the ultimate justification for why the agent must pull in new evidence from the broader pool. These questions are not meant to dismiss the value of the agentic approach, which I find highly compelling, but rather to help the authors theoretically and empirically rule out simpler alternatives. I look forward to reading the authors’ response and seeing this excellent work become even stronger.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Good</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission has provided an anonymized link to the source code, dataset, or any other dependencies.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(3) Weak Reject — marginally below the acceptance threshold, but would not mind if accepted, dependent on rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>I give this paper a weak accept because it addresses an important and difficult problem, proposes a clearly novel formulation, and reports strong empirical results. In particular, the idea of evolving the retrieved evidence set through sequential DELETE/INSERT/TERMINATE decisions is interesting and appears to be a meaningful step beyond static retrieval. The paper is well written and the overall technical contribution is solid.</p>
+
+      <p>My main reservation is that the necessity of the full agentic formulation is not yet completely established. The paper lacks comparison to a simpler reranking/refinement baseline on top of the same initial retrieval set, and it does not report initial retrieval quality metrics that would more directly justify the need for iterative evidence evolution. For this reason, I view the work as accept-worthy but not yet strong enough for a higher score.</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Somewhat confident (2)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>Authors have addressed my concern.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h3 id="review-3">Review #3</h3>
+
+<ul>
+  <li><strong>Please describe the contribution of the paper</strong>
+    <blockquote>
+      <p>The paper’s main contribution is to reformulate retrieval-augmented diagnosis for rare retinal diseases as a multi-step evidence refinement problem rather than a one-shot nearest-neighbor lookup. The key motivation is that conventional retrieval often returns visually similar but pathologically/semantically mismatched reference cases, especially under rare-disease class imbalance and hubness, which can bias diagnosis toward common diseases. To address this, the authors propose Evo-RAD, an agentic retrieval framework that models reference-set construction as a Markov Decision Process. Starting from an initial top-K retrieved set, a graph-based policy iteratively performs DELETE, INSERT, and TERMINATE actions to remove discordant references, add more diagnostically consistent cases, and stop when the support set becomes sufficiently coherent. The policy is trained with GRPO and a homogeneity-aware reward that encourages correct diagnosis, increased label purity, and stronger semantic consistency in the evolved evidence set. In this way, the paper’s core contribution is not just a new retrieval module, but a shift from static similarity-based retrieval to dynamic, decision-driven evidence search for rare disease diagnosis, which leads to improved performance on retinal benchmarks.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major strengths of the paper: you should highlight a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.</strong>
+    <blockquote>
+      <p>(1) the paper identifies a concrete failure mode of static retrieval for rare retinal disease diagnosis—hubness causes retrieval of visually similar but pathologically mismatched common-disease references—and builds the entire method around fixing that problem; (2) it introduces a specific and interesting formulation, casting retrieval refinement as an MDP with DELETE, INSERT, and TERMINATE actions instead of a one-shot top-K lookup; (3) the graph state is a meaningful design choice because it models both query relevance and agreement among retrieved references, rather than treating cases independently; (4) the homogeneity-aware reward is well aligned with the task, explicitly optimizing diagnosis accuracy, label purity improvement, and semantic density of the support set; and (5) the method shows sizable gains over strong retinal FM, static retrieval, and PEFT baselines, with ablations showing that the state design and reward components materially contribute to performance.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please list the major weaknesses of the paper. Please provide details: for instance, if you state that a formulation, way of using data, demonstration of clinical feasibility, or application is not novel, then you must provide specific references to prior work.</strong>
+    <blockquote>
+      <p>Major weaknesses: (1) the paper has limited clinical validation: evaluation is entirely retrospective on curated benchmarks from Retina Image Bank, with no external-hospital test set, reader study, workflow study, or prospective evidence of clinical feasibility; (2) the method’s final diagnosis is still a majority vote over retrieved labels, so the overall system remains heavily dependent on the quality and label correctness of the retrieval database, and the paper does not test robustness to noisy labels or open-world cases; (3) the training objective is quite strongly supervised, since trajectory reward and step rewards explicitly depend on the ground-truth label and whether inserted/deleted samples are correct, which may make the setting less realistic than the inference-time problem; (4) the method also depends on LLM-based clinical tag expansion using GPT-5.1, but the paper gives limited detail on prompt design, variability, or sensitivity of this component; and (5) while results are strong, the evaluation could be more convincing with statistical significance testing, per-class analysis, and stronger evidence that gains hold beyond this curated single-label setup.</p>
+    </blockquote>
+  </li>
+  <li><strong>Please rate the clarity and organization of this paper</strong>
+    <blockquote>
+      <p>Satisfactory</p>
+    </blockquote>
+  </li>
+  <li><strong>Please comment on the reproducibility of the paper. Please be aware that providing code and data is a plus, but not a requirement for acceptance.</strong>
+    <blockquote>
+      <p>The submission has provided an anonymized link to the source code, dataset, or any other dependencies.</p>
+    </blockquote>
+  </li>
+  <li><strong>Based on your review and your understanding of the MICCAI Scientific Code of Ethics, do you believe this submission may involve a potential ethics concern or violation?</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Optional: If you have any additional comments to share with the authors, please provide them here. Please also refer to our Reviewer’s guide on what makes a good review and pay specific attention to the different assessment criteria for the different paper categories: https://conferences.miccai.org/2026/en/REVIEWER-GUIDELINES.html</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>Rate the paper on a scale of 1-6, 6 being the strongest (6-4: accept; 3-1: reject). Please use the entire range of the distribution. Spreading the score helps create a distribution for decision-making.</strong>
+    <blockquote>
+      <p>(5) Accept — should be accepted, independent of rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation. What were the major factors that led you to your overall score for this paper?</strong>
+    <blockquote>
+      <p>I recommend acceptance because the paper addresses a clear and important problem in rare retinal disease diagnosis, where standard retrieval often returns visually similar but pathologically mismatched references, and it proposes a well-motivated solution that directly targets this failure mode. The core idea of turning retrieval into a multi-step evidence refinement process via an MDP with DELETE/INSERT/TERMINATE actions is interesting and more appropriate than one-shot top-K retrieval for this setting. The graph-based state and homogeneity-aware reward are also well aligned with the goal of building a diagnostically coherent support set rather than relying only on visual similarity. Empirically, the gains over strong retinal foundation-model, static-retrieval, and PEFT baselines are substantial, and the ablations support that the key design choices matter. While I do have concerns about the lack of stronger clinical validation and the reliance on curated retrospective data, I think the paper’s problem formulation, technical design, and experimental improvements make it a meaningful and relevant contribution for MICCAI</p>
+    </blockquote>
+  </li>
+  <li><strong>Reviewer confidence</strong>
+    <blockquote>
+      <p>Somewhat confident (2)</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] After reading the authors’ rebuttal, please state your final opinion of the paper.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+  <li><strong>[Post rebuttal] Please justify your final decision from above.</strong>
+    <blockquote>
+      <p>N/A</p>
+    </blockquote>
+  </li>
+</ul>
+
+<h2><br /><br /></h2>
+<h1 id="authorFeedback-id">Author Feedback</h1>
+<blockquote>
+  <p>We sincerely thank the AC and reviewers for recognizing Evo-RAD as a novel and meaningful step beyond static retrieval. All quantitative clarifications below are from original experimental logs, saved inference arrays, and analysis records omitted due to space limits. We did not change the model, data split, training protocol, or evaluation setting after review.</p>
+
+  <p>To Review 1:</p>
+
+  <p>Q1: About dataset. Retina-31 and Rare-20 are curated from the ASRS Retina Image Bank, a globally crowdsourced repository, rather than a single hospital. They inherently possess multi-center, multi-device, and diverse characteristics, thus representing distinct heterogeneous distributions.</p>
+
+  <p>Q2：Computational cost. Evo-RAD adds minimal overhead, increasing latency from 9.27ms to 15.86ms per image: a 6.59ms difference where each iterative update costs only 0.66 ms. Notably, the foundation model is run once for initial embeddings and is not re-executed during iterations. Evo-RAD maintains high efficiency at 3780 images per minute, fully satisfying the throughput demands of real-world clinical applications.</p>
+
+  <p>To Review 2:</p>
+
+  <p>Q1: Top-K retrieval followed by a trainable refinement. This simple baseline achieves only 56.57±0.37% on Retina-31, significantly trailing Evo-RAD’s 65.33±0.28%. This gap proves our performance gain stems from more than just a learnable scorer; while static re-rankers are restricted to a fixed, often noisy initial set, Evo-RAD dynamically optimizes evidence composition. By using INSERT to recover missing relevant data and DELETE to purge visually similar distractors before TERMINATE, it overcomes the inherent limitations of static sets where the correct sample is often initially missing or overwhelmed.</p>
+
+  <p>Q2: Quantitative metrics for initial retrieval. We evaluated the initial static retrieval and found a Recall@8 of only 44.57%. Because the diagnosis relies on hard voting, this low initial purity means correct samples are heavily overwhelmed by noisy distractors, confirming that fetching new candidates is essential rather than over-engineered. By the terminal step, Evo-RAD successfully increases the recall to 55.76±1.25%. This substantial +11.19% absolute gain demonstrates that our dynamic agent effectively purges misleading references and inserts coherent rare-disease evidence, far exceeding the capabilities of a static fixed-set re-ranker.</p>
+
+  <p>To Review 3:</p>
+
+  <p>Q1: Clinical Validation. Thanks for the suggestion. Prospective clinical trials and reader studies are beyond this paper’s current scope and reserved for future work.</p>
+
+  <p>Q2: Dependency on Database Quality &amp; Noisy Labels. Evo-RAD mitigates dependency on database quality via its DELETE action, which functions as an intrinsic noise filter. Unlike passive static retrieval, Evo-RAD removes contradictory evidence, yielding a +3.9% improvement under 10% label noise. Crucially, this relative margin widened to +8.7% at 20% noise, validating its robustness.</p>
+
+  <p>Q3: Training Objective. Using ground-truth rewards is a common practice for RL training, yet the inference process remains fully autonomous without any label access.</p>
+
+  <p>Q4: Dependence on LLMs. LLMs are utilized only offline for descriptor generation and are not queried during inference, ensuring Evo-RAD is LLM-agnostic. Stability tests on Rare-20 confirm this, with consistent accuracy across Qwen-3 (45.98%±0.43%), GPT-5.1 (46.28%±0.56%), and GPT-5.5 (46.56%±0.45%).</p>
+
+  <p>Q5: Statistical Significance &amp; Per-Class Analysis. Paired t-tests confirm statistically significant improvements over best-performing baselines, including RAC (p=0.0077) and static retrieval (p=0.0108), while per-class analysis highlights remarkable robustness in long-tail scenarios, specifically on rare diseases like Retinoschisis (+30.71% ACC, only n=16 training images), Macular dystrophy (+24.89%, n=14), Choroideremia (+16.32%, n=14), and Susac’s syndrome (+14.20%, n=15), proving iterative evolution effectively circumvents clinical data scarcity.</p>
+
+</blockquote>
+
+<p><br /><br /></p>
+
+<hr />
+<h1 id="metareview-id">Meta-Review</h1>
+
+<h2 id="meta-review-1">Meta-review #1</h2>
+<ul>
+  <li><strong>Your recommendation</strong>
+    <blockquote>
+      <p>Invite for Rebuttal</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your decision.  In case you deviate from the reviewers’ recommendations, explain in detail the reasons why. In case of an invitation for rebuttal, clarify which points are important to address in the rebuttal.</strong>
+    <blockquote>
+      <p>The paper addresses an important rare retinal disease diagnosis problem and proposes a clearly motivated agentic retrieval framework that reformulates evidence selection as a sequential refinement process. The reviewers generally recognize the novelty of the MDP formulation, the graph-based policy, and the homogeneity-aware reward, and the reported gains over foundation-model, static-retrieval, and PEFT baselines are promising. The main unresolved issue is whether the full multi-step agent is necessary compared with simpler alternatives, such as Top-K retrieval followed by a trainable re-ranking/refinement module. The authors should also report initial Recall@K/Hits@K, computational cost, latency, statistical significance, and more detailed per-class or robustness analyses. If the rebuttal can clarify these points, especially the necessity of INSERT/DELETE/TERMINATE actions beyond simpler re-ranking, the paper would be suitable for acceptance.</p>
+    </blockquote>
+  </li>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>The rebuttal directly addresses the main concern by adding the missing re-ranking baseline and initial retrieval metrics, showing that the full iterative INSERT/DELETE/TERMINATE design improves beyond static refinement. Given the strong post-rebuttal support from reviewers and the clarified efficiency, robustness, and statistical significance, the paper is suitable for acceptance.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h2 id="meta-review-2">Meta-review #2</h2>
+<ul>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>Following the rebuttal round, the paper now has three accepts. 
+I also recommend acceptance.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br /></p>
+<h2 id="meta-review-3">Meta-review #3</h2>
+<ul>
+  <li><strong>After you have reviewed the rebuttal and updated reviews, please provide your recommendation based on all reviews and the authors’ rebuttal.</strong>
+    <blockquote>
+      <p>Accept</p>
+    </blockquote>
+  </li>
+  <li><strong>Please justify your recommendation.</strong>
+    <blockquote>
+      <p>All reviewers provided final positive scores.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<p><br /><br />
+<a href=""><b>back to top</b></a></p>
+
+<hr />
+
+
+  </div>
+
+  <div class="post-info">
+    <!--
+    <div class="post-date">
+      Poster presentation date:  
+      2026-09-21
+      -->
+      <!--
+      
+        ,
+        updated at 
+        2026-09-21
+      
+      .
+      
+    </div>
+    -->
+    <!--
+    
+    <div class="post-author">
+      Author: Kitty K. Wong
+    </div>
+    
+    -->
+    <div class="post-categories">
+      <span><b>Topic(s): </b></span>
+      
+      <a 
+        href="/miccai-2026/categories#Body -> Eye"
+        class="post-category">
+        Body -> Eye
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Modalities -> Photograph / Video"
+        class="post-category">
+        Modalities -> Photograph / Video
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Applications -> Computer-Aided Diagnosis"
+        class="post-category">
+        Applications -> Computer-Aided Diagnosis
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Machine Learning -> Reinforcement Learning / Control / Decision-Making"
+        class="post-category">
+        Machine Learning -> Reinforcement Learning / Control / Decision-Making
+      </a> |
+      
+      <a 
+        href="/miccai-2026/categories#Special Topic -> AI for Neglected Diseases & Limited-Resource Settings"
+        class="post-category">
+        Special Topic -> AI for Neglected Diseases & Limited-Resource Settings
+      </a> |
+      
+    </div>
+    <div class="post-tags">
+      <!--<span>Author List</span>-->
+      <span><b> Author(s): </b></span>
+      
+      <a href="/miccai-2026/tags#Xia, Wangding"
+        class="post-category">
+        Xia, Wangding
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Du, Ye"
+        class="post-category">
+        Du, Ye
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Lin, Jiashi"
+        class="post-category">
+        Lin, Jiashi
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Meng"
+        class="post-category">
+        Wang, Meng
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Shi, Danli"
+        class="post-category">
+        Shi, Danli
+      </a> |  
+      
+      <a href="/miccai-2026/tags#Wang, Shujun"
+        class="post-category">
+        Wang, Shujun
+      </a> |  
+      
+    </div>
+    <div class="post-other">
+      
+      <div>
+        <span><b>
+          Next paper: 
+        </b>
+        </span>
+        <a href="/miccai-2026/0361-Paper6332.html">
+          Expert-like Bone Ultrasound Segmentation through Expert-in-the-loop Mask-conditioned Progressive Learning
+        </a>
+      </div>
+      
+      
+      <div>
+        <span><b>
+          Previous paper: 
+        </b>
+        </span>
+        <a href="/miccai-2026/0359-Paper4228.html">
+          EvoMed: Self-Evolving Medical VLM via Training-free Continued Learning
+        </a>
+      </div>
+      
+    </div>
+    
+  </div>
+</article>
+
+      </main>
+      <footer class="container-footer">
+        <div class="footer-copyright">
+  <span class="footer-copyright-text float-left">
+    Copyright &copy; 2026. The MICCAI Society
+  </span>
+  
+  <span class="footer-copyright-text float-right">
+    MICCAI 2026 Open Access</a>.
+  </span>
+
+</div>
+
+
+      </footer>
+    </div>
+  </body>
+</html>

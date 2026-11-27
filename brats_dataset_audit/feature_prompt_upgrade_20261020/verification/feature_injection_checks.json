@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "scope": "synthetic CPU small plans, no patient training or GPU measurements",
+  "torch": "2.0.1+cu118",
+  "block": {
+    "zero_residual_identity": true,
+    "first_step_output_gradient": true,
+    "subsequent_attention_expert_and_joint_gradients": true,
+    "absent_expert_gradient_zero": true,
+    "masked_attention_exact_zero": true,
+    "present_state_changes_joint_feature": true,
+    "absent_state_invariant": true
+  },
+  "network": {
+    "initial_same_seed_parameters": true,
+    "same_old_parameter_names": true,
+    "all15_phase_equality": [
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureLocal300",
+        "epoch": 0,
+        "masks": 15,
+        "maximum_difference": 0.0
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureLocal300",
+        "epoch": 50,
+        "masks": 15,
+        "maximum_difference": 0.0
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureLocal300",
+        "epoch": 100,
+        "masks": 15,
+        "maximum_difference": 0.0
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureComm300",
+        "epoch": 0,
+        "masks": 15,
+        "maximum_difference": 0.0
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureComm300",
+        "epoch": 50,
+        "masks": 15,
+        "maximum_difference": 0.0
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureComm300",
+        "epoch": 100,
+        "masks": 15,
+        "maximum_difference": 0.0
+      }
+    ],
+    "one_joint_decoder_pass": true,
+    "absent_specialists_not_executed": true,
+    "hidden_channel_invariance": true,
+    "all_missing_rejected": true
+  },
+  "trainer": {
+    "discoverable": [
+      "nnUNetTrainer_BraTSAgentGeneralistFeatureLocal300",
+      "nnUNetTrainer_BraTSAgentGeneralistFeatureComm300"
+    ],
+    "parameters_in_optimizer": true,
+    "actual_training_phases": [
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureLocal300",
+        "epoch": 0,
+        "loss": 0.6641416549682617,
+        "train_and_val_epoch_end": true
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureLocal300",
+        "epoch": 50,
+        "loss": 0.5246103405952454,
+        "train_and_val_epoch_end": true
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureLocal300",
+        "epoch": 100,
+        "loss": 0.5215207934379578,
+        "train_and_val_epoch_end": true
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureComm300",
+        "epoch": 0,
+        "loss": 0.6641416549682617,
+        "train_and_val_epoch_end": true
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureComm300",
+        "epoch": 50,
+        "loss": 0.5246103405952454,
+        "train_and_val_epoch_end": true
+      },
+      {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistFeatureComm300",
+        "epoch": 100,
+        "loss": 0.5215207934379578,
+        "train_and_val_epoch_end": true
+      }
+    ],
+    "strict_checkpoint_restore": true,
+    "next_resumed_step_bitwise_equal": true,
+    "expert_to_joint_gradient_path": true,
+    "trained_injection_changes_joint": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-21",
+  "model_folder": "/data02/chujingyi/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_BraTSAgentGeneralistLegacyV2Loss300__nnUNetPlans__3d_fullres",
+  "checkpoint_sha256_verified": "9d2c28bfdca458e3ab6e619f25c1ccfb27465ea1d073320333abab12fad5810c",
+  "split_file": "/data02/chujingyi/data/nnUNet_preprocessed/Dataset137_BraTS2021/splits_final.json",
+  "split_sha256": "c6d3de7939efe37e2974407f7ef22e756283fa976b7c7045a3ed04e5169dcc28",
+  "fold": 0,
+  "group_sizes": {
+    "train32": 32,
+    "train320": 320,
+    "val8": 8,
+    "val80": 80,
+    "test100": 100
+  },
+  "train32_selection": "sorted(random.Random(0).sample(sorted(fold0.train),32))",
+  "val8_selection": "Purposefully selected validation ET error examples from stage_epoch=299; not an unbiased performance sample, rerun checkpoint_best for paired comparison",
+  "existing_evaluations": {
+    "test100_15_modalities": {
+      "status": "complete",
+      "provenance": {
+        "checkpoint": "/data02/chujingyi/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_BraTSAgentGeneralistLegacyV2Loss300__nnUNetPlans__3d_fullres/fold_0/checkpoint_best.pth",
+        "checkpoint_sha256": "9d2c28bfdca458e3ab6e619f25c1ccfb27465ea1d073320333abab12fad5810c",
+        "split": "test",
+        "fold": 0
+      },
+      "case_count": 100,
+      "mask_count": 15,
+      "mirroring": true,
+      "tile_step": 0.5,
+      "save_probabilities": false
+    },
+    "validation_15m": {
+      "status": "complete",
+      "provenance": {
+        "trainer": "nnUNetTrainer_BraTSAgentGeneralistLegacyV2Loss300",
+        "stage_epoch": 299,
+        "data_folder": "/data02/chujingyi/data/nnUNet_preprocessed/Dataset137_BraTS2021/nnUNetPlans_3d_fullres"
+      },
+      "case_count": 80,
+      "mask_count": 15,
+      "mirroring": true,
+      "tile_step": 0.5,
+      "save_probabilities": false
+    }
+  },
+  "weights_downloaded_this_task": false,
+  "training_executed_this_task": false
+}

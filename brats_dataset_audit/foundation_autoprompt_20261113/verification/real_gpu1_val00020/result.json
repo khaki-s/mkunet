@@ -1,0 +1,294 @@
+{
+  "gpu_visibility": "1",
+  "gpu_name": "Tesla V100-SXM2-32GB",
+  "torch": "2.7.1+cu118",
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "formal_training": false,
+  "test100_used": false,
+  "gt_in_prediction": false,
+  "router_trained": false,
+  "selection": "first validation patient, first available ET candidate; not GT selected",
+  "case_id": "BraTS2021_00020",
+  "shape": [
+    240,
+    240,
+    155
+  ],
+  "sam3_load_seconds": 51.75191244308371,
+  "sam3_generate_seconds": 13.397289004991762,
+  "sam3_trainable_parameters": 0,
+  "proposal_metadata": {
+    "slot_names": [
+      "WT+",
+      "WT-",
+      "TC+",
+      "TC-",
+      "ET+",
+      "ET-"
+    ],
+    "config": {
+      "kind": "point",
+      "min_component_voxels": 3,
+      "slices_per_head": 1,
+      "box_padding": 2,
+      "box_max_extent": 64,
+      "proposal_margin": 16,
+      "repeat_radius_mm": 5.0,
+      "targets": [
+        "ET"
+      ],
+      "context_dim": 2620,
+      "slot_names": [
+        "WT+",
+        "WT-",
+        "TC+",
+        "TC-",
+        "ET+",
+        "ET-"
+      ],
+      "slot_context": "L2-normalized 256D SAM disagreement-region pooled feature + [present,xnorm,ynorm,znorm,SAMscore,component_plane_fraction,component_bbox_fraction,modality_index/3]",
+      "protocol": "frozen_sam3_mask_anchored_candidates_v1"
+    },
+    "availability": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "selected_slices": {
+      "WT": [],
+      "TC": [],
+      "ET": [
+        57
+      ]
+    },
+    "sam_predict_calls": 4,
+    "gt_used": false,
+    "empty_disagreement_calls": 0,
+    "valid_slots": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "valid_action_count": 2,
+    "sam_parameters_frozen": true,
+    "text_prompt_used": false,
+    "missing_region_limitation": [],
+    "disagreement_is_not_error_ground_truth": true
+  },
+  "actions": [
+    null,
+    null,
+    null,
+    null,
+    {
+      "kind": "point",
+      "head": "ET",
+      "positive": true,
+      "operation": "include",
+      "anchor": [
+        100,
+        189,
+        57
+      ],
+      "source": "frozen_sam3_disagreement_candidate",
+      "gt_geometry_used": false,
+      "sam_modality": "T1ce",
+      "sam_score_uncalibrated": 0.84765625,
+      "component_voxels_2d": 144,
+      "voxel": [
+        100,
+        189,
+        57
+      ]
+    },
+    {
+      "kind": "point",
+      "head": "ET",
+      "positive": false,
+      "operation": "exclude",
+      "anchor": [
+        93,
+        155,
+        57
+      ],
+      "source": "frozen_sam3_disagreement_candidate",
+      "gt_geometry_used": false,
+      "sam_modality": "FLAIR",
+      "sam_score_uncalibrated": 0.76171875,
+      "component_voxels_2d": 8,
+      "voxel": [
+        93,
+        155,
+        57
+      ]
+    }
+  ],
+  "context_shape": [
+    2620
+  ],
+  "sam3_peak_gpu_bytes": 7821502464,
+  "nninteractive_seconds": 18.916429138043895,
+  "nninteractive_record": {
+    "round": 1,
+    "action": {
+      "target": "ET",
+      "operation": "include",
+      "roi_id": "roi_1",
+      "positive_point_ids": [
+        "prompt_1"
+      ],
+      "negative_point_ids": [],
+      "replacement_class": null,
+      "box_prompt": false,
+      "box_id": null
+    },
+    "roi": {
+      "start": [
+        52,
+        141,
+        9
+      ],
+      "stop": [
+        148,
+        237,
+        105
+      ]
+    },
+    "elapsed_seconds": 2.572001180029474,
+    "changed_voxels": 1537,
+    "confirmed_region_voxels": 1,
+    "prompt_satisfaction_before_constraints": 1.0,
+    "prompt_satisfaction_after_constraints": 1.0,
+    "hard_click_constraints": false,
+    "backend": "SpatiallyConstrainedNNInteractiveBackend",
+    "learned_corrector_checkpoint": true,
+    "prompt_source": "SAM3_automatic"
+  },
+  "nninteractive_status": "completed",
+  "changed_voxels": 1537,
+  "nninteractive_trainable_parameters": 0,
+  "offline_score_only": {
+    "mean_gain_pp": -1.6726102466259207,
+    "region_gain_pp": {
+      "WT": 0.0,
+      "TC": -2.234728520501217,
+      "ET": -3.3123978618902483,
+      "ED": -2.8159248507381385,
+      "NCR": 0.0
+    },
+    "before": {
+      "WT": {
+        "dice": 0.9501747183735307,
+        "tp": 58326,
+        "fp": 4522,
+        "fn": 1595,
+        "n_ref": 59921,
+        "n_pred": 62848,
+        "fp_mm3": 4522.0,
+        "fn_mm3": 1595.0
+      },
+      "TC": {
+        "dice": 0.9742223039103065,
+        "tp": 31803,
+        "fp": 1438,
+        "fn": 245,
+        "n_ref": 32048,
+        "n_pred": 33241,
+        "fp_mm3": 1438.0,
+        "fn_mm3": 245.0
+      },
+      "ET": {
+        "dice": 0.9446854920928468,
+        "tp": 19922,
+        "fp": 1846,
+        "fn": 487,
+        "n_ref": 20409,
+        "n_pred": 21768,
+        "fp_mm3": 1846.0,
+        "fn_mm3": 487.0
+      },
+      "ED": {
+        "dice": 0.8683716075156577,
+        "tp": 24957,
+        "fp": 4650,
+        "fn": 2916,
+        "n_ref": 27873,
+        "n_pred": 29607,
+        "fp_mm3": 4650.0,
+        "fn_mm3": 2916.0
+      },
+      "NCR": {
+        "dice": 0.9718760816891658,
+        "tp": 11231,
+        "fp": 242,
+        "fn": 408,
+        "n_ref": 11639,
+        "n_pred": 11473,
+        "fp_mm3": 242.0,
+        "fn_mm3": 408.0
+      }
+    },
+    "after": {
+      "WT": {
+        "dice": 0.9501747183735307,
+        "tp": 58326,
+        "fp": 4522,
+        "fn": 1595,
+        "n_ref": 59921,
+        "n_pred": 62848,
+        "fp_mm3": 4522.0,
+        "fn_mm3": 1595.0
+      },
+      "TC": {
+        "dice": 0.9518750187052943,
+        "tp": 31805,
+        "fp": 2973,
+        "fn": 243,
+        "n_ref": 32048,
+        "n_pred": 34778,
+        "fp_mm3": 2973.0,
+        "fn_mm3": 243.0
+      },
+      "ET": {
+        "dice": 0.9115615134739443,
+        "tp": 19924,
+        "fp": 3381,
+        "fn": 485,
+        "n_ref": 20409,
+        "n_pred": 23305,
+        "fp_mm3": 3381.0,
+        "fn_mm3": 485.0
+      },
+      "ED": {
+        "dice": 0.8402123590082763,
+        "tp": 23502,
+        "fp": 4568,
+        "fn": 4371,
+        "n_ref": 27873,
+        "n_pred": 28070,
+        "fp_mm3": 4568.0,
+        "fn_mm3": 4371.0
+      },
+      "NCR": {
+        "dice": 0.9718760816891658,
+        "tp": 11231,
+        "fp": 242,
+        "fn": 408,
+        "n_ref": 11639,
+        "n_pred": 11473,
+        "fp_mm3": 242.0,
+        "fn_mm3": 408.0
+      }
+    }
+  },
+  "offline_prompt_check": {
+    "old_label": 1,
+    "gt_label": 1,
+    "ET_positive_correct": false,
+    "not_used_for_inference": true
+  }
+}

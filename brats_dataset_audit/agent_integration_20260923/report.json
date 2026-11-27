@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "device": "cuda",
+  "torch": "2.0.1+cu118",
+  "trainer": {
+    "registered_classes": [
+      "nnUNetTrainer_BraTSAgentCommLoss300",
+      "nnUNetTrainer_BraTSAgentLoMixLoss300",
+      "nnUNetTrainer_BraTSAgentLocalLoss300",
+      "nnUNetTrainer_BraTSModDrop300",
+      "nnUNetTrainer_BraTSModDropLoss300",
+      "nnUNetTrainer_BraTSSemanticMissing300",
+      "nnUNetTrainer_BraTSSemanticMissingBeta300",
+      "nnUNetTrainer_BraTSSemanticMissingLoMix300",
+      "nnUNetTrainer_BraTSSemanticMissingUniform300"
+    ],
+    "all_parameters_in_optimizer": true,
+    "boundaries": [
+      {
+        "saved_epoch": 49,
+        "next_epoch": 50,
+        "next_step_bitwise_equal": true
+      },
+      {
+        "saved_epoch": 99,
+        "next_epoch": 100,
+        "next_step_bitwise_equal": true
+      },
+      {
+        "saved_epoch": 119,
+        "next_epoch": 120,
+        "next_step_bitwise_equal": true
+      }
+    ],
+    "moddrop_and_m0_train_steps": true,
+    "strict_migration": {
+      "copied_keys": 749,
+      "new_keys": [
+        "communication.correct.0.0.bias",
+        "communication.correct.0.0.weight",
+        "communication.correct.0.2.bias",
+        "communication.correct.0.2.weight",
+        "communication.correct.1.0.bias",
+        "communication.correct.1.0.weight",
+        "communication.correct.1.2.bias",
+        "communication.correct.1.2.weight",
+        "communication.correct.2.0.bias",
+        "communication.correct.2.0.weight",
+        "communication.correct.2.2.bias",
+        "communication.correct.2.2.weight",
+        "communication.correct.3.0.bias",
+        "communication.correct.3.0.weight",
+        "communication.correct.3.2.bias",
+        "communication.correct.3.2.weight",
+        "communication.key.bias",
+        "communication.key.weight",
+        "communication.project.0.bias",
+        "communication.project.0.weight",
+        "communication.project.1.bias",
+        "communication.project.1.weight",
+        "communication.project.2.bias",
+        "communication.project.2.weight",
+        "communication.project.3.bias",
+        "communication.project.3.weight",
+        "communication.query.bias",
+        "communication.query.weight",
+        "communication.rho",
+        "communication.value.bias",
+        "communication.value.weight",
+        "communication_active",
+        "lomix.alpha.0",
+        "lomix.alpha.1",
+        "lomix.alpha.2",
+        "lomix.loss_logits",
+        "mix_coefficient",
+        "stage_epoch"
+      ],
+      "prediction_stage_epoch": 50,
+      "optimizer_migrated": false
+    }
+  },
+  "inference": {
+    "single_file_normalization_zero_slots": true,
+    "geometry_export_and_tta": true,
+    "hidden_slot_invariance": true,
+    "geometry_mismatch_rejected": true,
+    "all15_full_volume_evaluation": true,
+    "paired_self_comparison_zero": true,
+    "plots_generated_from_csv": true,
+    "synthetic_evaluation": "/data02/chujingyi/brats_dataset_audit/agent_integration_20260923/synthetic_evaluation_15m",
+    "tta_forwards_single_case": 2
+  }
+}

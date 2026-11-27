@@ -1,0 +1,49 @@
+"""CLI registration; implementation resides in utilities/brats2021_audit."""
+from nnunetv2.utilities.brats2021_audit.trainer import BraTSAuditTrainer200
+
+
+class nnUNetTrainer_BraTSAuditBaseline200(BraTSAuditTrainer200):
+    pass
+
+
+class nnUNetTrainer_BraTSHard200(BraTSAuditTrainer200):
+    class_sampling = True
+
+
+class nnUNetTrainer_BraTSHardLoss200(nnUNetTrainer_BraTSHard200):
+    exclusive_loss = True
+
+
+class nnUNetTrainer_BraTSExclusiveLoss200(BraTSAuditTrainer200):
+    exclusive_loss = True
+
+class nnUNetTrainer_BraTSModGateLoss200(nnUNetTrainer_BraTSExclusiveLoss200):
+    mode = 'gate'
+    
+class nnUNetTrainer_BraTSModGate200(BraTSAuditTrainer200):
+    mode = 'gate'
+
+
+class nnUNetTrainer_BraTSMoE200(BraTSAuditTrainer200):
+    mode = 'moe'
+
+
+class nnUNetTrainer_BraTSMoENoPrior200(BraTSAuditTrainer200):
+    mode = 'moe_no_prior'
+
+
+class nnUNetTrainer_BraTSMoEUniform200(BraTSAuditTrainer200):
+    mode = 'moe_uniform'
+
+
+class nnUNetTrainer_BraTSFreqSkip200(BraTSAuditTrainer200):
+    mode = 'frequency'
+
+
+class nnUNetTrainer_BraTSMamba200(BraTSAuditTrainer200):
+    mode = 'mamba'
+
+
+class nnUNetTrainer_BraTSMoEMamba200(BraTSAuditTrainer200):
+    """Combination for AFTER separate MoE and Mamba ablations."""
+    mode = 'moe_mamba'

@@ -1,0 +1,109 @@
+{
+  "binding": {
+    "row": {
+      "case_id": "BraTS2021_00132",
+      "modalities": {
+        "T1": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00132_0000.nii.gz",
+          "sha256": "e5f61d0de9b663f44087e97505a8df53cc7c18e2fae64800484cc3ec285685a7"
+        },
+        "T1ce": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00132_0001.nii.gz",
+          "sha256": "0948304346aa9ad841a94eb488f63f3b5f175ea96b80972bfab7327f0dc6f4ff"
+        },
+        "T2": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00132_0002.nii.gz",
+          "sha256": "8388ed9e0df6e132a7a7b4b8f606f9bce6938c9ebf7f542f4423d64de90b3aeb"
+        },
+        "FLAIR": {
+          "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/imagesTr/BraTS2021_00132_0003.nii.gz",
+          "sha256": "262b6a02dea9527fda58feb03c2497511bf549e16368667aefca787a19955b13"
+        }
+      },
+      "prediction": {
+        "path": "/data02/chujingyi/brats_dataset_audit/autoprompt_review_20261111/execution_pipeline_20261111/shared/train320_initial_001/BraTS2021_00132.nii.gz",
+        "sha256": "6ab8809018cf85e7c91daef91571afa311ea6af2d3dbf6d7047d4a8463472e85"
+      },
+      "availability": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gt": {
+        "path": "/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021/labelsTr/BraTS2021_00132.nii.gz",
+        "sha256": "7c1232f6aeebe167f05b75d746fd5ecbc69fa3267b57fa17aa9dacf986fe7591"
+      },
+      "mask_code": 15
+    },
+    "sam": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/multimodal_prompt_v5/dense/BraTS2021_00132/sam.npz",
+      "sha256": "d4dabc1808444ba0e540801c0b958abac70999e0be66431f8abf48e0db3c6bf3"
+    },
+    "responses": {
+      "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/multimodal_prompt_v5/responses/BraTS2021_00132/responses.npz",
+      "sha256": "ed979aa9ada57a745ce202e368958962464c5cf4c0f357353db0ad9895fc800e"
+    },
+    "code_sha256": "98ad6f21e42854a3a1d4805fe14609b298dafc7019022386623c5b2900e8c3c0"
+  },
+  "coverage": {
+    "sdf/WT": {
+      "baseline_pct": 93.8258286660066,
+      "fn": 2859,
+      "fp": 13853,
+      "covered_fn": 1732,
+      "covered_fp": 3350,
+      "oracle_gain_pp": 1.8516832459231747,
+      "sam_oracle_gain_pp": 1.0281831216109039
+    },
+    "sdf/TC": {
+      "baseline_pct": 95.94448807684674,
+      "fn": 3259,
+      "fp": 1440,
+      "covered_fn": 1484,
+      "covered_fp": 343,
+      "oracle_gain_pp": 1.6009788997702445,
+      "sam_oracle_gain_pp": 1.7908928531271684
+    },
+    "sdf/ET": {
+      "baseline_pct": 94.27780153542264,
+      "fn": 3787,
+      "fp": 1833,
+      "covered_fn": 3234,
+      "covered_fp": 382,
+      "oracle_gain_pp": 3.739335780786568,
+      "sam_oracle_gain_pp": 3.661625929658252
+    },
+    "weak_boundary/WT": {
+      "baseline_pct": 93.8258286660066,
+      "fn": 2859,
+      "fp": 13853,
+      "covered_fn": 1876,
+      "covered_fp": 3747,
+      "oracle_gain_pp": 2.048876045587311,
+      "sam_oracle_gain_pp": 1.046548546512449
+    },
+    "weak_boundary/TC": {
+      "baseline_pct": 95.94448807684674,
+      "fn": 3259,
+      "fp": 1440,
+      "covered_fn": 1861,
+      "covered_fp": 473,
+      "oracle_gain_pp": 2.0385403654371803,
+      "sam_oracle_gain_pp": 2.200431077011855
+    },
+    "weak_boundary/ET": {
+      "baseline_pct": 94.27780153542264,
+      "fn": 3787,
+      "fp": 1833,
+      "covered_fn": 3365,
+      "covered_fp": 390,
+      "oracle_gain_pp": 3.8791127536799253,
+      "sam_oracle_gain_pp": 3.7254917980421576
+    }
+  },
+  "arrays": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/multimodal_prompt_v5/samples/BraTS2021_00132/samples.npz",
+    "sha256": "14ab8388ba6ded78042e954fcfa136c84587efcce646acada4abae286e39ab3a"
+  }
+}

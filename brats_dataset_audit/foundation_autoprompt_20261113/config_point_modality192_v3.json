@@ -1,0 +1,69 @@
+{
+  "schema": "foundation_prompt_config_v2",
+  "router_source": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/third_party/PromptMoE/PromptMoE.py",
+  "sam3": {
+    "source_dir": "/data02/chujingyi/sam3-main",
+    "checkpoint": "/data02/chujingyi/model/sam3/master/sam3.pt",
+    "kind": "point",
+    "min_component_voxels": 3,
+    "slices_per_head": 1,
+    "box_padding": 2,
+    "box_max_extent": 64,
+    "proposal_margin": 16,
+    "repeat_radius_mm": 5.0,
+    "targets": [
+      "WT",
+      "TC",
+      "ET"
+    ],
+    "candidate_modalities_by_head": {
+      "WT": [
+        3
+      ],
+      "TC": [
+        1
+      ],
+      "ET": [
+        1
+      ]
+    }
+  },
+  "correction_protocol": {
+    "budgets": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "targets": [
+      "ED",
+      "ET",
+      "NCR",
+      "joint"
+    ],
+    "seed": 20261105,
+    "roi_size": [
+      96,
+      96,
+      96
+    ],
+    "modality_index": 1,
+    "model_folder": "/data02/chujingyi/model/nnInteractive/nnInteractive_v1.0",
+    "box_axis": 2,
+    "box_padding": 2,
+    "box_max_extent": 64,
+    "tolerance": 1e-06,
+    "correction": {
+      "full_image_context": true,
+      "radius_mm": 8.0,
+      "directional": true,
+      "same_source_class": true,
+      "modality_by_head": {
+        "WT": 3,
+        "TC": 1,
+        "ET": 1
+      },
+      "cudnn_benchmark": false
+    }
+  }
+}

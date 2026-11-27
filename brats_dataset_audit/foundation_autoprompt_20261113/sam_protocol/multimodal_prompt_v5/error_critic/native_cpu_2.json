@@ -1,0 +1,198 @@
+{
+  "schema": "sam_signed_error_critic_train_ablation_v1",
+  "split": "training patients excluded from critic fitting",
+  "n_cases": 4,
+  "model": {
+    "path": "/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/sam_protocol/multimodal_prompt_v5/error_critic/critic.joblib",
+    "sha256": "cf5b857f8a38ccd9330af51b433ed90cc8b5ccd7c68d843e32c1dd128a4d4b8e"
+  },
+  "mean": {
+    "critic_mask_gain_pp": -0.00045201521153259705,
+    "actual_192_gain_pp": -0.5218835330852087,
+    "actual_192_gated_gain_pp": 0.0014161296706305393
+  },
+  "proposal_only": false,
+  "execution_device": "cpu",
+  "per_case": [
+    {
+      "case_id": "BraTS2021_00044",
+      "prompts": [
+        null,
+        null
+      ],
+      "point_is_error": [
+        null,
+        null
+      ],
+      "baseline_WT_pct": 97.62393314895769,
+      "critic_mask_gain_pp": -0.00042403263158519167,
+      "actual_192_gain_pp": 0.0,
+      "actual_192_gated_gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00115",
+      "prompts": [
+        {
+          "point": [
+            94,
+            184,
+            109
+          ],
+          "box": [
+            [
+              93,
+              96
+            ],
+            [
+              180,
+              186
+            ],
+            [
+              109,
+              110
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 14,
+          "span_slices": 5,
+          "appearance_distance": 0.7122302055358887
+        },
+        {
+          "point": [
+            102,
+            164,
+            80
+          ],
+          "box": [
+            [
+              101,
+              104
+            ],
+            [
+              162,
+              171
+            ],
+            [
+              80,
+              81
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 25,
+          "span_slices": 4,
+          "appearance_distance": 1.3165467977523804
+        }
+      ],
+      "point_is_error": [
+        false,
+        true
+      ],
+      "baseline_WT_pct": 97.53129000765809,
+      "critic_mask_gain_pp": 0.0072974572623962786,
+      "actual_192_gain_pp": -0.9367634718097406,
+      "actual_192_gated_gain_pp": 0.0020522988863120872
+    },
+    {
+      "case_id": "BraTS2021_00155",
+      "prompts": [
+        {
+          "point": [
+            119,
+            125,
+            56
+          ],
+          "box": [
+            [
+              117,
+              121
+            ],
+            [
+              124,
+              127
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 15,
+          "span_slices": 6,
+          "appearance_distance": 0.5043478012084961
+        },
+        null
+      ],
+      "point_is_error": [
+        true,
+        null
+      ],
+      "baseline_WT_pct": 91.52816822219724,
+      "critic_mask_gain_pp": 0.0,
+      "actual_192_gain_pp": 0.0,
+      "actual_192_gated_gain_pp": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00211",
+      "prompts": [
+        {
+          "point": [
+            136,
+            126,
+            92
+          ],
+          "box": [
+            [
+              134,
+              139
+            ],
+            [
+              124,
+              131
+            ],
+            [
+              92,
+              93
+            ]
+          ],
+          "positive": true,
+          "component_voxels": 70,
+          "span_slices": 9,
+          "appearance_distance": 0.7971698045730591
+        },
+        {
+          "point": [
+            132,
+            141,
+            80
+          ],
+          "box": [
+            [
+              130,
+              134
+            ],
+            [
+              140,
+              143
+            ],
+            [
+              80,
+              81
+            ]
+          ],
+          "positive": false,
+          "component_voxels": 8,
+          "span_slices": 4,
+          "appearance_distance": 2.212264060974121
+        }
+      ],
+      "point_is_error": [
+        false,
+        true
+      ],
+      "baseline_WT_pct": 98.61141641486869,
+      "critic_mask_gain_pp": -0.008681485476941475,
+      "actual_192_gain_pp": -1.1507706605310943,
+      "actual_192_gated_gain_pp": 0.00361221979621007
+    }
+  ]
+}

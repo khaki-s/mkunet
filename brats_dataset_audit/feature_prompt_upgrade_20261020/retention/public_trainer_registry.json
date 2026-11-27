@@ -1,0 +1,367 @@
+{
+  "nnUNetTrainer_BraTSAgentGeneralistV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentGeneralistV2Loss300.py",
+    "line": 5,
+    "bases": [
+      "BraTSGeneralistTrainer300"
+    ],
+    "class_options": {}
+  },
+  "nnUNetTrainer_BraTSAgentGeneralistLocalV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentGeneralistV2Loss300.py",
+    "line": 10,
+    "bases": [
+      "BraTSGeneralistTrainer300"
+    ],
+    "class_options": {
+      "local_only": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentGeneralistNoComm300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentGeneralistV2Loss300.py",
+    "line": 15,
+    "bases": [
+      "BraTSGeneralistTrainer300"
+    ],
+    "class_options": {
+      "correction_enabled": "False"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentGeneralistUngatedV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentGeneralistV2Loss300.py",
+    "line": 20,
+    "bases": [
+      "BraTSGeneralistTrainer300"
+    ],
+    "class_options": {
+      "output_gate": "False"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentGeneralistLegacyV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentGeneralistV2Loss300.py",
+    "line": 25,
+    "bases": [
+      "BraTSGeneralistTrainer300"
+    ],
+    "class_options": {
+      "output_gate": "False",
+      "include_self": "False"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentGeneralistLegacyLocalV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentGeneralistV2Loss300.py",
+    "line": 31,
+    "bases": [
+      "BraTSGeneralistTrainer300"
+    ],
+    "class_options": {
+      "output_gate": "False",
+      "include_self": "False",
+      "local_only": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSModDrop300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 5,
+    "bases": [
+      "BraTSModalityAgentTrainer300"
+    ],
+    "class_options": {
+      "use_experts": "False",
+      "exclusive_loss": "False"
+    }
+  },
+  "nnUNetTrainer_BraTSModDropLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 10,
+    "bases": [
+      "nnUNetTrainer_BraTSModDrop300"
+    ],
+    "class_options": {
+      "exclusive_loss": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSSemanticMissing300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 14,
+    "bases": [
+      "BraTSModalityAgentTrainer300"
+    ],
+    "class_options": {}
+  },
+  "nnUNetTrainer_BraTSSemanticMissingUniform300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 18,
+    "bases": [
+      "nnUNetTrainer_BraTSSemanticMissing300"
+    ],
+    "class_options": {
+      "uniform_fusion": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSSemanticMissingBeta300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 22,
+    "bases": [
+      "nnUNetTrainer_BraTSSemanticMissing300"
+    ],
+    "class_options": {
+      "conditional_beta": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentCommLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 26,
+    "bases": [
+      "nnUNetTrainer_BraTSSemanticMissing300"
+    ],
+    "class_options": {
+      "communication": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentLocalLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 30,
+    "bases": [
+      "nnUNetTrainer_BraTSAgentCommLoss300"
+    ],
+    "class_options": {
+      "local_only": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentLoMixLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 34,
+    "bases": [
+      "nnUNetTrainer_BraTSAgentCommLoss300"
+    ],
+    "class_options": {
+      "lomix": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSSemanticMissingLoMix300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSModalityAgent300.py",
+    "line": 38,
+    "bases": [
+      "nnUNetTrainer_BraTSSemanticMissing300"
+    ],
+    "class_options": {
+      "lomix": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentCommV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentV2Loss300.py",
+    "line": 5,
+    "bases": [
+      "BraTSAgentV2Trainer300"
+    ],
+    "class_options": {}
+  },
+  "nnUNetTrainer_BraTSAgentLocalV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentV2Loss300.py",
+    "line": 9,
+    "bases": [
+      "nnUNetTrainer_BraTSAgentCommV2Loss300"
+    ],
+    "class_options": {
+      "local_only": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentInitV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentV2Loss300.py",
+    "line": 14,
+    "bases": [
+      "nnUNetTrainer_BraTSAgentCommV2Loss300"
+    ],
+    "class_options": {
+      "refined_aux_max": "0.0"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentAuxV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentV2Loss300.py",
+    "line": 19,
+    "bases": [
+      "nnUNetTrainer_BraTSAgentCommV2Loss300"
+    ],
+    "class_options": {
+      "residual_mode": "'legacy'"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentNullV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentV2Loss300.py",
+    "line": 24,
+    "bases": [
+      "nnUNetTrainer_BraTSAgentCommV2Loss300"
+    ],
+    "class_options": {
+      "null_peer": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSAgentNullLocalV2Loss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAgentV2Loss300.py",
+    "line": 29,
+    "bases": [
+      "nnUNetTrainer_BraTSAgentNullV2Loss300"
+    ],
+    "class_options": {
+      "local_only": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSAuditBaseline300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 5,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {}
+  },
+  "nnUNetTrainer_BraTSHard300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 9,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "class_sampling": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSHardLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 13,
+    "bases": [
+      "nnUNetTrainer_BraTSHard300"
+    ],
+    "class_options": {
+      "exclusive_loss": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSExclusiveLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 17,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "exclusive_loss": "True"
+    }
+  },
+  "nnUNetTrainer_BraTSModGateLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 20,
+    "bases": [
+      "nnUNetTrainer_BraTSExclusiveLoss300"
+    ],
+    "class_options": {
+      "mode": "'gate'"
+    }
+  },
+  "nnUNetTrainer_BraTSModGate300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 23,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "mode": "'gate'"
+    }
+  },
+  "nnUNetTrainer_BraTSMoE300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 27,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "mode": "'moe'"
+    }
+  },
+  "nnUNetTrainer_BraTSMoENoPrior300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 31,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "mode": "'moe_no_prior'"
+    }
+  },
+  "nnUNetTrainer_BraTSMoEUniform300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 35,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "mode": "'moe_uniform'"
+    }
+  },
+  "nnUNetTrainer_BraTSMoENoPriorLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 39,
+    "bases": [
+      "nnUNetTrainer_BraTSExclusiveLoss300"
+    ],
+    "class_options": {
+      "mode": "'moe_no_prior'"
+    }
+  },
+  "nnUNetTrainer_BraTSMoEUniformLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 44,
+    "bases": [
+      "nnUNetTrainer_BraTSExclusiveLoss300"
+    ],
+    "class_options": {
+      "mode": "'moe_uniform'"
+    }
+  },
+  "nnUNetTrainer_BraTSFreqSkip300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 49,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "mode": "'frequency'"
+    }
+  },
+  "nnUNetTrainer_BraTSMamba300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 53,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "mode": "'mamba'"
+    }
+  },
+  "nnUNetTrainer_BraTSMoEMamba300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 57,
+    "bases": [
+      "BraTSAuditTrainer300"
+    ],
+    "class_options": {
+      "mode": "'moe_mamba'"
+    }
+  },
+  "nnUNetTrainer_BraTSSemanticMoELoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 65,
+    "bases": [
+      "BraTSSemanticMoETrainer300"
+    ],
+    "class_options": {}
+  },
+  "nnUNetTrainer_BraTSSemanticMoEUniformLoss300": {
+    "registry": "nnunetv2/training/nnUNetTrainer/variants/brats2021_audit/nnUNetTrainer_BraTSAudit200.py",
+    "line": 70,
+    "bases": [
+      "BraTSSemanticMoETrainer300"
+    ],
+    "class_options": {
+      "mode": "'semantic_moe_uniform'",
+      "uniform_fusion": "True"
+    }
+  }
+}
