@@ -6,14 +6,16 @@ file and commit are archived separately. Our supervision/selection are BraTS
 adaptations because the authors did not release their training loop.
 """
 import ast
-from pathlib import Path
 import torch
 from torch import nn
 import numpy as np
 
+from .common import relocate_path
+
 
 def upstream_router(source, cfg):
-    tree = ast.parse(Path(source).read_text())
+    source = relocate_path(source)
+    tree = ast.parse(source.read_text())
     definitions = [x for x in tree.body if isinstance(x, ast.ClassDef) and x.name in ('MLP', 'PairRouter')]
     if {x.name for x in definitions} != {'MLP', 'PairRouter'}:
         raise ValueError('Expected the archived upstream PromptMoE MLP and PairRouter')

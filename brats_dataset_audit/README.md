@@ -14,6 +14,6 @@
 | Agent V2 与独立消融 | [agent_v2](architectures/agent_v2/README.md) |
 | 数据标签、划分、统计协议 | [shared](architectures/shared/README.md) |
 
-历史审计 CSV、JSON、代码备份与带日期 MD 保留原位置，不挪动指纹依据和旧文档相对链接。每个架构文件夹索引其相关材料；最新实施文档集中在对应架构中。
+实验数据、审计结果和运行日志统一存放在 [SAM_unet](/data02/chujingyi/data/SAM_unet)，沿用原来的实验子目录和文件名。SAM 导出与三维残差精修使用 [foundation_autoprompt_20261113](/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113) 作为默认数据根目录。三维窗口沿用 `windows/<split>/<case_id>/mask_<编号>/<数组名>.npy`，例如 `windows/train/BraTS2021_00006/mask_01/image.npy`。
 
 历史研究：[2026-09-29 的 15 篇协作文献与原 V2 计划](agent_collaboration_review_20260929/README.md)。该日的部分评估状态是冻结快照，最新 complete 结果应读取 2026-09-30 的实施交付。

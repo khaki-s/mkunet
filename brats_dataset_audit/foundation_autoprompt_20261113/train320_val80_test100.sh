@@ -2,7 +2,7 @@
 # Run from any working directory. GPU numbers are physical CUDA IDs.
 set -euo pipefail
 
-ROOT=$(cd -- "$(dirname -- "$0")" && pwd)
+ROOT=/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113
 SAM_PY=/data02/chujingyi/.venvs/brats_foundation_prompt/bin/python
 SAM_CLI=/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interactive/foundation_sam_protocol.py
 GPU_DISPATCH="${SAM_CLI%/*}/dispatch_foundation_sam_gpus.py"

@@ -16,7 +16,7 @@ from nnunetv2.utilities.brats2021_audit_v2.interactive.foundation_prompt_v2.comm
     check_file, file_identity, manifest, read_json, read_labels, same_grid, write_json)
 from nnunetv2.utilities.brats2021_audit_v2.interactive.foundation_prompt_v2.sam_protocol import dense  # noqa: E402
 
-ROOT = Path('/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113')
+ROOT = Path('/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113')
 MANIFESTS = ROOT / 'manifests'
 PROB = ROOT / 'sam_protocol/legacy_prob_v21/probabilities'
 WORK = ROOT / 'sam_protocol/addition_gate'

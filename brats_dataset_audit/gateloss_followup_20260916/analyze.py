@@ -7,7 +7,7 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 
-OUT = Path(__file__).parent
+OUT = Path('/data02/chujingyi/data/SAM_unet/gateloss_followup_20260916')
 PREVIOUS = OUT.parent / 'loss200_followup_20260915'
 ROOT = Path('/root/autodl-tmp/data/nnUNet_results/Dataset137_BraTS2021')
 MODELS = {'baseline': 'BraTSAuditBaseline200', 'hard': 'BraTSHard200',

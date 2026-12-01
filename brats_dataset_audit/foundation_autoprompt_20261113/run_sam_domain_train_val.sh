@@ -9,7 +9,7 @@ fi
 BRATS_GPU_A="$1"
 BRATS_GPU_B="$2"
 BRATS_RUN="$3"
-BRATS_ROOT=/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113
+BRATS_ROOT=/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113
 BRATS_PY=/data02/chujingyi/.venvs/brats_foundation_prompt/bin/python
 BRATS_CLI=/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interactive/foundation_sam_domain.py
 if [[ -e "$BRATS_RUN/decoder" ]]; then

@@ -63,7 +63,7 @@ def sliding_window(model, features, prior, patch, step, device, mirror=True):
 def infer_patient(root, split, case_id, packet, model, device, checkpoint, args):
     output = Path(root) / "r3d_scores" / split / f"{case_id}.json"
     binding = {"checkpoint": checkpoint, "window_packet": file_identity(D.packet_path(root, split, case_id)),
-               "step": args.step, "mirror": not args.no_mirror, "gt_used": False}
+               "patch": args.patch, "step": args.step, "mirror": not args.no_mirror, "gt_used": False}
     if output.exists():
         previous = read_json(output)
         if previous["binding"] != binding:
@@ -114,8 +114,8 @@ def run(args):
     with torch.inference_mode():
         for i, case_id in enumerate(ids, 1):
             packet = D.read_packet(D.packet_path(root, args.split, case_id), binding)
-            expected = {(p.code, p.mask["sha256"]) for p in cases[case_id]}
-            actual = {(e["code"], e["baseline"]["sha256"]) for e in packet["pairs"]}
+            expected = {(p.code, p.mask["sha256"], p.probability["sha256"]) for p in cases[case_id]}
+            actual = {(e["code"], e["baseline"]["sha256"], e["probability"]["sha256"]) for e in packet["pairs"]}
             if expected != actual:
                 raise ValueError(f"{case_id}: window cache uses different combinations or baseline")
             infer_patient(root, args.split, case_id, packet, model, device, checkpoint, args)

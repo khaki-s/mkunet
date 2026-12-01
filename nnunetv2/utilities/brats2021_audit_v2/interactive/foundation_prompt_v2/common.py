@@ -3,16 +3,26 @@ from pathlib import Path
 import numpy as np
 import nibabel as nib
 
-from ..evaluation_manifest import (read_json, write_json, check_file, file_identity,
-                                    object_digest, MODALITIES, model_identity)
+from ..evaluation_manifest import (read_json, write_json, check_file, file_identity, object_digest,
+                                    MODALITIES, model_identity, AUDIT_ROOT, LEGACY_AUDIT_ROOT,
+                                    AUDIT_OUTPUT_ROOT, relocate_path)
 from ..evaluation import read_labels, same_grid
 from ..interaction_metrics import region_metrics, REGIONS
+
+FOUNDATION_OUTPUT_ROOT = AUDIT_OUTPUT_ROOT / 'foundation_autoprompt_20261113'
+PREFERRED_MODALITIES = ((3, 2, 1, 0), (1, 0, 2, 3), (1, 0, 2, 3))
+
+
+def relocate_identity(identity, audit_root=AUDIT_ROOT):
+    """Resolve an audit file's current location while retaining its recorded digest."""
+    return {**identity, 'path': str(relocate_path(identity['path'], audit_root))}
 
 
 def manifest(path, *, deployment=False, allowed=None):
     value = read_json(path)
     if value.get('schema') not in ('autoprompt_cases_v1', 'foundation_cases_v2'):
         raise ValueError('Expected a prepared, hash-bound case manifest')
+    value['splits_file'] = relocate_identity(value['splits_file'])
     check_file(value['splits_file'])
     fold = read_json(value['splits_file']['path'])[value['fold']]
     train, val = set(fold['train']), set(fold['val'])
@@ -21,6 +31,7 @@ def manifest(path, *, deployment=False, allowed=None):
         raise ValueError('Empty, overlapping, or duplicate patient split')
     split = value['split']
     if split == 'test':
+        value['test_whitelist'] = relocate_identity(value['test_whitelist'])
         check_file(value['test_whitelist'])
         expected = {r['case_id'] for r in read_json(value['test_whitelist']['path'])['cases']}
         if expected & (train | val):
@@ -41,6 +52,7 @@ def manifest(path, *, deployment=False, allowed=None):
 
 
 def import_manifest(source, output):
+    source = relocate_path(source)
     value = manifest(source)
     destination = Path(output)
     clean = destination.with_name(destination.stem + '.deployment.json')
@@ -55,16 +67,20 @@ def import_manifest(source, output):
 
 def load_case(row, *, with_gt=False):
     # No directory scanning or labelsTr/labelsTs fallback in this function.
-    for identity in [row['prediction'], *row['modalities'].values()]:
-        check_file(identity)
-    reference = nib.load(row['prediction']['path'])
+    prediction = relocate_identity(row['prediction'])
+    check_file(prediction)
+    reference = nib.load(prediction['path'])
     current = read_labels(reference)
-    images = []
-    for name in MODALITIES:
-        image = nib.load(row['modalities'][name]['path'])
+    availability = row.get('availability', (1, 1, 1, 1))
+    images = np.zeros((4, *current.shape), dtype=np.float32)
+    for index, name in enumerate(MODALITIES):
+        if not availability[index]:
+            continue
+        identity = row['modalities'][name]
+        check_file(identity)
+        image = nib.load(identity['path'])
         same_grid(image, reference)
-        images.append(image.get_fdata(dtype=np.float32))
-    images = np.stack(images)
+        images[index] = image.get_fdata(dtype=np.float32)
     if not np.isfinite(images).all():
         raise ValueError('Non-finite MRI')
     if with_gt:
@@ -115,7 +131,7 @@ def runtime_contract(config):
     return {'config': config, 'sam3': file_identity(config['sam3']['checkpoint']),
             'sam3_source': source_hashes,
             'nninteractive': model_identity(config['correction_protocol']['model_folder']),
-            'router_source': file_identity(config['router_source']),
+            'router_source': file_identity(relocate_path(config['router_source'])),
             'implementation': source_identity()}
 
 

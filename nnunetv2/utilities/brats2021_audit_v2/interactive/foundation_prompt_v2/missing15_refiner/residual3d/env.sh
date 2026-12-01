@@ -2,7 +2,8 @@
 # Shared environment for every residual3d v2 script. Source it; do not execute it.
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd "$here/../../../../../../.." && pwd)
-export BRATS_PROJECT=${BRATS_PROJECT:-/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113}
+export BRATS_PROJECT=${BRATS_PROJECT:-/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113}
+export BRATS_SOURCE_PROJECT="$repo/brats_dataset_audit/foundation_autoprompt_20261113"
 export R3D_OUTPUT=${R3D_OUTPUT:-$BRATS_PROJECT/sam_protocol/refiner/residual3d_v2}
 python_bin=${BRATS_PYTHON:-/database2/chujingyi_env/nninteractive/bin/python}
 deps_dir="$(cd "$(dirname "$python_bin")/.." && pwd)/sam3_refiner_deps"

@@ -8,7 +8,7 @@ import numpy as np
 from scipy.ndimage import binary_erosion
 
 ROOT = Path('/root/autodl-tmp/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_200epochs__nnUNetPlans__3d_fullres/fold_0/validation')
-OUT = Path('/root/brats_dataset_audit')
+OUT = Path('/data02/chujingyi/data/SAM_unet')
 CHANNELS = [('WT', lambda y: y > 0), ('TC', lambda y: (y == 2) | (y == 3)), ('ET', lambda y: y == 3)]
 
 

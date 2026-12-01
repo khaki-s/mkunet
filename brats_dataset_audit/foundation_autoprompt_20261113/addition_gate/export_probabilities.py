@@ -15,7 +15,7 @@ sys.path.insert(0, '/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interact
 import predict_prompt_expert as ppe  # noqa: E402
 from nnunetv2.utilities.brats2021_audit_v2.interactive.foundation_prompt_v2.common import manifest  # noqa: E402
 
-ROOT = Path('/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/manifests')
+ROOT = Path('/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113/manifests')
 MANIFESTS = {'train': (ROOT / 'train320.json', False),
              'validation': (ROOT / 'val80.deployment.json', True),
              'test': (ROOT / 'test100.deployment.json', True)}

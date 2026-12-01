@@ -8,7 +8,7 @@ are applied together with the v1 adjacent-legal transitions:
     s      = alpha * m_h + (1 - alpha) * q_h,  m_h in {q_h (P), r_h (R), rs0_h, rs_h}
     delete L = h+1 and s < t  -> h          (form delete / recal)
     add    L = h   and s >= t -> h+1        (form add / recal)
-    joint  ET deleted and TC score < 0.5 -> ET becomes ED directly (ET rule only)
+    joint  ET deleted and TC score < 0.5 -> ET becomes ED when TC also edits
     a voxel that is both added and deleted keeps its label; nothing outside the ROI moves.
 """
 from __future__ import annotations
@@ -150,13 +150,15 @@ class Window:
                 down[h] = (labels == h + 1) & (s < rule.delete)
             if rule.add is not None:
                 up[h] = (labels == h) & (s >= rule.add)
-            if rule.joint:
+            if rule.joint and 1 in policy.heads:
                 to_edema = down[2] & (self.score(1, rule.arm, rule.alpha) < 0.5)
         for label in range(4):
             add = up[label] if label < 3 else np.zeros(labels.size, bool)
             delete = down[label - 1] if label else np.zeros(labels.size, bool)
-            result[add & ~delete] = label + 1
-            result[delete & ~add] = label - 1
+            if label < 3:
+                result[add & ~delete] = label + 1
+            if label:
+                result[delete & ~add] = label - 1
         result[to_edema] = 1
         return result
 

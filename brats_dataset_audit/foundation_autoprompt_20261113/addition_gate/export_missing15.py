@@ -8,11 +8,12 @@ Mask code bits: 1=T1, 2=T1ce, 4=T2, 8=FLAIR.
 """
 import argparse
 import fcntl
+import os
 import sys
 from pathlib import Path
 from time import monotonic
 
-sys.path.insert(0, '/data02/chujingyi/nnUNet')
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 import nibabel as nib  # noqa: E402
 import torch
 
@@ -20,9 +21,9 @@ from nnunetv2.inference.export_prediction import export_prediction_from_logits
 from nnunetv2.utilities.brats2021_audit.missing_modality import MASK_CODES, MODALITIES, mask_codes
 from nnunetv2.utilities.brats2021_audit.missing_predictor import load_predictor, preprocess_available_case
 from nnunetv2.utilities.brats2021_audit_v2.interactive.foundation_prompt_v2.common import (
-    file_identity, manifest, read_json, read_labels, write_json)
+    FOUNDATION_OUTPUT_ROOT, file_identity, manifest, read_json, read_labels, write_json)
 
-ROOT = Path('/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113')
+ROOT = FOUNDATION_OUTPUT_ROOT
 MANIFESTS = {'train': ('train320.json', False), 'validation': ('val80.deployment.json', True),
              'test': ('test100.deployment.json', True)}
 MODEL = Path('/data02/chujingyi/data/nnUNet_results/Dataset137_BraTS2021/'
@@ -36,9 +37,9 @@ def subset_row(row, code):
             'availability': [int((code >> i) & 1) for i in range(4)], 'mask_code': int(code)}
 
 
-def split_rows(split):
+def split_rows(split, project=ROOT):
     name, deployment = MANIFESTS[split]
-    value = manifest(ROOT / 'manifests' / name, deployment=deployment, allowed=(split,))
+    value = manifest(project / 'manifests' / name, deployment=deployment, allowed=(split,))
     return value['cases']
 
 
@@ -51,12 +52,12 @@ def assigned_codes(index, per_case):
 
 
 def run(args):
-    cases = split_rows(args.split)
+    cases = split_rows(args.split, args.project)
     jobs = [(code, row) for code in args.masks for i, row in enumerate(cases)
             if code in assigned_codes(i, args.per_case)]
     jobs = jobs[args.shard_index::args.num_shards]
     jobs = (jobs[::-1] if args.reverse else jobs)[:args.limit]
-    out_root = Path(args.output) / args.split
+    out_root = (args.output or args.project / 'sam_protocol/legacy_prob_missing15') / args.split
     source = {n: file_identity(MODEL / n) for n in ('plans.json', 'dataset.json', 'fold_0/' + args.checkpoint)}
     predictor, started, done = None, monotonic(), 0
     for code, row in jobs:
@@ -98,9 +99,10 @@ def run(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--split', required=True, choices=tuple(MANIFESTS))
+    ap.add_argument('--project', type=Path, default=ROOT)
     ap.add_argument('--masks', type=int, nargs='+', default=list(MASK_CODES))
     ap.add_argument('--checkpoint', default='checkpoint_best.pth')
-    ap.add_argument('--output', default=str(ROOT / 'sam_protocol/legacy_prob_missing15'))
+    ap.add_argument('--output', type=Path)
     ap.add_argument('--shard-index', type=int, default=0)
     ap.add_argument('--num-shards', type=int, default=1)
     ap.add_argument('--limit', type=int)
@@ -111,6 +113,8 @@ def main():
     if any(c not in MASK_CODES for c in a.masks):
         ap.error('mask codes must be in 1..15')
     torch.set_num_threads(4)
+    if os.environ.get('R3D_DISABLE_CUDNN') == '1':
+        torch.backends.cudnn.enabled = False
     run(a)
 
 

@@ -29,14 +29,14 @@ Default: check -> verify completed best-val80 mask15 -> prepare/recheck manifest
                   Five paired rounds are not an equal-information budget to five points.
 
 The completed initial masks are ALWAYS reused from:
- /data02/chujingyi/brats_dataset_audit/interactive_val80_protocol_20261105/legacy_best_val80_mask15
+ /data02/chujingyi/data/SAM_unet/interactive_val80_protocol_20261105/legacy_best_val80_mask15
 There is no automatic export or wait operation. Incomplete/invalid provenance stops.
 --skip-initial-prediction and --wait-initial-prediction were removed and now fail explicitly.
 
 Environment overrides:
  BRATS_GPU=3
- BRATS_OUTPUT_ROOT=<this script's directory>       # new results/prepared manifest only
- BRATS_PROTOCOL=<this script's directory>/protocol.json
+ BRATS_OUTPUT_ROOT=/data02/chujingyi/data/SAM_unet/interactive_val80_protocol_20261105       # new results/prepared manifest only
+ BRATS_PROTOCOL=/data02/chujingyi/data/SAM_unet/interactive_val80_protocol_20261105/protocol.json
  BRATS_RUN_TAG=                                  # e.g. local_v2_pointbox for a fresh candidate run
  BRATS_NNI_PYTHON=/database2/chujingyi_env/nninteractive/bin/python
 
@@ -49,20 +49,20 @@ HELP
   esac
 done
 
-BRATS_SCRIPT_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-BRATS_OUTPUT_ROOT=${BRATS_OUTPUT_ROOT:-$BRATS_SCRIPT_ROOT}
+BRATS_DATA_ROOT=/data02/chujingyi/data/SAM_unet/interactive_val80_protocol_20261105
+BRATS_OUTPUT_ROOT=${BRATS_OUTPUT_ROOT:-$BRATS_DATA_ROOT}
 BRATS_OUTPUT_ROOT=$(/usr/bin/python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).expanduser().resolve())' "$BRATS_OUTPUT_ROOT")
-BRATS_PROTOCOL=${BRATS_PROTOCOL:-$BRATS_SCRIPT_ROOT/protocol.json}
+BRATS_PROTOCOL=${BRATS_PROTOCOL:-$BRATS_DATA_ROOT/protocol.json}
 BRATS_RUN_TAG=${BRATS_RUN_TAG:-}
 BRATS_GPU=${BRATS_GPU:-3}
 BRATS_NNI_PYTHON=${BRATS_NNI_PYTHON:-/database2/chujingyi_env/nninteractive/bin/python}
 BRATS_REPO=/data02/chujingyi/nnUNet
 BRATS_EVALUATOR=$BRATS_REPO/scripts/brats2021_audit_v2/interactive/evaluate_regions.py
-BRATS_SOURCE=/data02/chujingyi/brats_dataset_audit/interactive_et_experiment_20261021/manifests
+BRATS_SOURCE=/data02/chujingyi/data/SAM_unet/interactive_et_experiment_20261021/manifests
 BRATS_RAW=/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021
 BRATS_SPLITS=/data02/chujingyi/data/nnUNet_preprocessed/Dataset137_BraTS2021/splits_final.json
 BRATS_MODEL=/data02/chujingyi/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_BraTSAgentGeneralistLegacyV2Loss300__nnUNetPlans__3d_fullres
-BRATS_INITIAL=/data02/chujingyi/brats_dataset_audit/interactive_val80_protocol_20261105/legacy_best_val80_mask15
+BRATS_INITIAL=/data02/chujingyi/data/SAM_unet/interactive_val80_protocol_20261105/legacy_best_val80_mask15
 BRATS_PREPARED=$BRATS_OUTPUT_ROOT/manifests/val80.json
 BRATS_LOG_ROOT=$BRATS_OUTPUT_ROOT/logs
 BRATS_RUN_ROOT=$BRATS_OUTPUT_ROOT/runs
@@ -199,6 +199,7 @@ else
 fi
 BRATS_PREPARED_CODE=$(cat <<'PY'
 import json, pathlib, sys
+from nnunetv2.utilities.brats2021_audit_v2.interactive.evaluation_manifest import relocate_path
 prepared_path, initial = map(pathlib.Path, sys.argv[1:])
 prepared = json.loads(prepared_path.read_text())
 contract = json.loads((initial / 'manifest.json').read_text())['contract']
@@ -208,19 +209,20 @@ if prepared.get('split') != 'validation' or prepared.get('fold') != 0:
 rows = prepared.get('cases', [])
 if len(rows) != 80 or {row['case_id'] for row in rows} != expected:
     raise SystemExit('Prepared manifest does not contain the fixed 80 validation IDs.')
-if pathlib.Path(prepared['prediction_provenance']['path']).resolve() != (initial / 'manifest.json').resolve():
+if relocate_path(prepared['prediction_provenance']['path']).resolve() != (initial / 'manifest.json').resolve():
     raise SystemExit('Prepared manifest belongs to another initial prediction source. Use a fresh output root; do not overwrite old runs.')
 origin = prepared['initialization']
 if not origin.get('verified') or origin.get('checkpoint_sha256') != contract['provenance']['checkpoint_sha256']:
     raise SystemExit('Prepared manifest has stale or unverified initial checkpoint identity.')
 for row in rows:
     expected_file = initial / 'predictions' / 'mask_15' / (row['case_id'] + '.nii.gz')
-    if pathlib.Path(row['prediction']['path']).resolve() != expected_file.resolve():
+    if relocate_path(row['prediction']['path']).resolve() != expected_file.resolve():
         raise SystemExit('Prepared case points to a different initial mask: ' + row['case_id'])
 print('Prepared manifest is bound to the completed best-val80 initial masks; runtime will recheck file hashes.')
 PY
 )
-run_stage 04_verify_prepared /usr/bin/python3 -c "$BRATS_PREPARED_CODE" "$BRATS_PREPARED" "$BRATS_INITIAL"
+run_stage 04_verify_prepared env PYTHONPATH="$BRATS_REPO" PYTHONNOUSERSITE=1 \
+  "$BRATS_NNI_PYTHON" -B -c "$BRATS_PREPARED_CODE" "$BRATS_PREPARED" "$BRATS_INITIAL"
 
 run_stage 05_pilot2_points "${BRATS_NNI[@]}" run --manifest "$BRATS_PREPARED" --protocol "$BRATS_PROTOCOL" \
   --kind point --limit 2 --device cuda:0 --resume --save-predictions budgets --output "$BRATS_RUN_ROOT/pilot2_points"

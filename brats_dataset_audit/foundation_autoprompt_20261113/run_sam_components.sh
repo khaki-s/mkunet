@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-root=$(cd -- "$(dirname -- "$0")" && pwd)
+root=/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113
 run_name=${1:?Usage: bash run_sam_components.sh RUN_NAME GPU_IDS [shared|independent-directions]}
 [[ "$run_name" =~ ^[a-zA-Z0-9_-]+$ ]]
 IFS=, read -ra gpus <<< "${2:?Specify comma-separated physical GPU IDs}"

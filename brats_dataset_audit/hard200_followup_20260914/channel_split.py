@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-OUT = Path('/root/brats_dataset_audit/hard200_followup_20260914')
+OUT = Path('/data02/chujingyi/data/SAM_unet/hard200_followup_20260914')
 
 for split, path in (('validation 80', 'validation_cases.json'),
                     ('predictions 100', 'predictions_cases.json')):

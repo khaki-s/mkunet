@@ -3,7 +3,7 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 root=Path('/root/autodl-tmp/data/BraTS2021_Training_Data-500')
-out=Path('/root/brats_dataset_audit')
+out=Path('/data02/chujingyi/data/SAM_unet')
 rows=[]; bad=[]
 for c in sorted(root.iterdir()):
     if not c.is_dir(): continue

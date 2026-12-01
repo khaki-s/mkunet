@@ -4,21 +4,37 @@ SAM only speaks where R3D is most ambiguous. For each (case, combination, region
 the ambiguity a(z) = sum r_h(1-r_h) + sum |r_h - q_h| over the ROI picks the top-K
 axial planes. A frozen SAM3 image encoder (Q/V LoRA on the decoder) gives a slice
 logit; a 25-channel 2D adapter turns it, together with R3D and baseline context,
-into a residual delta on logit(r_h). RS0 shares the adapter but zeroes the SAM
-logit channel and loads no LoRA, so RS-minus-RS0 is the SAM evidence increment.
+into a residual delta on logit(r_h). RS0 uses an independent adapter with the
+same architecture and a zero SAM channel. Only RS updates the SAM decoder.
 """
 from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+import fcntl
+from pathlib import Path
 
 import numpy as np
 import torch
 from torch import nn
 from torch.nn import functional as F
 
-from ..dataset import channel as region_channel
+from ...common import check_file, file_identity, object_digest, read_json, relocate_path, same_grid, write_json
+from ...sam_domain_data import modality_ranges, read_features, save_features, slice_rgb
+from ...sam_domain_model import (FrozenSamDomainEncoder, SAM_CHECKPOINT, SAM_SOURCE,
+                                 build_domain_decoder, sam_supervised_loss)
+from ..cache_features import encoder_contract
+from ..dataset import MODALITIES, catalog, channel as region_channel, load_mask, load_probability, split_manifest
+from ..prompts import slice_prompt
 from . import data3d as D
+from .infer3d import sliding_window
+from .model3d import atomic_save, restore as restore_r3d
+from .prepare3d import read_mri
 
 REGIONS = ("WT", "TC", "ET")
 ADAPTER_CHANNELS = 25
+SCHEMA = "brats_missing15_sam_arm_v2"
+V1_FEATURES = Path("sam_protocol/refiner/sam3_qv_priority_v1")
 
 
 class DilatedResidualBlock(nn.Module):
@@ -76,7 +92,7 @@ def select_planes(region, prior_region, roi, k, min_gap=2):
 
 
 def logit(values, eps=1e-4):
-    v = np.clip(values, eps, 1 - eps)
+    v = np.clip(np.asarray(values, np.float32), eps, 1 - eps)
     return np.log(v / (1 - v)).astype(np.float32)
 
 
@@ -111,22 +127,6 @@ def assemble_context(sam_logit, head, z, region_full, prior_full, prob_full,
     return np.concatenate(channels, axis=0).astype(np.float32)
 
 
-# --- native canvases from a cached window --------------------------------
-
-from pathlib import Path  # noqa: E402
-
-import nibabel as nib  # noqa: E402
-
-from ...common import check_file, file_identity, read_json, same_grid, write_json  # noqa: E402
-from ..dataset import MODALITIES, load_mask, load_probability  # noqa: E402
-from ...sam_domain_data import FEATURE_KEYS, read_features, save_features, slice_rgb  # noqa: E402
-from ...sam_domain_model import FrozenSamDomainEncoder, SAM_CHECKPOINT, SAM_SOURCE, source_identity  # noqa: E402
-from .model3d import restore as restore_r3d  # noqa: E402
-from .infer3d import sliding_window  # noqa: E402
-
-SCHEMA = "brats_missing15_sam_arm_v2"
-
-
 def native_region(box, region_window, native_prior):
     """Scatter the window R3D region volume onto a native prior canvas (outside the window = prior)."""
     full_region = native_prior.copy()
@@ -135,37 +135,17 @@ def native_region(box, region_window, native_prior):
     return full_region
 
 
-def native_arrays(pair):
-    """Native baseline probability, nested region prior, labels, and z-scored MRI for a pair."""
-    labels, reference = load_mask(pair.mask)
-    probability = load_probability(pair, labels.shape)              # (3, X, Y, Z)
-    prior_region = D.nested_projection_region(probability)          # (3, X, Y, Z) q_WT/q_TC/q_ET
-    volume = np.zeros((4, *labels.shape), np.float32)
-    for i, name in enumerate(MODALITIES):
-        if D.availability(pair.code)[i]:
-            identity = pair.modalities[name]
-            check_file(identity)
-            image = nib.load(identity["path"])
-            same_grid(reference, image)
-            volume[i] = image.get_fdata(dtype=np.float32)
-    mri = D.zscore_mri(volume, D.availability(pair.code))
-    return probability, prior_region, labels, mri, reference
-
-
-from ...sam_domain_model import build_domain_decoder, sam_supervised_loss  # noqa: E402
-from ..prompts import slice_prompt  # noqa: E402
-
-
 class SAMArm(nn.Module):
     """SAM3 Q/V LoRA decoder plus two independent adapters: RS (with SAM) and RS0 (control)."""
 
-    def __init__(self, source, checkpoint, lora_rank=8, device="cpu"):
+    def __init__(self, source, checkpoint, lora_rank=8, device="cpu", *, configuration=None):
         super().__init__()
         self.decoder = build_domain_decoder(source=source, checkpoint=checkpoint,
-                                             mode="qv_lora", lora_rank=lora_rank, device=device)
+                                             mode="qv_lora", lora_rank=lora_rank, device=device,
+                                             configuration=configuration)
         self.adapter_rs = Adapter2D().to(device)
         self.adapter_rs0 = Adapter2D().to(device)
-        self.source = str(source)
+        self.source = self.decoder.source
 
     @property
     def mask_input_size(self):
@@ -189,32 +169,23 @@ def build_prompt(region_head_plane, decoder):
     return prompts
 
 
-def context_tensor(context, device):
-    return torch.from_numpy(context[None]).to(device, dtype=torch.float32)
-
-
-def arm_scores(model, features, prompt, native_size, head, z, region_full, prior_full,
-               prob_full, base_full, mri_full, availability, device):
-    """Return (rs_plane, rs0_plane) region probabilities for head ``head`` on plane ``z``."""
-    sam_logit_plane = model.sam_logit(features, prompt, native_size).detach().cpu().numpy()
-    r_head = region_full[head, :, :, z]
+def plane_logits(model, features, prepared, head, z, device):
+    region = prepared["full_region"]
+    r_head = region[head, :, :, z]
+    prompt = build_prompt(r_head, model.decoder)
+    zero = np.zeros_like(r_head)
+    context = assemble_context(zero, head, z, region, prepared["prior_region"],
+                               prepared["probability"], prepared["labels"], prepared["mri"],
+                               prepared["availability"], enable_sam=False)
+    rs0_context = torch.from_numpy(context[None]).to(device)
     base_logit = torch.from_numpy(logit(r_head)).to(device)
-    rs0_context = context_tensor(assemble_context(
-        np.zeros_like(sam_logit_plane), head, z, region_full, prior_full, prob_full,
-        base_full, mri_full, availability, enable_sam=False), device)
-    rs_context = context_tensor(assemble_context(
-        sam_logit_plane, head, z, region_full, prior_full, prob_full,
-        base_full, mri_full, availability, enable_sam=True), device)
-    rs = torch.sigmoid(base_logit + model.adapter_rs(rs_context)[0, 0])
-    rs0 = torch.sigmoid(base_logit + model.adapter_rs0(rs0_context)[0, 0])
-    return rs.detach().cpu().numpy(), rs0.detach().cpu().numpy()
-
-
-# --- shared preparation ---------------------------------------------------
-
-import argparse  # noqa: E402
-
-from ..dataset import catalog, heads_for, split_manifest  # noqa: E402
+    with torch.autocast("cuda", enabled=device.type == "cuda", dtype=torch.float16):
+        sam_logit_plane = model.sam_logit(features, prompt, r_head.shape)
+        # Keep the SAM logit in the graph for RS. RS0 has no path to the decoder.
+        rs_context = torch.cat((sam_logit_plane[None, None], rs0_context[:, 1:]), dim=1)
+        rs = base_logit + model.adapter_rs(rs_context)[0, 0]
+        rs0 = base_logit + model.adapter_rs0(rs0_context)[0, 0]
+    return rs.float(), rs0.float(), sam_logit_plane.float()
 
 
 def region_volume(entry, r3d_model, device, patch, step, mirror):
@@ -228,45 +199,35 @@ def region_volume(entry, r3d_model, device, patch, step, mirror):
         return sliding_window(r3d_model, features, prior, patch, step, device, mirror=mirror)
 
 
-def prepare_pair(pair, entry, r3d_model, store, device, k, patch, step, mirror):
+def prepare_pair(pair, entry, region_win, store, k):
     """Native arrays, selected planes, and cached SAM features for one (case, combination)."""
-    probability, prior_region, labels, mri, reference = native_arrays(pair)
-    region_win = region_volume(entry, r3d_model, device, patch, step, mirror)
+    labels, reference = load_mask(pair.mask)
+    probability = load_probability(pair, labels.shape)
+    prior_region = D.nested_projection_region(probability)
+    availability = D.availability(pair.code)
+    volume = read_mri(pair.modalities, availability, reference)
+    mri = D.zscore_mri(volume, availability)
     box = entry["box"]
     full_region = native_region(box, region_win, prior_region)
     roi_full = D.region_of_interest(labels, probability[0])
-    heads = heads_for(pair.code, "all")
-    samples = []
-    modality_cache = {}
-    for head in heads:
-        roi_win = roi_full[tuple(slice(a, b) for a, b in box)]
-        planes = select_planes(region_win, D.nested_projection_region(prob_window(entry)),
-                               roi_win, k)
-        offset = box[2][0]
-        for zw in planes:
-            z = zw + offset
-            modality = region_channel(head, pair.code)
-            if modality not in modality_cache:
-                identity = pair.modalities[MODALITIES[modality]]
-                modality_cache[modality] = (identity, *modality_volume(identity, reference))
-            identity, volume, ranges = modality_cache[modality]
-            feature = store.get(pair.case_id, modality, z, identity, volume, ranges)
-            samples.append({"head": head, "z": z, "modality": modality, "feature": feature})
+    roi_win = roi_full[tuple(slice(a, b) for a, b in box)]
+    planes = select_planes(region_win.astype(np.float32),
+                           D.nested_projection_region(D.load_window(entry, "prob")), roi_win, k)
+    ranges = modality_ranges(volume)
+    offset = box[2][0]
+    samples = [(head, zw + offset, region_channel(head, pair.code))
+               for zw in planes for head in range(len(REGIONS))]
+    features = {(modality, z): store.get(pair.case_id, modality, z, pair.modalities[MODALITIES[modality]],
+                                       volume[modality], ranges[modality])
+                for modality, z in sorted({(modality, z) for _, z, modality in samples})}
     return {"probability": probability, "prior_region": prior_region, "labels": labels,
             "mri": mri, "full_region": full_region, "roi_full": roi_full,
-            "availability": D.availability(pair.code), "box": box, "region_window": region_win,
-            "samples": samples}
+            "availability": availability, "reference": reference, "region_window": region_win,
+            "samples": samples, "features": features}
 
 
-def prob_window(entry):
-    return np.asarray(D.load_window(entry, "prob"), np.float32)
-
-
-def plane_loss(s_logit, decoder_logit, target_plane, roi_plane, base_region_plane, source, device):
-    """Weighted BCE + SoftDice on the adapter score, plus the official SAM supervision on the decoder."""
-    target = torch.as_tensor(target_plane, device=device, dtype=torch.float32)
-    roi = torch.as_tensor(roi_plane, device=device, dtype=torch.bool)
-    base = torch.as_tensor(base_region_plane, device=device, dtype=torch.bool)
+def plane_loss(s_logit, target, roi, base):
+    """ROI-weighted BCE and spatial SoftDice for either adapter."""
     error = roi & (target.bool() != base)
     weight = torch.zeros_like(target)
     weight[roi] = 1.0
@@ -276,168 +237,285 @@ def plane_loss(s_logit, decoder_logit, target_plane, roi_plane, base_region_plan
     prob = torch.sigmoid(s_logit)
     inter = (prob * target * roi).sum()
     dice = 1.0 - (2 * inter + 1e-5) / ((prob * roi).sum() + (target * roi).sum() + 1e-5)
-    sam, _ = sam_supervised_loss(decoder_logit[None, None], target[None, None], source=source)
-    return bce + 0.5 * dice + 0.2 * sam
+    return bce + 0.5 * dice
+
+
+def sampled_features(prepared):
+    """Decode each archived (modality, plane) once across the region heads."""
+    previous_z = None
+    current = {}
+    for head, z, modality in prepared["samples"]:
+        if z != previous_z:
+            current.clear()
+            previous_z = z
+        if modality not in current:
+            current[modality] = read_features(prepared["features"][modality, z], verify=False)
+        yield head, z, current[modality]
+
+
+def stage_device(args):
+    device = torch.device("cpu" if args.cpu else args.device)
+    if device.type == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA unavailable")
+        if device.index is None:
+            device = torch.device("cuda", torch.cuda.current_device())
+        torch.cuda.set_device(device)
+        free, total = torch.cuda.mem_get_info(device)
+        print(f"{device}: {torch.cuda.get_device_name(device)}, "
+              f"free {free / 2**30:.2f}/{total / 2**30:.2f} GiB", flush=True)
+        torch.cuda.reset_peak_memory_stats(device)
+    return device
+
+
+def resources(device):
+    gpu = device.type == "cuda"
+    return {"device": str(device),
+            "peak_allocated_gib": torch.cuda.max_memory_allocated(device) / 2**30 if gpu else 0.,
+            "peak_reserved_gib": torch.cuda.max_memory_reserved(device) / 2**30 if gpu else 0.}
+
+
+@contextmanager
+def exclusive(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
+def packet_entries(packet, pairs):
+    entries = {entry["code"]: entry for entry in packet["pairs"]}
+    for pair in pairs:
+        entry = entries.get(pair.code)
+        if entry is None or entry["baseline"] != pair.mask or entry["probability"] != pair.probability:
+            raise ValueError(f"{pair.case_id}: window cache disagrees with mask {pair.code:02d} export")
+    return entries
 
 
 def train(args):
-    device = torch.device("cpu" if args.cpu else args.device)
-    if device.type == "cuda" and not torch.cuda.is_available():
-        raise RuntimeError("CUDA unavailable")
     root = args.output.resolve()
+    with exclusive(root / "sam_training" / "train.lock"):
+        run_training(args, root)
+
+
+def run_training(args, root):
+    device = stage_device(args)
     completed = read_json(root / "training3d" / "completed.json")
-    r3d_model, _ = restore_r3d(completed["checkpoint"], device)
-    store = FeatureStore(root, args.source, args.checkpoint, args.device if not args.cpu else "cpu",
-                         reuse=None if args.no_v1_reuse else args.v1_features)
-    model = SAMArm(args.source, args.checkpoint, args.lora_rank, device)
     prepare = read_json(root / "prepare.json")
-    binding = D.packet_binding("train", prepare["prepare_sha256"])
-    cases = catalog(args.project, "train", per_case=args.per_case, limit_cases=args.limit_cases)
+    window_binding = D.packet_binding("train", prepare["prepare_sha256"])
+    codes = tuple(args.codes or range(1, 16))
+    cases = catalog(args.project, "train", per_case=args.per_case, codes=codes, limit_cases=args.limit_cases)
+    if next(iter(cases.values()))[0].baseline_model != completed["baseline_model"]:
+        raise ValueError("SAM arm training and R3D use different baseline checkpoints")
     truth = {r["case_id"]: r["gt"] for r in split_manifest(args.project, "train", truth=True)}
-    lora = [p for p in model.decoder.parameters() if p.requires_grad]
-    params = [{"params": lora, "lr": args.lora_lr},
+    encoder = encoder_contract(args.source or SAM_SOURCE, args.checkpoint or SAM_CHECKPOINT)
+    rng = np.random.default_rng(args.seed)
+    schedule = [str(case_id) for _ in range(args.epochs) for case_id in rng.permutation(sorted(cases))]
+    binding = {"schema": SCHEMA, "implementation": file_identity(Path(__file__))["sha256"],
+               "r3d_checkpoint": completed["checkpoint"], "encoder": encoder, "window": window_binding,
+               "cases": {case_id: file_identity(D.packet_path(root, "train", case_id)) for case_id in cases},
+               "truth": {case_id: truth[case_id] for case_id in cases}, "codes": list(codes),
+               "epochs": args.epochs, "k": args.k, "patch": args.patch, "step": args.step,
+               "mirror": not args.no_mirror, "seed": args.seed, "cuda_amp": device.type == "cuda",
+               "lora_rank": args.lora_rank, "lora_lr": args.lora_lr, "adapter_lr": args.adapter_lr}
+    output = root / "sam_training"
+    done = output / "completed.json"
+    if done.exists():
+        previous = read_json(done)
+        if previous.get("binding") != binding:
+            raise ValueError(f"{done}: SAM arm was trained with another configuration")
+        check_file(previous["checkpoint"])
+        print(f"SAM arm already completed: {previous['steps']} plane-steps", flush=True)
+        return
+
+    torch.manual_seed(args.seed)
+    r3d_model, _ = restore_r3d(completed["checkpoint"], device)
+    store = FeatureStore(root, "train", encoder, device, reuse=feature_reuse(args))
+    last = output / "checkpoint_last.pth"
+    state = torch.load(last, map_location="cpu", weights_only=True) if last.exists() else None
+    if state is not None and state.get("binding") != binding:
+        raise ValueError(f"{last}: SAM arm checkpoint uses another configuration")
+    model = make_arm(encoder, args.lora_rank, device, state)
+    decoder_params = [p for p in model.decoder.parameters() if p.requires_grad]
+    params = [{"params": decoder_params, "lr": args.lora_lr},
               {"params": list(model.adapter_rs.parameters()) + list(model.adapter_rs0.parameters()),
                "lr": args.adapter_lr}]
     optimizer = torch.optim.AdamW(params, weight_decay=1e-4)
-    output = root / "sam_training"
-    output.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(args.seed)
+    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
+    cursor = step = 0
+    if state is not None:
+        optimizer.load_state_dict(state["optimizer"])
+        scaler.load_state_dict(state["scaler"])
+        cursor, step = state["cursor"], state["steps"]
+        del state
     model.train()
-    step = 0
-    ids = sorted(cases)
-    for epoch in range(args.epochs):
-        for case_id in rng.permutation(ids):
-            packet = D.read_packet(D.packet_path(root, "train", case_id), binding)
-            by_code = {e["code"]: e for e in packet["pairs"]}
-            for pair in cases[case_id]:
-                entry = by_code[pair.code]
-                prepared = prepare_pair(pair, entry, r3d_model, store, device,
-                                        args.k, args.patch, args.step, not args.no_mirror)
-                check_file(truth[case_id])
-                gt = np.asanyarray(nib.load(truth[case_id]["path"]).dataobj).astype(np.int64)
-                step = train_pair(model, optimizer, prepared, gt, device, step, args)
-    atomic = output / "sam_arm.pth"
-    temporary = atomic.with_suffix(".tmp")
-    torch.save({"schema": SCHEMA, "configuration": model.configuration(),
-                "state_dict": {k: v.cpu() for k, v in model.state_dict().items()},
-                "lora_rank": args.lora_rank}, temporary)
-    temporary.replace(atomic)
-    write_json(output / "completed.json", {"checkpoint": file_identity(atomic),
-               "r3d_checkpoint": completed["checkpoint"], "k": args.k, "steps": step})
-    print(f"SAM arm trained {step} plane-steps; features {store.counts}; {atomic}", flush=True)
+    for index, case_id in enumerate(schedule[cursor:], cursor + 1):
+        packet = D.read_packet(D.packet_path(root, "train", case_id), window_binding)
+        entries = packet_entries(packet, cases[case_id])
+        gt, gt_ref = load_mask(truth[case_id])
+        for pair in cases[case_id]:
+            entry = entries[pair.code]
+            region = region_volume(entry, r3d_model, device, args.patch, args.step, not args.no_mirror)
+            prepared = prepare_pair(pair, entry, region, store, args.k)
+            same_grid(prepared["reference"], gt_ref)
+            step = train_pair(model, optimizer, scaler, prepared, gt, device, step, args.log_every)
+            del prepared
+        atomic_save({**arm_state(model, binding), "cursor": index, "steps": step,
+                     "optimizer": optimizer.state_dict(), "scaler": scaler.state_dict()}, last)
+        print(f"SAM train {index}/{len(schedule)} {case_id}: {step} plane-steps; {store.counts}", flush=True)
+    if not step:
+        raise ValueError("No trainable SAM planes were selected")
+    target = output / "sam_arm.pth"
+    atomic_save(arm_state(model, binding), target)
+    peak = resources(device)
+    write_json(done, {"checkpoint": file_identity(target), "r3d_checkpoint": completed["checkpoint"],
+                      "binding": binding, "k": args.k, "steps": step, "resources": peak})
+    print(f"SAM arm trained {step} plane-steps; features {store.counts}; {peak}; {target}", flush=True)
 
 
-def train_pair(model, optimizer, prepared, gt, device, step, args):
-    region, prior, prob = prepared["full_region"], prepared["prior_region"], prepared["probability"]
-    base, mri, roi = prepared["labels"], prepared["mri"], prepared["roi_full"]
-    avail = prepared["availability"]
-    for sample in prepared["samples"]:
-        head, z = sample["head"], sample["z"]
-        features = read_features(sample["feature"], verify=False)
-        r_head = region[head, :, :, z]
-        prompt = build_prompt(r_head, model.decoder)
-        sam_logit_plane = model.sam_logit(features, prompt, r_head.shape)
-        base_logit = torch.from_numpy(logit(r_head)).to(device)
-        rs_context = context_tensor(assemble_context(
-            sam_logit_plane.detach().cpu().numpy(), head, z, region, prior, prob, base, mri,
-            avail, enable_sam=True), device)
-        rs0_context = context_tensor(assemble_context(
-            np.zeros_like(r_head, np.float32), head, z, region, prior, prob, base, mri,
-            avail, enable_sam=False), device)
-        s_rs = base_logit + model.adapter_rs(rs_context)[0, 0]
-        s_rs0 = base_logit + model.adapter_rs0(rs0_context)[0, 0]
-        target_plane = (gt[:, :, z] > head).astype(np.float32)
-        base_region_plane = base[:, :, z] > head
-        roi_plane = roi[:, :, z]
-        loss = (plane_loss(s_rs, sam_logit_plane, target_plane, roi_plane,
-                           base_region_plane, model.source, device)
-                + plane_loss(s_rs0, sam_logit_plane.detach(), target_plane, roi_plane,
-                             base_region_plane, model.source, device))
+def arm_state(model, binding):
+    return {"schema": SCHEMA, "configuration": model.configuration(), "binding": binding,
+            "state_dict": {key: value.cpu() for key, value in model.state_dict().items()}}
+
+
+def train_pair(model, optimizer, scaler, prepared, gt, device, step, log_every):
+    base, roi = prepared["labels"], prepared["roi_full"]
+    for head, z, features in sampled_features(prepared):
         optimizer.zero_grad(set_to_none=True)
-        loss.backward()
+        s_rs, s_rs0, sam_logit = plane_logits(model, features, prepared, head, z, device)
+        target = torch.as_tensor(gt[:, :, z] > head, device=device, dtype=torch.float32)
+        base_region = torch.as_tensor(base[:, :, z] > head, device=device)
+        roi_plane = torch.as_tensor(roi[:, :, z], device=device)
+        sam, _ = sam_supervised_loss(sam_logit[None, None], target[None, None], source=model.source)
+        loss = plane_loss(s_rs, target, roi_plane, base_region) + 0.2 * sam
+        loss = loss + plane_loss(s_rs0, target, roi_plane, base_region)
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"SAM arm loss is not finite at plane-step {step + 1}")
+        scaler.scale(loss).backward()
+        scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
-        optimizer.step()
+        scaler.step(optimizer)
+        scaler.update()
         step += 1
-        if step % args.log_every == 0:
-            print(f"sam step {step} loss={float(loss):.4f}", flush=True)
+        if step % log_every == 0:
+            print(f"sam step {step} loss={loss.item():.4f}", flush=True)
     return step
 
 
-def restore_arm(identity, device):
-    check_file(identity)
-    state = torch.load(identity["path"], map_location="cpu", weights_only=True)
-    if state["schema"] != SCHEMA:
-        raise ValueError("SAM arm checkpoint schema mismatch")
+def make_arm(encoder, lora_rank, device, state=None):
+    source = encoder["sam_source"]
+    if state is None:
+        return SAMArm(source, encoder["sam_checkpoint"]["path"], lora_rank, device)
     config = state["configuration"]
-    model = SAMArm(config["source"], SAM_CHECKPOINT, state["lora_rank"], device)
+    if (state["schema"] != SCHEMA or config["source"] != source
+            or config["decoder"]["mode"] != "qv_lora" or config["decoder"]["lora_rank"] != lora_rank):
+        raise ValueError("SAM arm checkpoint configuration mismatch")
+    model = SAMArm(source, None, lora_rank, device, configuration=config["decoder"])
     model.load_state_dict(state["state_dict"], strict=True)
-    model.eval().requires_grad_(False)
     return model
 
 
 def score(args):
-    device = torch.device("cpu" if args.cpu else args.device)
+    device = stage_device(args)
     root = args.output.resolve()
     sam_completed = read_json(root / "sam_training" / "completed.json")
-    model = restore_arm(sam_completed["checkpoint"], device)
-    r3d_model, _ = restore_r3d(read_json(root / "training3d" / "completed.json")["checkpoint"], device)
-    store = FeatureStore(root, args.source, args.checkpoint, args.device if not args.cpu else "cpu",
-                         reuse=None if args.no_v1_reuse else args.v1_features)
+    r3d_completed = read_json(root / "training3d" / "completed.json")
+    sam_checkpoint = sam_completed["checkpoint"]
+    r3d_checkpoint = r3d_completed["checkpoint"]
+    training = sam_completed["binding"]
+    if sam_completed["r3d_checkpoint"] != r3d_checkpoint:
+        raise ValueError("SAM arm trained against a different R3D checkpoint")
+    trained_encoder = training["encoder"]
+    encoder = encoder_contract(args.source or trained_encoder["sam_source"],
+                               args.checkpoint or trained_encoder["sam_checkpoint"]["path"])
+    if encoder != trained_encoder:
+        raise ValueError("SAM encoder provenance differs from SAM arm training")
+    check_file(sam_checkpoint)
+    store = FeatureStore(root, args.split, encoder, device, reuse=feature_reuse(args))
     prepare = read_json(root / "prepare.json")
-    binding = D.packet_binding(args.split, prepare["prepare_sha256"])
-    codes = tuple(args.codes) if args.codes else tuple(range(1, 16))
+    window_binding = D.packet_binding(args.split, prepare["prepare_sha256"])
+    geometry = {"patch": args.patch, "step": args.step, "mirror": not args.no_mirror, "gt_used": False}
+    if any(training[key] != geometry[key] for key in ("patch", "step", "mirror")):
+        raise ValueError("SAM scoring requires the R3D window settings used for training the arm")
+    codes = tuple(args.codes or range(1, 16))
     cases = catalog(args.project, args.split, codes=codes, limit_cases=args.limit_cases)
+    if next(iter(cases.values()))[0].baseline_model != r3d_completed["baseline_model"]:
+        raise ValueError("SAM scoring and R3D training use different baseline checkpoints")
+    method = {"sam_checkpoint": sam_checkpoint, "r3d_checkpoint": r3d_checkpoint, "k": args.k,
+              "implementation": file_identity(Path(__file__))["sha256"], **geometry}
+    model = None
     ids = sorted(cases)[args.shard::args.shards]
     for index, case_id in enumerate(ids, 1):
-        packet = D.read_packet(D.packet_path(root, args.split, case_id), binding)
-        by_code = {e["code"]: e for e in packet["pairs"]}
+        packet_path = D.packet_path(root, args.split, case_id)
+        packet = D.read_packet(packet_path, window_binding)
+        entries = packet_entries(packet, cases[case_id])
+        r3d_path = root / "r3d_scores" / args.split / f"{case_id}.json"
+        r3d_receipt = read_json(r3d_path)
+        expected = {"checkpoint": r3d_checkpoint, "window_packet": file_identity(packet_path), **geometry}
+        if any(r3d_receipt["binding"].get(key) != value for key, value in expected.items()):
+            raise ValueError(f"{r3d_path}: R3D scores belong to a different method")
+        r3d_entries = packet_entries(r3d_receipt, cases[case_id])
         output = root / "sam_scores" / args.split / f"{case_id}.json"
-        receipt_binding = {"sam_checkpoint": sam_completed["checkpoint"],
-                           "r3d_checkpoint": read_json(root / "training3d" / "completed.json")["checkpoint"],
-                           "k": args.k, "gt_used": False}
-        if output.exists():
-            if read_json(output)["binding"] != receipt_binding:
-                raise ValueError(f"{output}: SAM scores belong to a different method")
-            continue
-        pairs = []
-        for pair in cases[case_id]:
-            entry = by_code[pair.code]
-            prepared = prepare_pair(pair, entry, r3d_model, store, device,
-                                    args.k, args.patch, args.step, not args.no_mirror)
-            rs, rs0, covered = score_pair(model, prepared, entry, device)
-            path = output.parent / case_id / f"mask_{pair.code:02d}.npz"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            temporary = path.with_suffix(".npz.tmp")
-            with temporary.open("wb") as handle:
-                np.savez(handle, rs=rs.astype(np.float16), rs0=rs0.astype(np.float16),
-                         covered=covered.astype(np.uint8))
-            temporary.replace(path)
-            pairs.append({"code": pair.code, "baseline": pair.mask, "box": entry["box"],
-                          "scores": file_identity(path)})
-        write_json(output, {"binding": receipt_binding, "pairs": pairs})
+        binding = {**method, "r3d_scores": file_identity(r3d_path),
+                   "codes": sorted(pair.code for pair in cases[case_id])}
+        with exclusive(output.with_suffix(".lock")):
+            if output.exists():
+                previous = read_json(output)
+                if previous["binding"] != binding or sorted(e["code"] for e in previous["pairs"]) != binding["codes"]:
+                    raise ValueError(f"{output}: SAM scores belong to a different method")
+                for entry in previous["pairs"]:
+                    check_file(entry["scores"])
+                continue
+            if model is None:
+                state = torch.load(relocate_path(sam_checkpoint["path"]), map_location="cpu", weights_only=True)
+                if state["binding"] != training:
+                    raise ValueError("SAM completion receipt and checkpoint disagree")
+                model = make_arm(encoder, training["lora_rank"], device, state).eval().requires_grad_(False)
+                del state
+            pairs = [score_output(pair, entries[pair.code], r3d_entries[pair.code],
+                                  model, store, args.k, device, output)
+                     for pair in cases[case_id]]
+            write_json(output, {"binding": binding, "pairs": pairs})
         print(f"{args.split} sam score {index}/{len(ids)} {case_id} features {store.counts}", flush=True)
+    print(f"{args.split} SAM score shard {args.shard}: {resources(device)}", flush=True)
+
+
+def score_output(pair, entry, r3d, model, store, k, device, output):
+    if entry["box"] != r3d["box"] or entry["shape"] != r3d["shape"]:
+        raise ValueError(f"{pair.case_id}: R3D score and window geometry differ")
+    check_file(r3d["scores"])
+    with np.load(relocate_path(r3d["scores"]["path"]), allow_pickle=False) as archive:
+        region = archive["region"]
+    if region.shape != (3, *entry["shape"]) or not np.isfinite(region).all():
+        raise ValueError(f"{pair.case_id}: invalid cached R3D scores")
+    prepared = prepare_pair(pair, entry, region, store, k)
+    rs, rs0, covered = score_pair(model, prepared, entry, device)
+    path = output.parent / pair.case_id / f"mask_{pair.code:02d}.npz"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".npz.tmp")
+    try:
+        with temporary.open("wb") as handle:
+            np.savez(handle, rs=rs, rs0=rs0, covered=covered)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return {"code": pair.code, "baseline": pair.mask, "probability": pair.probability,
+            "box": entry["box"], "scores": file_identity(path)}
 
 
 def score_pair(model, prepared, entry, device):
     region_win = prepared["region_window"]
     rs, rs0 = region_win.copy(), region_win.copy()
     covered = np.zeros_like(region_win, np.uint8)
-    region, prior, prob = prepared["full_region"], prepared["prior_region"], prepared["probability"]
-    base, mri, avail = prepared["labels"], prepared["mri"], prepared["availability"]
-    offset = entry["box"][2][0]
+    box = entry["box"]
+    offset = box[2][0]
+    sel = (slice(*box[0]), slice(*box[1]))
     with torch.inference_mode():
-        for sample in prepared["samples"]:
-            head, z = sample["head"], sample["z"]
-            features = read_features(sample["feature"], verify=False)
-            r_head = region[head, :, :, z]
-            prompt = build_prompt(r_head, model.decoder)
-            rs_plane, rs0_plane = arm_scores(model, features, prompt, r_head.shape, head, z,
-                                             region, prior, prob, base, mri, avail, device)
-            box = entry["box"]
-            sel = (slice(box[0][0], box[0][1]), slice(box[1][0], box[1][1]))
+        for head, z, features in sampled_features(prepared):
+            rs_logit, rs0_logit, _ = plane_logits(model, features, prepared, head, z, device)
             zw = z - offset
-            rs[head, :, :, zw] = rs_plane[sel]
-            rs0[head, :, :, zw] = rs0_plane[sel]
+            rs[head, :, :, zw] = rs_logit[sel].sigmoid().cpu().numpy()
+            rs0[head, :, :, zw] = rs0_logit[sel].sigmoid().cpu().numpy()
             covered[head, :, :, zw] = 1
     return rs, rs0, covered
 
@@ -449,14 +527,14 @@ def main():
     p.add_argument("--output", type=Path, default=D.DEFAULT_OUTPUT)
     p.add_argument("--split", choices=("validation", "test"), default="validation")
     p.add_argument("--codes", type=int, nargs="+", default=[])
-    p.add_argument("--source", default=SAM_SOURCE)
-    p.add_argument("--checkpoint", default=SAM_CHECKPOINT)
+    p.add_argument("--source", help="SAM3 checkout; score defaults to the trained encoder")
+    p.add_argument("--checkpoint", help="Base SAM3 weights; score defaults to the trained encoder")
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--lora-rank", type=int, default=8)
     p.add_argument("--lora-lr", type=float, default=1e-4)
     p.add_argument("--adapter-lr", type=float, default=3e-4)
     p.add_argument("--epochs", type=int, default=1)
-    p.add_argument("--k", type=int, default=6)
+    p.add_argument("--k", type=int, help="Number of axial planes per combination (train: 6, score: 10)")
     p.add_argument("--patch", type=int, default=128)
     p.add_argument("--step", type=int, default=64)
     p.add_argument("--per-case", type=int, default=6)
@@ -465,21 +543,22 @@ def main():
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--log-every", type=int, default=50)
-    p.add_argument("--v1-features", type=Path, default=V1_FEATURES)
+    p.add_argument("--v1-features", type=Path, help="V1 cache root, defaults to the cache under --project")
     p.add_argument("--no-v1-reuse", action="store_true")
     p.add_argument("--no-mirror", action="store_true")
     p.add_argument("--cpu", action="store_true")
     args = p.parse_args()
-    if args.stage == "score" and args.k == 6:
-        args.k = 10
+    if args.k is None:
+        args.k = 6 if args.stage == "train" else 10
+    if (args.k < 1 or args.patch < 32 or args.patch % 16 or not 1 <= args.step <= args.patch
+            or args.epochs < 1 or args.lora_rank < 1 or args.log_every < 1):
+        p.error("Invalid slice budget, patch geometry, epochs, LoRA rank, or log interval")
+    if not 0 <= args.shard < args.shards or (args.stage == "train" and args.shards != 1):
+        p.error("SAM training uses one process; score may use valid patient shards")
     if args.stage == "train":
         train(args)
     else:
         score(args)
-
-
-if __name__ == "__main__":
-    main()
 
 
 def feature_cache_path(output, case_id, modality, z, sha):
@@ -488,7 +567,8 @@ def feature_cache_path(output, case_id, modality, z, sha):
             Path(output) / "sam_features" / case_id / f"{name}.json")
 
 
-V1_FEATURES = D.PROJECT / "sam_protocol" / "refiner" / "sam3_qv_priority_v1"
+def feature_reuse(args):
+    return None if args.no_v1_reuse else args.v1_features or args.project / V1_FEATURES
 
 
 class FeatureStore:
@@ -498,19 +578,18 @@ class FeatureStore:
     then a lazy encode. Only the remainder not found in v1 is ever encoded.
     """
 
-    def __init__(self, output, source, checkpoint, device, reuse=V1_FEATURES):
-        self.output, self.source, self.checkpoint, self.device = output, source, checkpoint, device
+    def __init__(self, output, split, encoder, device, reuse=None):
+        self.output, self.split, self.device = output, split, device
+        self.source, self.checkpoint = encoder["sam_source"], encoder["sam_checkpoint"]["path"]
+        self.encoder_sha = object_digest(encoder)
         self.encoder = None
         self.counts = {"v2": 0, "v1": 0, "encoded": 0}
         self.reuse = None
         if reuse:
             contract = Path(reuse) / "encoder.json"
             if contract.exists():
-                value = read_json(contract)
-                if (value["sam_checkpoint"]["path"] == str(Path(checkpoint).resolve())
-                        and value["sam_source"] == str(Path(source).resolve())
-                        and value["sources"] == source_identity(source)):
-                    self.reuse = Path(reuse) / "features"
+                if read_json(contract) == encoder:
+                    self.reuse = Path(reuse) / "features" / split
                 else:
                     print(f"v1 feature cache {reuse} uses another encoder; not reused", flush=True)
 
@@ -518,41 +597,48 @@ class FeatureStore:
         if self.reuse is None:
             return None
         name = f"m{modality}_z{z:03d}_{identity['sha256'][:16]}.json"
-        for split in ("train", "validation", "test"):
-            receipt = self.reuse / split / case_id / name
-            if receipt.exists():
-                value = read_json(receipt)
-                if value["input"] == identity:
-                    check_file(value["file"])
-                    return value["file"]
-        return None
+        receipt = self.reuse / case_id / name
+        if not receipt.exists():
+            return None
+        value = read_json(receipt)
+        if value["input"]["sha256"] != identity["sha256"]:
+            raise ValueError(f"{receipt}: input MRI hash differs")
+        return self.checked_feature(value["file"], receipt.with_suffix(".npz"))
+
+    @staticmethod
+    def checked_feature(identity, path):
+        # Receipts can outlive a directory move. Check the sibling under the
+        # selected cache and preserve the original expected content hash.
+        if Path(identity["path"]).name != path.name:
+            raise ValueError(f"{path}: cache receipt refers to another feature")
+        local = {**identity, "path": str(path.resolve())}
+        check_file(local)
+        return local
 
     def get(self, case_id, modality, z, identity, volume, ranges):
         npz, receipt = feature_cache_path(self.output, case_id, modality, z, identity["sha256"])
         if receipt.exists():
             value = read_json(receipt)
-            check_file(value["file"])
+            if value.get("encoder_sha256") != self.encoder_sha or value["input"]["sha256"] != identity["sha256"]:
+                raise ValueError(f"{receipt}: feature cache encoder or input differs")
+            local = self.checked_feature(value["file"], npz)
             self.counts["v2"] += 1
-            return value["file"]
+            return local
         reused = self._v1(case_id, modality, z, identity)
         if reused is not None:
             self.counts["v1"] += 1
             return reused
         if self.encoder is None:
-            self.encoder = FrozenSamDomainEncoder(self.source, self.checkpoint, self.device)
+            if self.device.type != "cuda":
+                raise RuntimeError("A CUDA device is required to encode uncached SAM3 features")
+            self.encoder = FrozenSamDomainEncoder(self.source, self.checkpoint, str(self.device))
         features = self.encoder.encode(slice_rgb(volume[None], 0, z, [ranges]))
         npz.parent.mkdir(parents=True, exist_ok=True)
         file = save_features(npz, features)
-        write_json(receipt, {"input": identity, "file": file})
+        write_json(receipt, {"encoder_sha256": self.encoder_sha, "input": identity, "file": file})
         self.counts["encoded"] += 1
         return file
 
 
-def modality_volume(identity, reference):
-    check_file(identity)
-    image = nib.load(identity["path"])
-    same_grid(reference, image)
-    volume = image.get_fdata(dtype=np.float32)
-    nonzero = volume[volume != 0]
-    lo, hi = np.percentile(nonzero, (1, 99)) if nonzero.size else (0.0, 1.0)
-    return volume, (float(lo), max(float(hi - lo), 1e-6))
+if __name__ == "__main__":
+    main()

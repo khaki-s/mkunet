@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT=$(cd -- "$(dirname -- "$0")" && pwd)
+ROOT=/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113
 REPO=/data02/chujingyi/nnUNet
 SAM_PY=/data02/chujingyi/.venvs/brats_foundation_prompt/bin/python
 CLI="$REPO/scripts/brats2021_audit_v2/interactive/foundation_fixed_sdf.py"

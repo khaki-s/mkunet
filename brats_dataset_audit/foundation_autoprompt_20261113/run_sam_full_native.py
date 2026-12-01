@@ -10,9 +10,8 @@ import subprocess
 import sys
 import time
 
-from run_atlas192 import gpu_state,require_free,write_json,digest
+from run_atlas192 import ROOT,gpu_state,require_free,write_json,digest
 
-ROOT=Path(__file__).resolve().parent
 SCRIPTS=Path('/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interactive')
 
 

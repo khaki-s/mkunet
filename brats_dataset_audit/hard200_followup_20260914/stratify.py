@@ -42,4 +42,4 @@ def report(name, cases):
 
 for name, path in (('validation 80', 'validation_cases.json'),
                    ('predictions 100', 'predictions_cases.json')):
-    report(name, load(f'/root/brats_dataset_audit/hard200_followup_20260914/{path}'))
+    report(name, load(f'/data02/chujingyi/data/SAM_unet/hard200_followup_20260914/{path}'))

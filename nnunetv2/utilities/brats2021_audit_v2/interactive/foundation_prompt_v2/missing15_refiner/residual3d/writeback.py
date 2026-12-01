@@ -12,20 +12,24 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import csv
 from pathlib import Path
+from statistics import fmean
 
 import nibabel as nib
 import numpy as np
 
-from ...common import check_file, file_identity, read_json, same_grid, write_json
+from ...common import check_file, file_identity, read_json, relocate_path, same_grid, write_json
 from ..dataset import HEADS, catalog, load_mask, split_manifest
 from . import data3d as D
 from .policy3d import Window
-from .select3d import bootstrap, crop, load_arms, load_frozen, score_path, sam_score_path, write_csv
+from .select3d import (MASK_GAIN_PP, bootstrap, bound_window_entries, crop, load_arms, load_edit_roi,
+                       load_frozen, read_scores, sam_score_path, score_path, write_csv)
 
 OFFICIAL = Path("/data02/chujingyi/data/nnUNet_results/Dataset137_BraTS2021/"
                 "nnUNetTrainer_BraTSAgentGeneralistLegacyV2Loss300__nnUNetPlans__3d_fullres/"
                 "fold_0/test100_15_modalities")
 LABELS = (*HEADS, "ED", "NCR")
+MASK_CODES = tuple(range(1, 16))
+SCORE_FILES = ("test100_summary.csv", "test100_per_case.csv", "test100_per_mask.csv")
 
 
 def verified_official(official, rows, model):
@@ -34,7 +38,7 @@ def verified_official(official, rows, model):
     checkpoint = model["fold_0/checkpoint_best.pth"]
     provenance = contract["provenance"]
     if (matrix["status"] != "complete" or contract["protocol"] != "available_files"
-            or set(contract["case_ids"]) != set(rows) or set(contract["mask_codes"]) != set(range(1, 16))
+            or set(contract["case_ids"]) != set(rows) or set(contract["mask_codes"]) != set(MASK_CODES)
             or not contract["mirroring"] or contract["empty_both_dice"] is not None
             or provenance["checkpoint_sha256"] != checkpoint["sha256"]):
         raise ValueError("Official nnU-Net test matrix is not paired to this deployment")
@@ -43,6 +47,10 @@ def verified_official(official, rows, model):
 
 def prediction_path(root, patient):
     return root / "test_predictions" / "receipts" / f"{patient}.json"
+
+
+def mask_path(root, code, patient):
+    return root / f"mask_{code:02d}" / f"{patient}.nii.gz"
 
 
 def save_prediction(path, labels, reference):
@@ -55,63 +63,72 @@ def save_prediction(path, labels, reference):
     return file_identity(path)
 
 
-def refined_volume(official_baseline, exported_baseline, entry, sam_entry, policy):
+def refined_volume(official_baseline, exported_baseline, entry, sam_entry, policy, roi):
     """Compose edits on B_exp inside the window, write onto B_off keeping official labels where they differ."""
     box = entry["box"]
     base = crop(exported_baseline, box)
     prior, arms = load_arms(entry, sam_entry)
-    roi = D.region_of_interest(base, prior[0])
-    window = Window.build(base, roi, prior, arms)
-    edited = window.apply(policy)
+    window = Window.from_window(base, roi, prior, arms)
+    edited = window.scatter(base, roi, window.apply(policy))
     final = official_baseline.copy()
     off_window = crop(official_baseline, box)
-    change = (edited != base) & (off_window == base)
-    region_view = tuple(slice(a, b) for a, b in box)
-    patch = final[region_view]
-    patch[change] = edited[change]
-    final[region_view] = patch
+    change = roi & (edited != base) & (off_window == base)
+    crop(final, box)[change] = edited[change]
     for head in set(range(3)) - set(policy.heads):
-        if np.any((official_baseline > head) != (final > head)):
+        if np.any((off_window[change] > head) != (edited[change] > head)):
             raise AssertionError("An inactive region was edited")
-    return final, int(np.count_nonzero(official_baseline != final))
+    return final, int(np.count_nonzero(change))
 
 
 def predict_patient(task):
-    root, official, patient, frozen, active, use_sam, official_binding = task
+    root, official, patient, frozen, active, policy_identity, official_binding = task
     path = prediction_path(root, patient)
-    binding = {"policy": file_identity(root / "frozen3d.json"), "official": official_binding, "gt_used": False}
+    binding = {"policy": policy_identity, "official": official_binding, "gt_used": False}
     if path.exists():
         previous = read_json(path)
-        if previous["binding"] != binding or set(previous["pairs"]) != {str(c) for c in range(1, 16)}:
+        if previous["binding"] != binding or set(previous["pairs"]) != {str(c) for c in MASK_CODES}:
             raise ValueError("Found incompatible test prediction")
         for row in previous["pairs"].values():
             check_file(row["baseline"])
             if row["result"] != row["baseline"]:
                 check_file(row["result"])
         return patient
-    r3d = sam = {}
+    r3d = sam = windows = {}
     if active:
-        r3d = {e["code"]: e for e in read_json(score_path(root, "test", patient))["pairs"]}
-        if use_sam:
-            sam = {e["code"]: e for e in read_json(sam_score_path(root, "test", patient))["pairs"]}
+        geometry = {key: frozen[key] for key in ("patch", "step", "mirror")}
+        r3d_path = score_path(root, "test", patient)
+        r3d_binding, r3d = read_scores(r3d_path, {
+            **geometry, "checkpoint": frozen["checkpoint"], "gt_used": False,
+        }, set(active), allow_extra=True)
+        windows = bound_window_entries(root, "test", patient, r3d_binding["window_packet"])
+        sam_codes = {code for code in active if frozen["policies"][code].arms & {"RS", "RS0"}}
+        if sam_codes:
+            _, sam = read_scores(sam_score_path(root, "test", patient), {
+                **geometry, "k": frozen["sam_k"], "sam_checkpoint": frozen["sam_checkpoint"],
+                "r3d_checkpoint": frozen["checkpoint"], "r3d_scores": file_identity(r3d_path), "gt_used": False,
+            }, sam_codes, allow_extra=True)
     pairs = {}
     for code, policy in sorted(frozen["policies"].items()):
-        official_path = official / "predictions" / f"mask_{code:02d}" / f"{patient}.nii.gz"
+        official_path = mask_path(official / "predictions", code, patient)
         baseline_identity = file_identity(official_path)
         result_identity = baseline_identity
         changes = 0
         if policy.rules:
             entry = r3d[code]
             input_pair = active[code]
-            if entry["baseline"] != input_pair.mask or input_pair.baseline_model != frozen["baseline_model"]:
-                raise ValueError("Test score and frozen baseline differ")
+            if (entry["baseline"] != input_pair.mask or entry["probability"] != input_pair.probability
+                    or input_pair.baseline_model != frozen["baseline_model"]):
+                raise ValueError(f"{patient} mask {code}: test score and frozen baseline differ")
+            sam_entry = sam.get(code)
+            if sam_entry and any(sam_entry[key] != entry[key] for key in ("baseline", "probability", "box")):
+                raise ValueError(f"{patient} mask {code}: SAM source or window differs")
             official_baseline, reference = load_mask(baseline_identity)
             exported_baseline, exported_reference = load_mask(input_pair.mask)
             same_grid(reference, exported_reference)
-            final, changes = refined_volume(official_baseline, exported_baseline, entry,
-                                             sam.get(code) if use_sam else None, policy)
+            roi = load_edit_roi(windows[code], entry)
+            final, changes = refined_volume(official_baseline, exported_baseline, entry, sam_entry, policy, roi)
             if changes:
-                target = root / "test_predictions" / f"mask_{code:02d}" / f"{patient}.nii.gz"
+                target = mask_path(root / "test_predictions", code, patient)
                 result_identity = save_prediction(target, final, reference)
         pairs[str(code)] = {"baseline": baseline_identity, "result": result_identity, "changed_voxels": changes}
     write_json(path, {"binding": binding, "pairs": pairs})
@@ -126,10 +143,13 @@ def predict(args, frozen):
     official_binding = verified_official(args.official, rows, frozen["baseline_model"])
     codes = tuple(c for c, policy in frozen["policies"].items() if policy.rules)
     active_catalog = catalog(args.project, "test", codes=codes) if codes else {}
+    policy_identity = file_identity(root / "frozen3d.json")
     jobs = []
     for cid in sorted(rows):
         active = {p.code: p for p in active_catalog.get(cid, [])}
-        jobs.append((root, args.official, cid, frozen, active, frozen["use_sam"], official_binding))
+        if set(active) != set(codes):
+            raise ValueError(f"{cid}: test exports do not cover all active combinations")
+        jobs.append((root, args.official, cid, frozen, active, policy_identity, official_binding))
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for i, cid in enumerate(pool.map(predict_patient, jobs, chunksize=1), 1):
             if i % 10 == 0:
@@ -146,16 +166,18 @@ def dice(prediction, reference):
 
 
 def score_patient(task):
-    root, patient, truth_identity, frozen, policy_identity, official_binding = task
-    truth, ref = load_mask(truth_identity)
+    root, official, patient, truth_identity, frozen, policy_identity, official_binding = task
     receipt = read_json(prediction_path(root, patient))
     if (receipt["binding"] != {"policy": policy_identity, "official": official_binding, "gt_used": False}
-            or set(receipt["pairs"]) != {str(c) for c in range(1, 16)}):
+            or set(receipt["pairs"]) != {str(c) for c in MASK_CODES}):
         raise ValueError(f"{patient}: missing or incompatible deployment receipt")
+    truth, ref = load_mask(truth_identity)
     truth_regions = [bin_region(truth, i) for i in range(5)]
     rows = []
     for code, files in receipt["pairs"].items():
         code = int(code)
+        if relocate_path(files["baseline"]["path"]) != mask_path(official / "predictions", code, patient).resolve():
+            raise ValueError(f"{patient} mask {code}: receipt does not reference the official baseline mask")
         base, base_ref = load_mask(files["baseline"])
         same_grid(base_ref, ref)
         if files["result"] == files["baseline"]:
@@ -185,33 +207,66 @@ def official_metrics(official):
     with (official / "per_case_metrics.csv").open(newline="") as file:
         for row in csv.DictReader(file):
             value = row["dice"]
-            result[row["case_id"], int(row["mask_code"]), row["region"]] = float(value) * 100.0 if value else None
+            key = (row["case_id"], int(row["mask_code"]), row["region"])
+            if key in result:
+                raise ValueError(f"Duplicate official score for {key}")
+            dice_fraction = float(value) if value else None
+            if dice_fraction is not None and not 0.0 <= dice_fraction <= 1.0:
+                raise ValueError(f"Invalid official Dice for {key}")
+            result[key] = dice_fraction * 100.0 if dice_fraction is not None else None
     return result
+
+
+def mask_acceptance(results, patients):
+    gains = {(r["case_id"], r["mask_code"], r["region"]): r["gain_pp"] for r in results}
+    rows = []
+    for code in MASK_CODES:
+        regional_gains = [[gains[patient, code, region] for region in HEADS] for patient in patients]
+        case_gains = [fmean(row) for row in regional_gains]
+        stats = bootstrap(case_gains)
+        del stats["pass"]
+        mean_gain = fmean(case_gains)
+        rows.append({"mask_code": code, **stats, "mean_gain_pp": mean_gain, **{
+            f"{region.lower()}_mean_gain_pp": fmean(column)
+            for region, column in zip(HEADS, zip(*regional_gains))
+        }, "passes_target": mean_gain >= MASK_GAIN_PP})
+    passed = sum(row["passes_target"] for row in rows)
+    return {"target_mean_gain_pp": MASK_GAIN_PP, "passed_count": passed,
+            "all_passed": passed == len(MASK_CODES), "per_mask": rows}
 
 
 def score(args, frozen):
     root = args.output
     complete = root / "test100_summary.json"
+    deployment = {r["case_id"]: r for r in split_manifest(args.project, "test")}
+    official_binding = verified_official(args.official, deployment, frozen["baseline_model"])
+    metrics_identity = file_identity(args.official / "per_case_metrics.csv")
+    policy_identity = file_identity(root / "frozen3d.json")
     if complete.exists():
         previous = read_json(complete)
-        if previous["frozen_policy"] != file_identity(root / "frozen3d.json"):
-            raise ValueError("Existing test metrics belong to a different frozen policy")
-        for name in ("test100_summary.csv", "test100_per_case.csv"):
-            check_file(previous["artifacts"][name])
-        return
-    deployment = {r["case_id"]: r for r in split_manifest(args.project, "test")}
+        if previous["frozen_policy"] != policy_identity or previous["official_baseline"] != official_binding:
+            raise ValueError("Existing test metrics belong to a different frozen policy or baseline")
+        if "mask_acceptance" in previous:
+            if previous["official_metrics"] != metrics_identity:
+                raise ValueError("Existing test metrics refer to different official baseline records")
+            for name in SCORE_FILES:
+                check_file(previous["artifacts"][name])
+            return previous["mask_acceptance"]
     truths = {r["case_id"]: r["gt"] for r in split_manifest(args.project, "test", truth=True)}
     if len(truths) != 100 or set(deployment) != set(truths):
         raise ValueError("Test score requires the complete 100-case whitelist")
-    official_binding = verified_official(args.official, deployment, frozen["baseline_model"])
-    policy_identity = file_identity(root / "frozen3d.json")
-    jobs = [(root, cid, truths[cid], frozen, policy_identity, official_binding) for cid in sorted(truths)]
+    patients = sorted(truths)
+    if missing := [cid for cid in patients if not prediction_path(root, cid).is_file()]:
+        raise ValueError(f"Test score requires 100 completed prediction receipts; {len(missing)} missing")
+    jobs = [(root, args.official, cid, truths[cid], frozen, policy_identity, official_binding) for cid in patients]
     results = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for scores in pool.map(score_patient, jobs, chunksize=1):
             results.extend(scores)
     recorded = official_metrics(args.official)
-    if len(results) != 7500 or len(recorded) != len(results):
+    expected = {(patient, code, region) for patient in patients for code in MASK_CODES for region in LABELS}
+    measured = {(r["case_id"], r["mask_code"], r["region"]) for r in results}
+    if len(results) != len(expected) or measured != expected or recorded.keys() != expected:
         raise ValueError("Incomplete test metric matrix")
     for row in results:
         reference = recorded[row["case_id"], row["mask_code"], row["region"]]
@@ -221,7 +276,7 @@ def score(args, frozen):
             raise ValueError("Recomputed baseline Dice differs from the official paired records")
         row["official_baseline_pct"] = reference
     summary = []
-    for code in range(1, 16):
+    for code in MASK_CODES:
         for region in LABELS:
             group = [r for r in results if r["mask_code"] == code and r["region"] == region]
             stats = bootstrap([r["gain_pp"] for r in group])
@@ -233,23 +288,26 @@ def score(args, frozen):
                             "official_baseline_pct": float(np.mean(verified)) if verified else None,
                             "added_voxels": sum(r["added_voxels"] for r in group),
                             "removed_voxels": sum(r["removed_voxels"] for r in group), **stats})
+    acceptance = mask_acceptance(results, patients)
     write_csv(root / "test100_summary.csv", summary)
     write_csv(root / "test100_per_case.csv", results)
+    write_csv(root / "test100_per_mask.csv", acceptance["per_mask"])
     changes = Counter(row["mask_code"] for row in results if row["region"] in HEADS and
                       (row["added_voxels"] or row["removed_voxels"]))
     enabled_units = [r for r in summary if r["region"] in HEADS and r["enabled"]]
-    main_endpoint = float(np.mean([r["mean_gain_pp"] for r in enabled_units])) if enabled_units else 0.0
+    enabled_gain = fmean(r["mean_gain_pp"] for r in enabled_units) if enabled_units else 0.0
     write_json(complete, {"patients": 100, "combinations": 15, "case_combinations": 1500,
                           "region_rows": len(results), "frozen_policy": policy_identity,
                           "enabled_units": len(enabled_units),
-                          "main_endpoint_mean_gain_pp_enabled_units": main_endpoint,
-                          "all45_mean_gain_pp": float(np.mean([r["mean_gain_pp"] for r in summary
-                                                               if r["region"] in HEADS])),
+                          "enabled_unit_mean_gain_pp": enabled_gain,
+                          "all45_mean_gain_pp": fmean(r["mean_gain_pp"] for r in acceptance["per_mask"]),
+                          "mask_acceptance": acceptance,
                           "official_baseline": official_binding,
+                          "official_metrics": metrics_identity,
                           "number_of_changed_patient_region_units_by_mask": dict(changes),
                           "rows": summary, "artifacts": {name: file_identity(root / name)
-                          for name in ("test100_summary.csv", "test100_per_case.csv")}})
-    print(f"Scored 100x15; enabled-unit mean gain {main_endpoint:+.4f} pp", flush=True)
+                          for name in SCORE_FILES}})
+    return acceptance
 
 
 def main():
@@ -267,7 +325,9 @@ def main():
     elif args.stage == "predict":
         predict(args, frozen)
     else:
-        score(args, frozen)
+        acceptance = score(args, frozen)
+        print(f"Scored 100x15. {acceptance['passed_count']}/15 combinations reached "
+              f"{acceptance['target_mean_gain_pp']:+.2f} pp.", flush=True)
 
 
 if __name__ == "__main__":

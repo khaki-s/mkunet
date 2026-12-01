@@ -6,10 +6,27 @@ import json
 from pathlib import Path
 
 MODALITIES = ('T1', 'T1ce', 'T2', 'FLAIR')
+AUDIT_ROOT = Path(__file__).resolve().parents[4] / 'brats_dataset_audit'
+LEGACY_AUDIT_ROOT = AUDIT_ROOT.parent.parent / 'brats_dataset_audit'
+AUDIT_OUTPUT_ROOT = AUDIT_ROOT.parent.parent / 'data' / 'SAM_unet'
+
+
+def relocate_path(path, audit_root=AUDIT_ROOT):
+    """Resolve audit artifacts and source files recorded under older roots."""
+    path = Path(path)
+    for old_root in (AUDIT_ROOT, LEGACY_AUDIT_ROOT):
+        if (old_root in path.parents or path == old_root) and not path.is_file():
+            relative = path.relative_to(old_root)
+            for root in dict.fromkeys((Path(audit_root), AUDIT_OUTPUT_ROOT, AUDIT_ROOT)):
+                relocated = root / relative
+                if relocated.exists():
+                    return relocated
+            return Path(audit_root) / relative
+    return path
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text())
+    return json.loads(relocate_path(path).read_text())
 
 
 def write_json(path, value):
@@ -22,7 +39,7 @@ def write_json(path, value):
 
 def digest(path):
     sha = hashlib.sha256()
-    with Path(path).open('rb') as handle:
+    with relocate_path(path).open('rb') as handle:
         for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b''):
             sha.update(chunk)
     return sha.hexdigest()
@@ -33,7 +50,7 @@ def object_digest(value):
 
 
 def file_identity(path):
-    path = Path(path).resolve()
+    path = relocate_path(path).resolve()
     return {'path': str(path), 'sha256': digest(path)}
 
 

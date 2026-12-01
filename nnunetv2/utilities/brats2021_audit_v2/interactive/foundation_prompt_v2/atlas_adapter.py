@@ -21,7 +21,9 @@ from scipy.ndimage import distance_transform_edt
 from torch import nn
 from torch.nn import functional as F
 
-DEFAULT_SOURCE = Path('/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113/third_party/AtlasSegFM/step3_fusion_adapter.py')
+from ..evaluation_manifest import AUDIT_ROOT, relocate_path
+
+DEFAULT_SOURCE = AUDIT_ROOT / 'foundation_autoprompt_20261113/third_party/AtlasSegFM/step3_fusion_adapter.py'
 DEFAULT_SPLITS = Path('/data02/chujingyi/data/nnUNet_preprocessed/Dataset137_BraTS2021/splits_final.json')
 SOURCE_SHA256 = 'b7a42de53d906ceef17232408ff70c06b99c251f00d732a435cce19c75431032'
 SOURCE_COMMIT = '5bd08794bdc6bc2afc20af3ff7055f9d417428b1'
@@ -33,7 +35,7 @@ def _sha(path):
 
 
 def _upstream(source=DEFAULT_SOURCE):
-    source = Path(source)
+    source = relocate_path(source)
     if _sha(source) != SOURCE_SHA256:
         raise ValueError('Atlas source snapshot changed; review and repin before using it')
     # Select definitions only: never execute the upstream demo, query-GT reader,

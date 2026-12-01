@@ -14,14 +14,14 @@ from scipy.ndimage import gaussian_filter1d
 
 from nnunetv2.utilities.brats2021_audit.missing_modality import MASK_CODES
 
-from ..common import MODALITIES, check_file, manifest, read_json, read_labels, same_grid
+from ..common import (FOUNDATION_OUTPUT_ROOT, MODALITIES, PREFERRED_MODALITIES, check_file, manifest,
+                      read_json, read_labels, relocate_identity, same_grid)
 from ..sam_domain_data import read_features
 
-PROJECT = Path("/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113")
+PROJECT = FOUNDATION_OUTPUT_ROOT
 EXPORTS = "sam_protocol/legacy_prob_missing15"
 HEADS = ("WT", "TC", "ET")
 PRIORITY = {2: (0,), 3: (0,), **{code: (1, 2) for code in (1, 4, 5, 8, 9, 12, 13)}}
-PREFERENCE = ((3, 2, 1, 0), (1, 0, 2, 3), (1, 0, 2, 3))
 MANIFESTS = {"train": "train320", "validation": "val80", "test": "test100"}
 PROB_FLOOR = 0.20
 FORMAT_VERSION = 1
@@ -75,13 +75,16 @@ def catalog(project, split, *, per_case=6, codes=tuple(range(1, 16)), limit_case
                 common_model = model
             if model != common_model:
                 raise ValueError(f"{path}: inconsistent baseline checkpoints")
-            pairs[case_id].append(Pair(case_id, code, modalities, record["mask"], record["probabilities"], model))
+            mask = relocate_identity(record["mask"], Path(project).parent)
+            probability = relocate_identity(record["probabilities"], Path(project).parent)
+            pairs[case_id].append(Pair(case_id, code, modalities, mask, probability, model))
     if not pairs:
         raise ValueError(f"{split}: empty case catalog")
     return dict(pairs)
 
 
 def load_mask(identity):
+    identity = relocate_identity(identity)
     check_file(identity)
     image = nib.load(identity["path"])
     return read_labels(image), image
@@ -97,7 +100,7 @@ def load_probability(pair, shape):
 
 
 def channel(head, code):
-    return next(i for i in PREFERENCE[head] if code & (1 << i))
+    return next(i for i in PREFERRED_MODALITIES[head] if code & (1 << i))
 
 
 def _budget(indices, rank, limit):

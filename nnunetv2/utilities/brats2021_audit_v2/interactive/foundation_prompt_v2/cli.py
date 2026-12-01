@@ -6,11 +6,11 @@ import sys
 import time
 import torch
 
-from .common import read_json, write_json, import_manifest
+from .common import AUDIT_ROOT, AUDIT_OUTPUT_ROOT, read_json, write_json, import_manifest
 from . import pipeline
 from .parallel import add_partition_arguments, merge_collections
 
-ROOT = Path('/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113')
+ROOT = AUDIT_ROOT / 'foundation_autoprompt_20261113'
 
 
 def parser():
@@ -22,7 +22,7 @@ def parser():
     q.add_argument('--sam3-source', default='/data02/chujingyi/sam3-main')
     q.add_argument('--sam3-checkpoint', default='/data02/chujingyi/model/sam3/master/sam3.pt')
     q.add_argument('--router-source', default=str(ROOT / 'third_party/PromptMoE/PromptMoE.py'))
-    q.add_argument('--correction-protocol', default='/data02/chujingyi/brats_dataset_audit/interactive_val80_protocol_20261105/protocol_local_correction_v2.json')
+    q.add_argument('--correction-protocol', default=str(AUDIT_OUTPUT_ROOT / 'interactive_val80_protocol_20261105/protocol_local_correction_v2.json'))
     q = sub.add_parser('preflight', help='Read paths/dependencies/CUDA; no model download')
     q.add_argument('--config', required=True)
     q.add_argument('--output')

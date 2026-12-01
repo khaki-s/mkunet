@@ -5,12 +5,22 @@ from ..inference_runtime import new_session, prediction_context
 from ..session import CorrectionSession
 from ..schemas import BoxPrompt
 from .conv3d_workspace import install_depth_tiles
+from .common import PREFERRED_MODALITIES
 
 
 class FrozenCorrector:
     def __init__(self, mri, availability, affine, config, *, device='cuda', engine=None, backend=None):
-        self.mri, self.availability, self.affine, self.config = mri, availability, affine, config
         correction = config.get('correction', {})
+        if not all(availability):
+            present = [i for i, available in enumerate(availability) if available]
+            default = config['modality_index']
+            preferred = correction.get('modality_by_head', {})
+            by_head = {head: next(i for i in (preferred.get(head, default), *order) if i in present)
+                       for head, order in zip(('WT', 'TC', 'ET'), PREFERRED_MODALITIES)}
+            correction = {**correction, 'modality_by_head': by_head}
+            config = {**config, 'correction': correction,
+                      'modality_index': default if default in present else present[0]}
+        self.mri, self.availability, self.affine, self.config = mri, availability, affine, config
         tile_depth = config.get('conv3d_depth_tile')
         if (backend is None and engine is None and torch.device(device).type == 'cuda'
                 and tile_depth is not None):

@@ -8,7 +8,7 @@ import nibabel as nib
 import numpy as np
 
 ROOT = Path('/root/autodl-tmp/data/BraTS2021_Training_Data-500')
-OUT = Path('/root/brats_dataset_audit')
+OUT = Path('/data02/chujingyi/data/SAM_unet')
 MODS = ('t1', 't1ce', 't2', 'flair')
 LABELS = (0, 1, 2, 4)
 RNG = np.random.default_rng(20260913)

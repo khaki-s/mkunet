@@ -1,14 +1,16 @@
 """Regressions for the 3D residual refiner: prior projection, model wiring, policy, selection."""
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import torch
 
 from . import data3d as D
 from .model3d import build_model, regions_from_softmax_t
-from .policy3d import Policy, Rule, Window, candidates
+from .policy3d import Policy, Rule, Window, head_candidates
 from .select3d import nested
-from .sam_branch import Adapter2D, ambiguity, assemble_context, select_planes
+from .sam_branch import Adapter2D, assemble_context, select_planes
+from .writeback import mask_acceptance, refined_volume
 
 
 class PriorTests(unittest.TestCase):
@@ -37,37 +39,76 @@ class PriorTests(unittest.TestCase):
 
 
 class PolicyTests(unittest.TestCase):
-    def _window(self, base, scores):
-        roi = np.ones(base.shape, bool)
-        prior = np.full((3, *base.shape), 0.5, np.float32)
-        return Window.build(base, roi, prior, {"R": scores})
-
     def test_delete_and_add_preserve_inactive_regions(self):
         base = np.array([[[0, 1, 2, 3]]], dtype=np.uint8)
+        roi = np.array([[[False, True, True, True]]])
+        prior = np.full((3, *base.shape), 0.5, np.float32)
         scores = np.zeros((3, *base.shape), np.float32)
-        window = self._window(base, scores)
-        tc = Policy("R", (Rule(1, 0.5, None),))
-        np.testing.assert_array_equal(window.apply(tc), [[[0, 1, 1, 3]]])
-        joint = Policy("R", (Rule(1, 0.5, None), Rule(2, 0.5, None)), joint=True)
-        np.testing.assert_array_equal(window.apply(joint), [[[0, 1, 1, 1]]])
-        np.testing.assert_array_equal(window.apply(Policy("P")), base)
+        window = Window.from_window(base, roi, prior, {"R": scores})
+        tc = Rule(1, "delete", 0.5, arm="R")
+        et = Rule(2, "delete", 0.5, arm="R", joint=True)
+        cases = [((tc,), [[[0, 1, 1, 3]]]), ((tc, et), [[[0, 1, 1, 1]]]), ((), base)]
+        for rules, expected in cases:
+            with self.subTest(rules=rules):
+                edited = window.apply(Policy.compose(rules))
+                np.testing.assert_array_equal(window.scatter(base, roi, edited), expected)
 
     def test_candidate_arms_are_restricted(self):
-        options = candidates((2,), ("P", "R"))
-        self.assertTrue(all(p.arm in ("P", "R") for p in options))
-        self.assertTrue(any(p.arm == "R" for p in options[1:]))
+        options = head_candidates(2, ("P", "R"))
+        self.assertIsNone(options[0])
+        self.assertEqual({rule.arm for rule in options[1:]}, {"P", "R"})
 
 
 class SelectionTests(unittest.TestCase):
     def test_only_positive_region_activates(self):
-        options = candidates((2,), ("P", "R"))
-        values = np.zeros((80, len(options), 3))
-        self.assertEqual(nested(values, options, ("P", "R"))[1], 0)
-        values[:, 1, 2] = 0.3
-        stats, final, gains, choices = nested(values, options, ("P", "R"))
+        options = {0: [None], 1: [None], 2: head_candidates(2, ("P", "R"))}
+        values = {h: np.zeros((80, len(rules))) for h, rules in options.items()}
+
+        def evaluate(index, policy):
+            return np.array([values[h][index, options[h].index(next(r for r in policy.rules if r.head == h))]
+                             if h in policy.heads else 0.0 for h in range(3)])
+
+        self.assertEqual(nested(values, options, ("P", "R"), evaluate)[1], Policy())
+        values[2][:, 1] = 0.3
+        stats, final, gains, choices = nested(values, options, ("P", "R"), evaluate)
+        self.assertEqual(final, Policy.compose([options[2][1]]))
         self.assertTrue(stats[2]["pass"])
         self.assertFalse(stats[0]["pass"])
+        np.testing.assert_allclose(gains[:, 2], 0.3)
         self.assertEqual(sorted(i for f in choices for i in f["heldout_indices"]), list(range(80)))
+
+
+class WritebackTests(unittest.TestCase):
+    def test_edits_preserve_official_disagreements_and_voxels_outside_roi(self):
+        official = np.array([[[2, 3, 2, 2, 0]]], dtype=np.uint8)
+        exported = np.array([[[2, 2, 2, 2, 0]]], dtype=np.uint8)
+        prior = np.zeros((3, 1, 1, 3), dtype=np.float32)
+        prior[0] = 1.0
+        scores = np.zeros_like(prior)
+        entry = {"box": ((0, 1), (0, 1), (0, 3))}
+        policy = Policy.compose([Rule(1, "delete", 0.5, arm="R")])
+        roi = np.array([[[True, True, False]]])
+        with patch(refined_volume.__module__ + ".load_arms", return_value=(prior, {"R": scores})):
+            final, changed = refined_volume(official, exported, entry, None, policy, roi)
+        np.testing.assert_array_equal(final, [[[1, 3, 2, 2, 0]]])
+        self.assertEqual(changed, 1)
+
+    def test_each_combination_has_its_own_wt_tc_et_average_and_target(self):
+        patients = ["case1", "case2"]
+        rows = []
+        for patient in patients:
+            for code in range(1, 16):
+                for region in ("WT", "TC", "ET", "ED", "NCR"):
+                    gain = 5.0 if region in ("ED", "NCR") else 0.05
+                    if code == 15 and region == "ET":
+                        gain = -0.005
+                    rows.append({"case_id": patient, "mask_code": code, "region": region, "gain_pp": gain})
+        result = mask_acceptance(rows, patients)
+        self.assertEqual(result["target_mean_gain_pp"], 0.05)
+        self.assertEqual(result["passed_count"], 14)
+        self.assertFalse(result["all_passed"])
+        self.assertTrue(result["per_mask"][0]["passes_target"])
+        self.assertAlmostEqual(result["per_mask"][-1]["mean_gain_pp"], (0.05 + 0.05 - 0.005) / 3)
 
 
 class SamBranchTests(unittest.TestCase):

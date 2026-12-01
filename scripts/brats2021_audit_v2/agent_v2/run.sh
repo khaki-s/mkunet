@@ -60,7 +60,7 @@ case $action in
     command=("$python_bin" "$code_repo/scripts/brats2021_audit/evaluate_15_modalities.py"
       --dataset 137 --trainer "$trainer" --fold 0 --split test
       --checkpoint checkpoint_best.pth --masks all15
-      --manifest /data02/chujingyi/brats_dataset_audit/test100_four_modalities_manifest.json
+      --manifest /data02/chujingyi/data/SAM_unet/test100_four_modalities_manifest.json
       --gt "$nnUNet_raw/Dataset137_BraTS2021/labelsTs"
       --output "$fold/test100_15_modalities") ;;
   print) ;;

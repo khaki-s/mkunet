@@ -7,7 +7,7 @@ import numpy as np
 import nibabel as nib
 import torch
 
-from .common import (manifest, load_case, reward, save_mask, runtime_contract, signature,
+from .common import (manifest, load_case, reward, save_mask, runtime_contract, signature, relocate_identity,
                      read_json, write_json, file_identity, check_file, region_metrics, REGIONS)
 from .executor import FrozenCorrector, execute_plan
 from .router import upstream_router, possible_pairs, choose, regression_loss
@@ -39,8 +39,9 @@ def generator(config, device):
 
 def load_router(checkpoint, device='cpu'):
     state = torch.load(checkpoint, map_location='cpu', weights_only=False)
-    check_file(state['router_source'])
-    model = upstream_router(state['router_source']['path'], state['cfg']).to(device)
+    source = relocate_identity(state['router_source'])
+    check_file(source)
+    model = upstream_router(source['path'], state['cfg']).to(device)
     model.load_state_dict(state['state_dict'], strict=True)
     model.eval()
     return model, state
@@ -425,8 +426,9 @@ def score(args):
             same_grid(image, gt_image)
             labels = read_labels(image)
             if budget == '0':
-                check_file(row['prediction'])
-                initial = nib.load(row['prediction']['path'])
+                prediction = relocate_identity(row['prediction'])
+                check_file(prediction)
+                initial = nib.load(prediction['path'])
                 same_grid(initial, image)
                 if not np.array_equal(labels, read_labels(initial)):
                     raise ValueError('Budget0 was changed')

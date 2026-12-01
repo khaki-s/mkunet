@@ -10,7 +10,8 @@ eval_slices=${5:-5}
 scope=${6:-priority}
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd "$here/../../../../../.." && pwd)
-project=${BRATS_PROJECT:-/data02/chujingyi/brats_dataset_audit/foundation_autoprompt_20261113}
+project=${BRATS_PROJECT:-/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113}
+exporter="$repo/brats_dataset_audit/foundation_autoprompt_20261113/addition_gate/export_missing15.py"
 python_bin=${BRATS_PYTHON:-/database2/chujingyi_env/nninteractive/bin/python}
 deps_dir="$(cd "$(dirname "$python_bin")/.." && pwd)/sam3_refiner_deps"
 export PYTHONPATH="$repo:$deps_dir" PYTHONNOUSERSITE=1
@@ -80,7 +81,7 @@ codes=$("$python_bin" -B -m "$module.apply_test" codes --output "$output" --proj
 if [[ -n $codes ]]; then
     read -ra selected <<< "$codes"
     stage "test100 baseline export, enabled masks $codes"
-    parallel_gpu export_test "$project/addition_gate/export_missing15.py" --split test --masks "${selected[@]}"
+    parallel_gpu export_test "$exporter" --project "$project" --split test --masks "${selected[@]}"
     stage "test100 feature cache"
     bash "$here/run_cache.sh" "$gpu_csv" "$output" test --project "$project" --max-slices "$eval_slices" \
         --scope "$scope" --codes "${selected[@]}"

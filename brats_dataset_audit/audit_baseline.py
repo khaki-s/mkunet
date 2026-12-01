@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path('/root/autodl-tmp/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_200epochs__nnUNetPlans__3d_fullres')
-OUT = Path('/root/brats_dataset_audit')
+OUT = Path('/data02/chujingyi/data/SAM_unet')
 
 
 def stats(a):

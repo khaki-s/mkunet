@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import binary_dilation, generate_binary_structure
 
+from ...common import check_file, relocate_path
 from ..dataset import (  # noqa: F401  (re-exported for v2 callers)
     HEADS, MANIFESTS, PROJECT, Pair, catalog, channel, load_mask,
     load_probability, split_manifest,
@@ -136,7 +137,7 @@ def _mmap(path):
 
 def load_window(entry, name):
     """Memory-mapped read of a cached window array; shared across workers via page cache."""
-    return _mmap(entry["arrays"][name]["path"])
+    return _mmap(relocate_path(entry["arrays"][name]["path"]))
 
 
 def read_packet(path, expected):
@@ -152,9 +153,6 @@ def read_packet(path, expected):
 
 import torch  # noqa: E402
 from torch.utils.data import Dataset  # noqa: E402
-
-from ...common import check_file  # noqa: E402
-
 
 def assemble_input(image, prob, base, availability):
     """Stack the 15 R3D input channels: MRI 4, availability 4, p 3, baseline one-hot 4."""

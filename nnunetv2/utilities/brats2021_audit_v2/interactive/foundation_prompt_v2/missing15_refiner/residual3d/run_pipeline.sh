@@ -2,7 +2,7 @@
 # Usage: run_pipeline.sh GPU_CSV [STEPS [USE_SAM]]
 #   GPU_CSV  e.g. 2,4      STEPS  optimizer steps per rank (default 30000)
 #   USE_SAM  0 = arms P/R only (default), 1 = also train/score the SAM arm (RS, RS0)
-# Every stage is resumable; finished patients/checkpoints are verified and skipped.
+# Per-case stages reuse matching outputs. R3D training can resume a checkpoint.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 gpu_csv=${1:?GPU indices, e.g. 2,4}
@@ -38,6 +38,16 @@ fi
 stage "5/8 val80 nested selection and freeze"
 "$python_bin" -B -u -m "$module.select3d" --project "$BRATS_PROJECT" --output "$R3D_OUTPUT" \
     "${select_args[@]}"
+"$python_bin" -B - "$R3D_OUTPUT/val80_summary.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+report = json.loads(Path(sys.argv[1]).read_text())
+gain = report['arm_set_oof_mean_pp'][report['frozen_arm_set']]
+if not gain >= 0.05:
+    raise SystemExit(f'val80 OOF mean {gain:+.4f} pp is below +0.05 pp; test100 was not run')
+PY
 codes=$("$python_bin" -B -m "$module.writeback" codes --project "$BRATS_PROJECT" --output "$R3D_OUTPUT")
 
 if [[ -n $codes ]]; then
@@ -47,15 +57,19 @@ if [[ -n $codes ]]; then
     pids=()
     for i in "${!gpus[@]}"; do
         (cd /tmp && CUDA_VISIBLE_DEVICES=${gpus[$i]} "$export_py" -I -u \
-            "$BRATS_PROJECT/addition_gate/export_missing15.py" --split test --masks "${selected[@]}" \
+            "$BRATS_SOURCE_PROJECT/addition_gate/export_missing15.py" --project "$BRATS_PROJECT" \
+            --split test --masks "${selected[@]}" \
             --shard-index "$i" --num-shards "${#gpus[@]}" \
             >> "$R3D_OUTPUT/logs/export_test_${gpus[$i]}.log" 2>&1) &
         pids+=("$!")
     done
-    for pid in "${pids[@]}"; do wait "$pid"; done
+    status=0
+    for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+    ((status == 0)) || exit "$status"
     bash "$here/run_prepare.sh" test "$cpu_shards" --codes "${selected[@]}"
     bash "$here/run_infer.sh" test "$gpu_csv" --codes "${selected[@]}"
-    if [[ $use_sam == 1 ]]; then
+    frozen_sam=$("$python_bin" -B -c 'import json, sys; policies = json.load(open(sys.argv[1]))["policies"]; print(int(any(r["arm"] in ("RS", "RS0") for p in policies.values() for r in p["rules"])))' "$R3D_OUTPUT/frozen3d.json")
+    if [[ $frozen_sam == 1 ]]; then
         bash "$here/run_sam.sh" score test "$gpu_csv" --k 10 --codes "${selected[@]}"
     fi
 else

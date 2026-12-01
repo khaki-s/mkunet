@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Source from the numbered scripts. Each script runs only when the user invokes it.
 set -euo pipefail
-BRATS_REPORT_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+BRATS_REPORT_ROOT=/data02/chujingyi/data/SAM_unet/interactive_val80_protocol_20261105
 BRATS_REPO=/data02/chujingyi/nnUNet
 BRATS_RAW=/data02/chujingyi/data/nnUNet_raw/Dataset137_BraTS2021
 BRATS_SPLITS=/data02/chujingyi/data/nnUNet_preprocessed/Dataset137_BraTS2021/splits_final.json
-BRATS_SOURCE_MANIFESTS=/data02/chujingyi/brats_dataset_audit/interactive_et_experiment_20261021/manifests
+BRATS_SOURCE_MANIFESTS=/data02/chujingyi/data/SAM_unet/interactive_et_experiment_20261021/manifests
 BRATS_MODEL=/data02/chujingyi/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_BraTSAgentGeneralistLegacyV2Loss300__nnUNetPlans__3d_fullres
 BRATS_OUTPUT_ROOT=${BRATS_OUTPUT_ROOT:-$BRATS_REPORT_ROOT}
 BRATS_PROTOCOL=${BRATS_PROTOCOL:-$BRATS_REPORT_ROOT/protocol.json}

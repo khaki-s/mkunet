@@ -19,7 +19,7 @@ import torch
 
 from .backends import NNInteractiveBackend
 from .evaluation_manifest import (MODALITIES, check_file, file_identity, load_protocol,
-    object_digest, prepare_manifest, read_json, scientific_identity, write_json)
+    object_digest, prepare_manifest, read_json, relocate_path, scientific_identity, write_json)
 from .interaction_metrics import aggregate_results, prompt_budget_metadata, region_metrics
 from .prompt_sampling import select_prompt
 from .schemas import BoxPrompt, PointPrompt, SpatialROI, StructuredAction
@@ -59,8 +59,8 @@ def verify_case_inputs(row):
 def load_case(row, modality_index, verify=True):
     if verify:
         verify_case_inputs(row)
-    reference = nib.load(row['prediction']['path'])
-    gt_image = nib.load(row['gt']['path'])
+    reference = nib.load(relocate_path(row['prediction']['path']))
+    gt_image = nib.load(relocate_path(row['gt']['path']))
     same_grid(gt_image, reference)
     pred, gt = read_labels(reference), read_labels(gt_image)
     image = nib.load(row['modalities'][MODALITIES[modality_index]]['path'])

@@ -10,7 +10,7 @@ import nibabel as nib
 import numpy as np
 
 ROOT = Path('/root/autodl-tmp/data/nnUNet_results/Dataset137_BraTS2021')
-OUT = Path(__file__).parent
+OUT = Path('/data02/chujingyi/data/SAM_unet/loss200_followup_20260915')
 CACHE = OUT.parent / 'hard200_followup_20260914'
 NAMES = {'baseline': 'BraTSAuditBaseline200', 'hard': 'BraTSHard200', 'loss': 'BraTSExclusiveLoss200'}
 REGIONS = {'WT': [1, 2, 3], 'TC': [2, 3], 'ET': [3], 'ED': [1], 'NCR': [2]}

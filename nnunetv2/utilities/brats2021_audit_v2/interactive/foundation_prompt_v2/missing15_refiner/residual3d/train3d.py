@@ -11,6 +11,7 @@ import copy
 import math
 import os
 from pathlib import Path
+from time import monotonic
 
 import numpy as np
 import torch
@@ -19,7 +20,7 @@ from torch.nn import functional as F
 from torch.nn.parallel import DistributedDataParallel
 from torch.utils.data import DataLoader
 
-from ...common import file_identity, read_json, write_json
+from ...common import check_file, file_identity, read_json, write_json
 from ..dataset import catalog
 from . import data3d as D
 from .model3d import SCHEMA, atomic_save, build_model, implementation, regions_from_softmax_t
@@ -101,6 +102,9 @@ def train(args):
 def run(args, device, local, rank, world):
     torch.manual_seed(args.seed + rank)
     torch.set_num_threads(args.cpu_threads)
+    started = monotonic()
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
     root = args.output.resolve()
     prepare = read_json(root / "prepare.json")
     binding = D.packet_binding("train", prepare["prepare_sha256"])
@@ -109,8 +113,6 @@ def run(args, device, local, rank, world):
     data = D.WindowPatchDataset(root, cases, binding, patch=args.patch,
                                 steps=(args.steps + 1) * args.batch * args.accumulate,
                                 seed=args.seed * 1000 + rank, augment=not args.no_augment)
-    loader = DataLoader(data, batch_size=args.batch, num_workers=args.workers, drop_last=True,
-                        persistent_workers=args.workers > 0, pin_memory=device.type == "cuda")
     model = build_model(device=device)
     wrapped = (DistributedDataParallel(model, device_ids=[local] if device.type == "cuda" else None)
                if world > 1 else model)
@@ -123,9 +125,18 @@ def run(args, device, local, rank, world):
     config = {"world_size": world, "seed": args.seed, "steps": args.steps, "batch": args.batch,
               "accumulate": args.accumulate, "lr": args.lr, "warmup": args.warmup,
               "patch": args.patch, "ema_decay": args.ema_decay, "per_case": args.per_case,
+              "loss_weights": [args.error_weight, args.keep_weight, args.outside_weight],
+              "augment": not args.no_augment,
               "cases": list(cases), "binding": binding, "train_baseline": "fold_0 in-sample",
               "baseline_model": next(iter(cases.values()))[0].baseline_model}
     code = implementation()
+    completed = output / "completed.json"
+    if completed.exists():
+        receipt = read_json(completed)
+        if receipt["training"] != config or receipt.get("implementation") != code:
+            raise ValueError("Completed run uses a different configuration; use a new output directory")
+        check_file(receipt["checkpoint"])
+        return
     start_step, history = 0, []
     if checkpoint.exists():
         state = torch.load(checkpoint, map_location="cpu", weights_only=True)
@@ -134,14 +145,19 @@ def run(args, device, local, rank, world):
         model.load_state_dict(state["state_dict"], strict=True)
         optimizer.load_state_dict(state["optimizer"])
         scaler.load_state_dict(state["scaler"])
-        ema.shadow = {k: v.clone() for k, v in state["ema"].items()}
+        ema.shadow = {k: v.to(device=device, copy=True) for k, v in state["ema"].items()}
         start_step, history = state["step"], state["history"]
     if rank == 0:
         print(f"Training {args.steps} steps, {len(data.records)} windows, world {world}", flush=True)
     model.train()
     optimizer.zero_grad(set_to_none=True)
+    offset = start_step * args.batch * args.accumulate
+    loader = DataLoader(data, batch_size=args.batch, sampler=range(offset, len(data)),
+                        num_workers=args.workers, drop_last=True, persistent_workers=args.workers > 0,
+                        pin_memory=device.type == "cuda")
     iterator = iter(loader)
     stats = np.zeros(3, np.float64)
+    samples = 0
     for step in range(start_step, args.steps):
         for group in optimizer.param_groups:
             group["lr"] = lr_at(step, args.warmup, args.steps, args.lr)
@@ -161,6 +177,7 @@ def run(args, device, local, rank, world):
                 raise FloatingPointError("Non-finite training loss")
             scaler.scale(loss / args.accumulate).backward()
             stats += [loss.item(), ce, dice]
+            samples += 1
         scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(optimizer)
@@ -168,10 +185,10 @@ def run(args, device, local, rank, world):
         optimizer.zero_grad(set_to_none=True)
         ema.update(model)
         if rank == 0 and ((step + 1) % args.log_every == 0 or step == start_step):
-            n = args.log_every * args.accumulate
             print(f"step {step + 1}/{args.steps} lr={optimizer.param_groups[0]['lr']:.2e} "
-                  f"loss={stats[0] / n:.4f} ce={stats[1] / n:.4f} dice={stats[2] / n:.4f}", flush=True)
+                  f"loss={stats[0] / samples:.4f} ce={stats[1] / samples:.4f} dice={stats[2] / samples:.4f}", flush=True)
             stats[:] = 0
+            samples = 0
         if rank == 0 and (step + 1) % args.save_every == 0:
             history.append({"step": step + 1, "lr": optimizer.param_groups[0]["lr"]})
             atomic_save({"schema": SCHEMA, "implementation": code, "training": config,
@@ -181,23 +198,26 @@ def run(args, device, local, rank, world):
                          "scaler": scaler.state_dict()}, checkpoint)
         if world > 1 and (step + 1) % args.save_every == 0:
             dist.barrier()
-    finalize(args, model, ema, config, code, device, rank, world, output)
+    finalize(args, model, ema, config, code, device, rank, world, output, started, start_step)
 
 
-def finalize(args, model, ema, config, code, device, rank, world, output):
+def finalize(args, model, ema, config, code, device, rank, world, output, started, start_step):
     if device.type == "cuda":
+        torch.cuda.synchronize(device)
         peak = torch.cuda.max_memory_allocated(device) / 2**30
+        reserved = torch.cuda.max_memory_reserved(device) / 2**30
     else:
-        peak = 0.0
+        peak = reserved = 0.0
     write_json(output / f"resources_rank{rank}.json", {"rank": rank, "world": world,
-               "device": str(device), "peak_allocated_gib": peak})
+               "device": str(device), "peak_allocated_gib": peak, "peak_reserved_gib": reserved,
+               "seconds": monotonic() - started, "optimizer_steps": args.steps - start_step})
     if rank == 0:
         ema_checkpoint = output / "checkpoint_ema.pth"
         atomic_save({"schema": SCHEMA, "implementation": code, "training": config,
                      "configuration": model.configuration(), "state_dict": ema.state(),
                      "weights": "ema"}, ema_checkpoint)
         write_json(output / "completed.json", {"checkpoint": file_identity(ema_checkpoint),
-                   "training": config, "steps": args.steps,
+                   "training": config, "implementation": code, "steps": args.steps,
                    "baseline_model": config["baseline_model"]})
         print(f"Finished; EMA checkpoint {ema_checkpoint}", flush=True)
 

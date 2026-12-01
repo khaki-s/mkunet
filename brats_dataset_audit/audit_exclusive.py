@@ -4,7 +4,7 @@ import nibabel as nib
 import numpy as np
 root=Path('/root/autodl-tmp/data/nnUNet_results/Dataset137_BraTS2021/nnUNetTrainer_200epochs__nnUNetPlans__3d_fullres/fold_0/validation')
 gt_root=Path('/root/autodl-tmp/data/nnUNet_preprocessed/Dataset137_BraTS2021/gt_segmentations')
-out=Path('/root/brats_dataset_audit')
+out=Path('/data02/chujingyi/data/SAM_unet')
 rows=[]
 conf=np.zeros((4,4),dtype=np.int64)
 for p in sorted(root.glob('*.nii.gz')):

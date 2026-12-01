@@ -6,7 +6,7 @@ Read-only; consumes the already-written per-case JSON.
 import json
 from pathlib import Path
 
-OUT = Path('/root/brats_dataset_audit/hard200_followup_20260914')
+OUT = Path('/data02/chujingyi/data/SAM_unet/hard200_followup_20260914')
 LAB = ['bg', 'ED', 'NCR', 'ET']
 
 for split, path in (('validation 80', 'validation_cases.json'),

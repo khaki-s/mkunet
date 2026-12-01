@@ -14,7 +14,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from ...common import check_file, file_identity
+from ...common import check_file, file_identity, relocate_path
 
 SCHEMA = "brats_missing15_residual3d_v2"
 INPUT_CHANNELS = 15
@@ -118,7 +118,7 @@ def atomic_save(value, path):
 
 def restore(identity, device):
     check_file(identity)
-    state = torch.load(identity["path"], map_location="cpu", weights_only=True)
+    state = torch.load(relocate_path(identity["path"]), map_location="cpu", weights_only=True)
     if state["schema"] != SCHEMA:
         raise ValueError("Checkpoint schema mismatch for residual3d")
     model = build_model(state["configuration"], device)

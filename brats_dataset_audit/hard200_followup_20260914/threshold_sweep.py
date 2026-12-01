@@ -17,7 +17,7 @@ GT = Path('/root/autodl-tmp/data/nnUNet_preprocessed/Dataset137_BraTS2021/gt_seg
 RES = Path('/root/autodl-tmp/data/nnUNet_results/Dataset137_BraTS2021')
 RUNS = {'baseline': 'nnUNetTrainer_BraTSAuditBaseline200__nnUNetPlans__3d_fullres',
         'hard': 'nnUNetTrainer_BraTSHard200__nnUNetPlans__3d_fullres'}
-OUT = Path('/root/brats_dataset_audit/hard200_followup_20260914')
+OUT = Path('/data02/chujingyi/data/SAM_unet/hard200_followup_20260914')
 
 T_TC = [0.30, 0.40, 0.50, 0.60]
 T_ET = [0.30, 0.40, 0.45, 0.50, 0.55, 0.60, 0.70, 0.80, 0.90]

@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path('/data02/chujingyi/data/SAM_unet/foundation_autoprompt_20261113')
 CLI = Path('/data02/chujingyi/nnUNet/scripts/brats2021_audit_v2/interactive/foundation_atlas.py')
 
 

@@ -18,7 +18,7 @@ def main():
                         choices=("train32", "train320", "val8", "val80", "test100"))
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parent
+    root = Path('/data02/chujingyi/data/SAM_unet/interactive_et_experiment_20261021')
     project = Path("/data02/chujingyi/nnUNet")
     split_file = Path("/data02/chujingyi/data/nnUNet_preprocessed/"
                       "Dataset137_BraTS2021/splits_final.json")
