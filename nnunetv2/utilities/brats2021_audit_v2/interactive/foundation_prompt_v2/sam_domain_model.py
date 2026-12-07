@@ -111,7 +111,7 @@ class LoRALinear(nn.Module):
 
 class SamDomainDecoder(nn.Module):
     def __init__(self, source=SAM_SOURCE, *, mode='decoder', lora_rank=4,
-                 checkpoint_decoder=False):
+                 checkpoint_decoder=False, freeze_dense=False):
         super().__init__()
         if mode not in ('decoder', 'qv_lora'):
             raise ValueError('mode must be decoder or qv_lora')
@@ -119,6 +119,7 @@ class SamDomainDecoder(nn.Module):
         self.source = str(Path(source).resolve())
         self.mode, self.lora_rank = mode, int(lora_rank)
         self.checkpoint_decoder = bool(checkpoint_decoder)
+        self.freeze_dense = bool(freeze_dense)
         self.sam_prompt_encoder = prompt.PromptEncoder(
             embed_dim=256, image_embedding_size=(72,72),
             input_image_size=(1008,1008), mask_in_chans=16)
@@ -145,25 +146,27 @@ class SamDomainDecoder(nn.Module):
                     layer = getattr(module, name, None)
                     if isinstance(layer, nn.Linear):
                         setattr(module, name, LoRALinear(layer, self.lora_rank, self.lora_rank))
-            # Prompt mask embedding adapts to MRI masks as well.
-            self.sam_prompt_encoder.mask_downscaling.requires_grad_(True)
+        self.sam_prompt_encoder.mask_downscaling.requires_grad_(not self.freeze_dense)
         # Cached high-res levels already include these projections.
         for name in ('conv_s0','conv_s1','iou_prediction_head','pred_obj_score_head'):
             getattr(self.sam_mask_decoder,name).requires_grad_(False)
         for head in self.sam_mask_decoder.output_hypernetworks_mlps[1:]:
             head.requires_grad_(False)
-        # A dense mask prompt is always supplied by this method.
+        # Keep the original no-mask embedding for sparse prompts.
         self.sam_prompt_encoder.no_mask_embed.requires_grad_(False)
         self._adaptation_installed = True
         return self
 
     def configuration(self):
-        return {'schema':SCHEMA,'source':self.source,'mode':self.mode,
-                'lora_rank':self.lora_rank,'checkpoint_decoder':self.checkpoint_decoder,
-                'encoder_resolution':1008,'native_slice_not_cropped':True,
-                'features_after_frozen_highres_projection':True,
-                'dynamic_multimask_via_stability':False,
-                'official_source_sha256':source_identity(self.source)}
+        configuration = {'schema':SCHEMA,'source':self.source,'mode':self.mode,
+                         'lora_rank':self.lora_rank,'checkpoint_decoder':self.checkpoint_decoder,
+                         'encoder_resolution':1008,'native_slice_not_cropped':True,
+                         'features_after_frozen_highres_projection':True,
+                         'dynamic_multimask_via_stability':False,
+                         'official_source_sha256':source_identity(self.source)}
+        if self.freeze_dense:
+            configuration['freeze_dense'] = True
+        return configuration
 
     @property
     def device(self):
@@ -199,8 +202,10 @@ class SamDomainDecoder(nn.Module):
     def forward_cached(self, features, prompts, original_size):
         """Differentiable official decoder forward; no GT or target argument.
 
-        Features retain batch axis; native prompts have points [B,N,2] XY,
-        labels [B,N], box [B,4] XYXY, mask_input [B,1,288,288]. Output [B,1,H,W].
+        Features retain the batch axis. Native boxes use [B,4] XYXY.
+        Points [B,N,2] XY and labels [B,N] may both be omitted.
+        A missing mask_input uses the pretrained no-mask embedding; dense
+        mask inputs use [B,1,288,288]. The output has shape [B,1,H,W].
         """
         h,w=map(int,original_size)
         if min(h,w)<1 or set(features)!=set(FEATURE_KEYS):
@@ -212,12 +217,22 @@ class SamDomainDecoder(nn.Module):
         batch=items['image_embed'].shape[0]
         if any(v.shape[0]!=batch for v in items.values()):
             raise ValueError('Cached feature batch sizes differ')
-        points=torch.as_tensor(prompts['points'],device=self.device,dtype=torch.float32).clone()
-        labels=torch.as_tensor(prompts['point_labels'],device=self.device,dtype=torch.int64)
-        boxes=torch.as_tensor(prompts['box'],device=self.device,dtype=torch.float32).reshape(batch,2,2).clone()
-        dense=torch.as_tensor(prompts['mask_input'],device=self.device,dtype=torch.float32)
+        boxes = torch.as_tensor(prompts['box'], device=self.device, dtype=torch.float32).reshape(batch, 2, 2)
+        points, labels = prompts.get('points'), prompts.get('point_labels')
+        if points is None and labels is None:
+            points = boxes.new_empty((batch, 0, 2))
+            labels = boxes.new_empty((batch, 0), dtype=torch.int64)
+        elif points is None or labels is None:
+            raise ValueError('Points and point labels must be supplied together')
+        else:
+            points = torch.as_tensor(points, device=self.device, dtype=torch.float32)
+            labels = torch.as_tensor(labels, device=self.device, dtype=torch.int64)
+        dense = prompts.get('mask_input')
+        if dense is not None:
+            dense = torch.as_tensor(dense, device=self.device, dtype=torch.float32)
         if (points.ndim!=3 or points.shape[0]!=batch or points.shape[-1]!=2
-                or labels.shape!=points.shape[:2] or dense.shape!=(batch,1,*self.mask_input_size)):
+                or labels.shape!=points.shape[:2]
+                or (dense is not None and dense.shape!=(batch,1,*self.mask_input_size))):
             raise ValueError('Invalid native prompt shapes')
         # Exact SAM2Transforms normalization from native XY to 1008 image grid.
         scale=points.new_tensor([1008./w,1008./h])
@@ -245,7 +260,7 @@ class SamDomainDecoder(nn.Module):
 
 
 def build_domain_decoder(source=SAM_SOURCE, checkpoint=None, *, mode='decoder',
-                         lora_rank=4, checkpoint_decoder=False, configuration=None,
+                         lora_rank=4, checkpoint_decoder=False, freeze_dense=False, configuration=None,
                          device='cpu'):
     """Build only original pretrained heads, without allocating the giant backbone.
 
@@ -261,9 +276,11 @@ def build_domain_decoder(source=SAM_SOURCE, checkpoint=None, *, mode='decoder',
             raise ValueError('Unsupported SAM domain decoder configuration')
         source=configuration['source'];mode=configuration['mode']
         lora_rank=configuration['lora_rank'];checkpoint_decoder=configuration['checkpoint_decoder']
+        freeze_dense = configuration.get('freeze_dense', False)
         if configuration['official_source_sha256']!=source_identity(source):
             raise ValueError('Official SAM3 source changed since checkpoint creation')
-    model=SamDomainDecoder(source,mode=mode,lora_rank=lora_rank,checkpoint_decoder=checkpoint_decoder)
+    model=SamDomainDecoder(source,mode=mode,lora_rank=lora_rank,checkpoint_decoder=checkpoint_decoder,
+                           freeze_dense=freeze_dense)
     if checkpoint is not None:
         state=torch.load(checkpoint,map_location='cpu',weights_only=True,mmap=True)
         if 'model' in state: state=state['model']
