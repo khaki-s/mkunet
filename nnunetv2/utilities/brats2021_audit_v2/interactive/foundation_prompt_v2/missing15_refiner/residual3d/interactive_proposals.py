@@ -6,10 +6,15 @@ from operator import index
 import numpy as np
 from scipy import ndimage
 
+from ....prompt_sampling import _negative_rectangle
+
 HEADS = ("WT", "TC", "ET")
 BOUNDARY_SOURCE = "boundary_expansion"
 CONTEXT_SOURCE = "appearance_context"
 BOUNDARY_TILE = 16
+V3_MIN_COMPONENT_VOXELS = (30, 15, 5)
+V3_ADD_ERROR_THRESHOLDS = (0.45, 0.45, 0.25)
+V3_PROTECTED_PROBABILITY = 0.80
 PROPOSAL_FEATURE_NAMES = (
     "head", "positive", "log_region_voxels", "log_component_voxels", "component_region_fraction",
     "axial_span", "baseline_support", "r3d_support", "absolute_probability_disagreement",
@@ -310,3 +315,110 @@ def propose_interactions(current, baseline_probability, r3d_probability, *, sam_
                                       baseline[head], r3d[head], planes, minimum, padding,
                                       max_extent, include_support, extra))
     return result
+
+
+def _shrink_negative_box(lo, hi, anchor_xy, protect_2d):
+    """Keep the anchor and remove high-confidence foreground from the box."""
+    r0, r1, c0, c1 = _negative_rectangle(
+        (lo[0], hi[0], lo[1], hi[1]), tuple(anchor_xy), protect_2d,
+    )
+    return (r0, c0), (r1, c1)
+
+
+def _v3_components(mask, head, positive, volume, baseline, r3d, error_field, count):
+    extent, = ndimage.find_objects(mask, max_label=1)
+    if extent is None:
+        return []
+    labels, component_count = ndimage.label(mask[extent])
+    sizes = np.bincount(labels.ravel(), minlength=component_count + 1)
+    eligible = np.flatnonzero(sizes[1:] >= V3_MIN_COMPONENT_VOXELS[head]) + 1
+    if not len(eligible):
+        return []
+
+    base_side = _side(baseline[extent], positive)
+    r3d_side = _side(r3d[extent], positive)
+    quality = np.maximum(np.maximum(base_side, r3d_side), error_field[extent])
+    integrals = ndimage.sum_labels(quality, labels, eligible)
+    windows = ndimage.find_objects(labels)
+    protect = not positive and head < 2
+    candidates = []
+    for ranked in np.argsort(-integrals, kind="stable"):
+        label = eligible[ranked]
+        window = windows[label - 1]
+        component = labels[window] == label
+        offset = np.array([outer.start + inner.start for outer, inner in zip(extent, window)])
+        anchors = component
+        if protect:
+            anchors = component & (baseline[extent][window] < V3_PROTECTED_PROBABILITY)
+            anchors &= r3d[extent][window] < V3_PROTECTED_PROBABILITY
+        if not anchors.any():
+            continue
+        depth = ndimage.distance_transform_edt(np.pad(component, 1))[1:-1, 1:-1, 1:-1]
+        deepest = np.flatnonzero(anchors & (depth == depth[anchors].max()))
+        anchor_index = deepest[np.argmax(quality[window].ravel()[deepest])]
+        local_anchor = np.unravel_index(anchor_index, component.shape)
+        anchor = np.asarray(local_anchor) + offset
+
+        box = _prompt_box(component, anchor, offset, mask.shape, 2, 64)
+        if protect:
+            z = anchor[2]
+            protection = ((baseline[:, :, z] >= V3_PROTECTED_PROBABILITY)
+                          | (r3d[:, :, z] >= V3_PROTECTED_PROBABILITY))
+            lo, hi = _shrink_negative_box(*zip(*box[:2]), anchor[:2], protection)
+            box[:2] = [[start, stop] for start, stop in zip(lo, hi)]
+        support_box = [[int(start), int(start + length)] for start, length in zip(offset, component.shape)]
+        size, span = int(sizes[label]), component.shape[2]
+        base_values, r3d_values = base_side[window][component], r3d_side[window][component]
+        area = (box[0][1] - box[0][0]) * (box[1][1] - box[1][0])
+        features = [head, positive, np.log1p(volume), np.log1p(size), size / max(1, volume),
+                    span, base_values.mean(), r3d_values.mean(), np.abs(base_values - r3d_values).mean(),
+                    0.0, 0.5, base_side[window][local_anchor], r3d_side[window][local_anchor],
+                    area / (mask.shape[0] * mask.shape[1])]
+        candidates.append({
+            "head": head, "positive": positive, "point": anchor.tolist(), "box": box,
+            "kind": "point" if head == 2 else "point_box", "support_box": support_box,
+            "component_voxels": size, "component_slices": span, "features": [float(v) for v in features],
+            "rank_score": float(integrals[ranked]), "source": "primary",
+        })
+        if len(candidates) == count:
+            break
+    return candidates
+
+
+def propose_v3(current, baseline_probability, r3d_probability, error_fields, *, history=(), per_head_direction=4):
+    """Locate signed full-volume errors using Legacy/R3D evidence and optional ErrorNet scores.
+
+    ErrorNet channels are ordered WT+/WT-, TC+/TC-, ET+/ET-. Negative WT
+    and TC boxes exclude foreground strongly supported by either coarse model.
+    """
+    current = np.asarray(current)
+    if (current.ndim != 3 or min(current.shape) < 1 or current.dtype.kind not in "ui"
+            or current.min() < 0 or current.max() > len(HEADS)):
+        raise ValueError("Expected native nested integer labels [X,Y,Z] in 0..3")
+    shape = (len(HEADS), *current.shape)
+    baseline = _probability(baseline_probability, shape, "Baseline").astype(np.float32, copy=False)
+    r3d = _probability(r3d_probability, shape, "R3D").astype(np.float32, copy=False)
+    errors = (_probability(error_fields, (2 * len(HEADS), *current.shape), "ErrorNet")
+              if error_fields is not None else None)
+    count = index(per_head_direction)
+    if count < 1:
+        raise ValueError("per_head_direction must be positive")
+
+    seeds = []
+    for head, (base, residual) in enumerate(zip(baseline, r3d)):
+        add = ((residual >= .25) & (residual - base >= .08)) | (base >= .20)
+        remove = (residual <= .45) | ((base <= .65) & (residual <= .55))
+        if errors is not None:
+            add |= errors[2 * head] >= V3_ADD_ERROR_THRESHOLDS[head]
+            remove |= errors[2 * head + 1] >= .45
+        seeds.append(((current <= head) & add, (current > head) & remove))
+    _suppress(seeds, history, 5.0)
+
+    proposals = []
+    for head, pair in enumerate(seeds):
+        volume = int(np.count_nonzero(current > head))
+        for direction, mask in enumerate(pair):
+            error = errors[2 * head + direction] if errors is not None else np.broadcast_to(0.0, current.shape)
+            proposals.extend(_v3_components(mask, head, direction == 0, volume, baseline[head], r3d[head],
+                                            error, count))
+    return sorted(proposals, key=lambda row: (-row["rank_score"], row["head"], not row["positive"], row["point"]))

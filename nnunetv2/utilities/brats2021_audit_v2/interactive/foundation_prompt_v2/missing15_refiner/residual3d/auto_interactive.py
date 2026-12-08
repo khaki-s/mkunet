@@ -17,13 +17,15 @@ from ..dataset import HEADS, MANIFESTS, PROJECT, catalog, load_mask, split_manif
 from . import data3d as D
 from .interactive_case import InteractiveCase
 from .interactive_evidence import ARCHIVED_R3D, SamVotes, case_inputs, residual_probability
-from .interactive_proposals import BOUNDARY_SOURCE, CONTEXT_SOURCE, propose_interactions
+from .interactive_proposals import BOUNDARY_SOURCE, CONTEXT_SOURCE, propose_interactions, propose_v3
 from .sam_branch import exclusive
 
 DEFAULT_PROTOCOL = PROJECT.parent / "interactive_val80_protocol_20261105/protocol_local_correction_v2.json"
 SCHEDULES = ("validation", "test")
 BUDGETS = (0, 1, 3, 5)
 SEED = 20261204
+V3_ANCHORS = "v3_stage1_anchors"
+V3_TURN1 = "v3_stage1_turn1"
 
 
 def read_deployment(project, split):
@@ -35,7 +37,7 @@ def read_deployment(project, split):
     return source, file_identity(path)
 
 
-def diverse_candidates(proposals, limit, kinds):
+def legacy_candidates(proposals, limit, kinds):
     if not proposals:
         return []
     occupied, primary, remainder = set(), [], []
@@ -59,15 +61,40 @@ def diverse_candidates(proposals, limit, kinds):
     return [{**slots[rank], "kind": kinds[mode]} for _, rank, mode in ordered[:limit]]
 
 
+def diverse_candidates(proposals, limit=6, *, min_distance_vox=12.):
+    """Allocate candidates across head/direction and deduplicate within each pair."""
+    occupied, primary, remainder = set(), [], []
+    for proposal in proposals:
+        slot = proposal["head"], proposal["positive"]
+        (remainder if slot in occupied else primary).append(proposal)
+        occupied.add(slot)
+    chosen, points = [], {}
+    for proposal in primary + remainder:
+        slot = proposal["head"], proposal["positive"]
+        point = np.asarray(proposal["point"])
+        previous = points.setdefault(slot, [])
+        if any(np.square(point - existing).sum() < min_distance_vox ** 2 for existing in previous):
+            continue
+        kind = "point" if proposal["head"] == 2 else "point_box"
+        chosen.append({**proposal, "kind": kind})
+        previous.append(point)
+        if len(chosen) == limit:
+            break
+    return chosen
+
+
 def annotation(prompt):
     keys = ("head", "kind", "positive", "point", "box", "support_box", "source")
     return {key: prompt[key] for key in keys if key in prompt}
 
 
-def support_roi(prompt, shape):
-    start, stop = np.asarray(prompt["support_box"]).T
-    return SpatialROI(tuple(np.maximum(start - 4, 0).tolist()),
-                      tuple(np.minimum(stop + 4, shape).tolist()))
+def support_roi(prompt, shape, *, mode="native", anchor_radius=28):
+    if mode == "native":
+        return None
+    anchor = np.asarray(prompt["point"])
+    start = np.maximum(anchor - anchor_radius, 0)
+    stop = np.minimum(anchor + anchor_radius + 1, shape)
+    return SpatialROI(tuple(start.tolist()), tuple(stop.tolist()))
 
 
 def measure(labels, target):
@@ -121,7 +148,7 @@ def candidate_location(prompt):
 
 
 def interactive_rollout(args, apply, baseline, prior, residual, sam_query, policy, target,
-                        local_probability=None, context_evidence=None):
+                        local_probability=None, context_evidence=None, propose_turn=None):
     from .interactive_policy import paired_delta_dice, response_features
 
     history, trace = [], []
@@ -150,9 +177,12 @@ def interactive_rollout(args, apply, baseline, prior, residual, sam_query, polic
         proposal_queries = max(0, args.sam_queries - 2) if args.response_sam else args.sam_queries
         if context_evidence is not None and not args.targeted_sam:
             proposal_queries = max(proposal_queries, min(args.sam_queries, len(HEADS)))
-        proposals = propose_interactions(current, prior, residual, history=history, sam_query=vote,
-                                         max_sam_queries=proposal_queries, **options)
-        prompts = diverse_candidates(proposals, args.alternatives, args.kinds)
+        if propose_turn is None:
+            proposals = propose_interactions(current, prior, residual, history=history, sam_query=vote,
+                                             max_sam_queries=proposal_queries, **options)
+            prompts = legacy_candidates(proposals, args.alternatives, args.kinds)
+        else:
+            prompts = propose_turn(current, history)
         if args.response_sam and sam_query is not None:
             priority = {CONTEXT_SOURCE: 0, BOUNDARY_SOURCE: 1}
             for prompt in sorted(prompts, key=lambda row: priority.get(row.get("source"), 2)):
@@ -200,10 +230,6 @@ def interactive_rollout(args, apply, baseline, prior, residual, sam_query, polic
             offset, gain = policy.choose([observed[index]["features"] for index in valid])
             if offset is not None:
                 chosen = valid[offset]
-        elif valid:
-            # The collection trajectory is label-free. GT only evaluates all
-            # responses equally for fitting the action ranker offline.
-            chosen = valid[0]
         trace.append({"round": round_index + 1, "selected": chosen, "predicted_gain_pp": gain,
                       "candidates": observed})
         if chosen is None:
@@ -232,6 +258,9 @@ def rollout_identity(contract):
             "response_sam": contract.get("response_sam", False),
             "localizer": contract.get("localizer", {}).get("sha256"),
             "context": contract.get("context", {}).get("sha256"),
+            **{field: contract[field] for field in ("proposal_version", "writeback") if field in contract},
+            **{field: contract[field]["sha256"] for field in ("error_model", "proposal_source", "rollout_source")
+               if field in contract},
             **({"targeted_sam": True} if contract.get("targeted_sam") else {}),
             **{field: contract[field]["sha256"] for field in ("checkpoint", "r3d_checkpoint", "protocol")}}
 
@@ -277,21 +306,27 @@ def init_response_cache(path, config, protocol, device):
 def run(args):
     from .interactive_policy import UtilityPolicy
 
+    if args.split == "test":
+        raise ValueError("test100 is locked until the complete v3 five-round val80 gate passes")
+    stage = None
+    if args.error_model:
+        stage = V3_ANCHORS if args.command == "audit-anchors" else V3_TURN1
     torch.set_num_threads(args.threads)
     source, identity = read_deployment(args.project, args.split)
     rows = source["cases"]
     by_id = {row["case_id"]: row for row in rows}
     selected = sorted(by_id)
     random.Random(SEED).shuffle(selected)
-    selected = selected[:args.limit or None][args.shard::args.shards]
-    if args.split == "test":
-        from .prepare_interactive_test import archived_test_pairs
-        pairs = archived_test_pairs(args.project)
-    else:
-        pairs = {case: group[0] for case, group in catalog(args.project, args.split, codes=(15,)).items()}
-    truth = None
-    if args.command == "collect":
-        truth = {row["case_id"]: row["gt"] for row in split_manifest(args.project, "validation", truth=True)}
+    selected = selected[args.shard::args.shards]
+    pairs = {case: group[0] for case, group in catalog(args.project, args.split, codes=(15,)).items()}
+    if len(by_id) != 80 or by_id.keys() != pairs.keys():
+        raise ValueError("Validation requires the complete official val80 checkpoint_best / mask15 roster")
+    error_model = None
+    if stage:
+        from .interactive_error_model import load_error_model
+        error_model = load_error_model(args.error_model, source["initial_checkpoint"], args.device)
+        if set(error_model.metadata["training_patients"]).intersection(by_id):
+            raise ValueError("ErrorNet training and val80 overlap")
     policy_path = file_identity(args.policy) if args.policy else None
     localizer = None
     if args.localizer:
@@ -313,7 +348,26 @@ def run(args):
                 "protocol": file_identity(args.protocol), "policy": policy_path, "budget": args.budget,
                 "limit": args.limit, "alternatives": args.alternatives, "kinds": args.kinds,
                 "sam_queries": args.sam_queries, "corrector": "nnInteractive",
-                "gt_used_for_proposals": False, "collection": args.command == "collect"}
+                "writeback": "native", "gt_used_for_proposals": False, "collection": args.command == "collect"}
+    if stage:
+        contract.update(stage=stage, proposal_version="v3",
+                        error_model=file_identity(args.error_model), rollout_source=file_identity(__file__),
+                        proposal_source=file_identity(Path(__file__).with_name("interactive_proposals.py")))
+    if stage == V3_TURN1:
+        gate = read_json(args.anchor_result)
+        metadata = error_model.metadata
+        targeted = (metadata.get("augmentation", {}).get("et_target_probability") == .5
+                    and metadata.get("steps", 0) >= 6144 and len(metadata["training_patients"]) == 320)
+        if (gate.get("stage") != V3_ANCHORS or gate.get("cases") != 80 or gate.get("anchor_hits", 0) < 45
+                or not (gate.get("et_add_hits", 0) >= 3 or targeted)
+                or gate.get("manifest") != contract["manifest"] or gate.get("rollout") != rollout_identity(contract)):
+            raise ValueError("Turn-1 needs the matching full val80 anchor audit, 45 total hits, and "
+                             "either 3 ET+ hits or a completed ET-targeted retrain")
+        contract["anchor_result"] = file_identity(args.anchor_result)
+        contract["et_targeted_retrain"] = targeted
+    truth = None
+    if args.command == "collect":
+        truth = {row["case_id"]: row["gt"] for row in split_manifest(args.project, "validation", truth=True)}
     if args.expand_boundary:
         contract["expand_boundary"] = True
     if args.response_sam:
@@ -330,12 +384,6 @@ def run(args):
         collection = read_json(collection_identity["path"])
         if rollout_identity({**collection, "budget": args.budget}) != rollout_identity(contract):
             raise ValueError("Rollout and utility fitting must use the same proposal settings")
-    if args.split == "test":
-        locked = read_json(args.validation_result)
-        if (locked.get("split") != "validation" or locked.get("cases") != 80 or locked.get("heldout_cases") != 80
-                or locked.get("policy") != policy_path or not locked.get("test_ready")
-                or locked.get("rollout") != rollout_identity(contract)):
-            raise ValueError("Test requires a complete held-out validation rollout of the same policy and settings")
     bind_run(args.output, contract)
     config = read_json(args.protocol)
     receiver_device = args.nninteractive_device or args.device
@@ -354,6 +402,28 @@ def run(args):
         pair = pairs[patient]
         mri, baseline, reference, prior = case_inputs(by_id[patient], pair, source["initial_checkpoint"])
         residual = residual_probability(args.r3d, args.split, pair, prior)
+        propose_turn = None
+        if stage == V3_ANCHORS:
+            fields = error_model.predict(baseline, prior, mri, reference.affine)
+            prompts = diverse_candidates(propose_v3(baseline, prior, residual, fields))
+            receipt = {"case_id": patient, "prompts_accepted": 0,
+                       "trace": [{"round": 1, "selected": None,
+                                  "candidates": [{"prompt": annotation(prompt), "features": prompt["features"]}
+                                                 for prompt in prompts]}],
+                       "snapshots": {"0": by_id[patient]["prediction"]}}
+            write_json(receipt_path, receipt)
+            print(f"{args.split} {index}/{len(selected)} {patient} proposed={len(prompts)}", flush=True)
+            continue
+        if stage == V3_TURN1:
+            anchors = args.anchor_result.parent / "cases" / patient / "trajectory.json"
+            audited = read_json(anchors)
+            if audited["case_id"] != patient or audited["snapshots"]["0"] != by_id[patient]["prediction"]:
+                raise ValueError(f"{patient}: anchor candidate baseline differs")
+            shortlist = [{**entry["prompt"], "features": entry["features"]}
+                         for entry in audited["trace"][0]["candidates"]]
+
+            def propose_turn(current, history):
+                return shortlist
         local_probability = localizer.predict(baseline, prior, mri, reference.affine) if localizer else None
         context_evidence = (context.predict_with_scope(baseline, prior, mri, reference.affine)
                             if context is not None else None)
@@ -361,7 +431,10 @@ def run(args):
         case = InteractiveCase(mri, D.availability(pair.code), reference.affine, config,
                                device=receiver_device, engine=engine)
         engine = case.engine
-        target = load_mask(truth[patient])[0] if truth else None
+        target = None
+        if truth is not None:
+            target, target_grid = load_mask(truth[patient])
+            same_grid(reference, target_grid)
         policy = fallback_policy
         if specification and args.split == "validation":
             fold = specification["heldout_policies"].get(patient)
@@ -370,7 +443,8 @@ def run(args):
         apply = (partial(response_cache.apply, patient, pair.modalities, case)
                  if response_cache else case.apply)
         snapshots, trace, rounds = interactive_rollout(args, apply, baseline, prior, residual, sam_query,
-                                                      policy, target, local_probability, context_evidence)
+                                                      policy, target, local_probability, context_evidence,
+                                                      propose_turn=propose_turn)
         receipt = {"case_id": patient, "prompts_accepted": rounds, "trace": trace, "snapshots": {}}
         if args.command == "predict" and patient in heldout:
             receipt["heldout_policy"] = heldout[patient]
@@ -391,6 +465,8 @@ def fit(args):
     contract = read_json(args.collection / "run.json")
     if not contract["collection"] or contract["split"] != "validation":
         raise ValueError("Fit requires labeled validation responses")
+    if contract.get("stage") == V3_TURN1:
+        raise ValueError("v3 Turn-1 responses are gated by check_v3_stage1 before Stage 2 policy fitting")
     check_file(contract["manifest"])
     deployment = manifest(contract["manifest"]["path"], deployment=True, allowed=("validation",))
     eligible = {row["case_id"] for row in deployment["cases"]}
@@ -404,6 +480,8 @@ def fit(args):
             records.extend({"case_id": receipt["case_id"], "state_id": step["round"],
                             "features": entry["features"], "delta_pp": entry["delta_pp"]}
                            for entry in step["candidates"] if entry["changed_voxels"])
+    if len(eligible) != 80 or set(collected) != eligible:
+        raise ValueError("Policy fitting requires the complete val80 collection")
     policy, report = fit_policy(records, folds=args.folds, seed=SEED)
     write_json(args.output, {"policy": policy.to_json(),
                              "heldout_policies": report["heldout_policies"],
@@ -416,6 +494,10 @@ def fit(args):
 def score(args):
     contract = read_json(args.output / "run.json")
     split = contract["split"]
+    if split != "validation":
+        raise ValueError("test100 is locked until the complete v3 five-round val80 gate passes")
+    if contract.get("stage") in (V3_ANCHORS, V3_TURN1):
+        raise ValueError("Use check_v3_stage1 to score the v3 anchor or Turn-1 oracle gates")
     source, source_identity = read_deployment(args.project, split)
     if source_identity != contract["manifest"]:
         raise ValueError("Current manifest differs from the evaluated rollout")
@@ -432,9 +514,8 @@ def score(args):
         if result["snapshots"]["0"] != row["prediction"]:
             raise ValueError(f"{key}: baseline differs from the established mask15")
         receipts[key] = result
-    if not receipts or (split == "test" and len(receipts) != len(source["cases"])):
-        raise ValueError("Test scoring requires all trajectories" if split == "test"
-                         else "No complete patient trajectories found")
+    if len(source["cases"]) != 80 or len(receipts) != len(source["cases"]):
+        raise ValueError("Validation scoring requires all 80 patient trajectories")
     heldout = {}
     if split == "validation" and not contract["collection"] and contract["policy"] is not None:
         check_file(contract["policy"])
@@ -497,7 +578,7 @@ def score(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("collect", "predict"):
+    for name in ("audit-anchors", "collect", "predict"):
         command = commands.add_parser(name)
         command.add_argument("--project", type=Path, default=PROJECT)
         command.add_argument("--split", choices=SCHEDULES, default="validation")
@@ -505,14 +586,15 @@ def main():
         command.add_argument("--output", type=Path, required=True)
         command.add_argument("--protocol", type=Path, default=DEFAULT_PROTOCOL)
         command.add_argument("--policy", type=Path, required=name == "predict")
-        command.add_argument("--validation-result", type=Path)
+        command.add_argument("--error-model", type=Path, required=name == "audit-anchors")
+        command.add_argument("--anchor-result", type=Path)
         command.add_argument("--device", default="cuda:0")
         command.add_argument("--nninteractive-device")
         command.add_argument("--features", type=Path)
         command.add_argument("--response-cache", type=Path)
-        command.add_argument("--budget", type=int, choices=(1, 2, 3, 4, 5), default=5)
+        command.add_argument("--budget", type=int, choices=(1, 2, 3, 4, 5), default=5 if name == "predict" else 1)
         command.add_argument("--alternatives", type=int, default=6)
-        command.add_argument("--sam-queries", type=int, default=4)
+        command.add_argument("--sam-queries", type=int, default=4 if name == "predict" else 0)
         command.add_argument("--expand-boundary", action="store_true")
         command.add_argument("--response-sam", action="store_true")
         command.add_argument("--targeted-sam", action="store_true",
@@ -534,16 +616,27 @@ def main():
     evaluate.add_argument("--project", type=Path, default=PROJECT)
     evaluate.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.command in ("collect", "predict"):
+    if args.command in ("audit-anchors", "collect", "predict"):
         if not 0 <= args.shard < args.shards or args.alternatives < 1 or args.sam_queries < 0:
             parser.error("Invalid shard or candidate budget")
         if args.localizer and not args.expand_boundary:
             parser.error("The fitted localizer ranks expanded boundary candidates")
         if args.targeted_sam and (not args.response_sam or not args.sam_queries):
             parser.error("Targeted SAM requires --response-sam and a nonzero query budget")
-        if args.split == "test" and (args.command != "predict" or args.validation_result is None):
-            parser.error("Test is label-free prediction and needs the validation result")
-    {"collect": run, "predict": run, "fit": fit, "score": score}[args.command](args)
+        if args.split == "test":
+            parser.error("test100 is locked until the complete v3 five-round val80 gate passes")
+        if args.limit:
+            parser.error("Validation must use the complete val80 cohort")
+        if args.command == "collect" and args.budget != 1:
+            parser.error("Multi-round on-policy collection requires the later v3 Stage 2 gate")
+        if args.error_model:
+            if (args.command == "predict" or args.budget != 1 or args.alternatives != 6 or args.sam_queries
+                    or args.policy or args.expand_boundary or args.response_sam or args.localizer or args.context_localizer):
+                parser.error("Stage 1 uses ErrorNet and R3D, one turn, six positions, and no SAM or utility policy")
+            if args.command == "collect" and args.anchor_result is None:
+                parser.error("Stage 1 collection requires --anchor-result from check_v3_stage1")
+            args.kinds = ["point_box", "point"]
+    {"audit-anchors": run, "collect": run, "predict": run, "fit": fit, "score": score}[args.command](args)
 
 
 if __name__ == "__main__":

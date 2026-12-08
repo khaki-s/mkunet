@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
@@ -16,18 +17,21 @@ from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, Dataset
 
-from ...common import check_file, file_identity, read_json, same_grid, write_json
-from ..dataset import HEADS, PROJECT, catalog, load_mask, split_manifest
+from ...common import file_identity, read_json, same_grid, write_json
+from ..dataset import HEADS, PROJECT, Pair, catalog, load_mask, split_manifest
 from . import data3d as D
 from .infer3d import gaussian_weight
 from .interactive_evidence import ARCHIVED_R3D, case_inputs, residual_probability
 from .model3d import atomic_save, regions_from_softmax_t
 
-SCHEMA = "brats_signed_error_heatmap_v1"
+SCHEMA = "brats_signed_error_heatmap_v3"
 CHECKPOINT_KEY = "fold_0/checkpoint_best.pth"
 SIGNED_HEADS = tuple(f"{head}{sign}" for head in HEADS for sign in ("+", "-"))
 INPUT_CHANNELS = 13
 SEED = 20261204
+PRIOR_DROPOUT = 0.50
+ELLIPSOID_PROBABILITY = 0.60
+TRAIN_PROBABILITIES = "sam_protocol/legacy_prob_v21/probabilities/train"
 
 
 def _block(inputs, outputs, stride=1):
@@ -122,37 +126,80 @@ def _components(mask):
     return centers, weights / weights.sum()
 
 
+def augment_prior(x, truth, coarse, rng):
+    """Hide the priors or replace a coherent foreground block with a plausible lower label."""
+    if rng.random() < PRIOR_DROPOUT:
+        x[4:11] = 0
+        return coarse
+    if rng.random() >= ELLIPSOID_PROBABILITY:
+        return coarse
+    foreground = np.argwhere(truth > 0)
+    if not len(foreground):
+        return coarse
+    center = foreground[rng.integers(len(foreground))]
+    radius = rng.integers(5, 14, size=3)
+    lower = int(rng.integers(truth[tuple(center)]))
+    grid = np.ogrid[tuple(slice(0, size) for size in truth.shape)]
+    ellipsoid = sum(((axis - coord) / scale) ** 2 for axis, coord, scale in zip(grid, center, radius)) <= 1.
+    erased = ellipsoid & (truth > lower)
+    coarse = coarse.copy()
+    coarse[erased] = lower
+    x[4 + lower:7, erased] *= rng.uniform(0., .02)
+    x[7:11, erased] = 0
+    x[7 + lower, erased] = 1
+    return coarse
+
+
 class ErrorPatches(Dataset):
-    def __init__(self, project, cache, case_limit, patch, steps, seed):
-        pairs = catalog(project, "train", codes=(15,))
-        checkpoint = read_json(project / "manifests/val80.deployment.json")["initial_checkpoint"]
-        if case_limit > len(pairs):
+    def __init__(self, project, archive, case_limit, patch, steps, seed, prepare_workers):
+        deployment = project / "manifests/train320.deployment.json"
+        self.checkpoint = read_json(deployment)["initial_checkpoint"]
+        train = {row["case_id"]: row for row in split_manifest(project, "train")}
+        truth = {row["case_id"]: row["gt"] for row in split_manifest(project, "train", truth=True)}
+        if case_limit > len(train):
             raise ValueError("Training limit exceeds the full-modality train320 archive")
-        self.checkpoint = checkpoint
-        self.patients = np.random.default_rng(seed).permutation(sorted(pairs))[:case_limit or None].tolist()
+        self.patients = np.random.default_rng(seed).permutation(sorted(train))[:case_limit or None].tolist()
         self.patch, self.steps, self.seed = patch, steps, seed
         self.cases = []
-        for patient in self.patients:
-            pair, = pairs[patient]
-            packet = D.read_packet(D.packet_path(cache, "train", patient), {"split": "train", "gt_used": True})
-            entry, = (entry for entry in packet["pairs"] if entry["code"] == 15)
-            if (entry["baseline"]["sha256"] != pair.mask["sha256"]
-                    or entry["probability"]["sha256"] != pair.probability["sha256"]
-                    or pair.baseline_model[CHECKPOINT_KEY]["sha256"] != checkpoint["sha256"]):
-                raise ValueError(f"{patient}: training cache and checkpoint_best export differ")
-            for key in ("image", "prob", "base", "target"):
-                check_file(entry["arrays"][key])
-            image, prior, coarse, target = (D.load_window(entry, key) for key in ("image", "prob", "base", "target"))
-            axis = left_right_axis(nib.load(pair.mask["path"]).affine)
-            window = Window(image, prior, coarse, tuple(x[0] for x in entry["box"]), tuple(entry["native_shape"]), axis)
-            error_centers = []
-            for head in range(len(HEADS)):
-                present, correct = coarse > head, target > head
-                error_centers.extend((_components(~present & correct), _components(present & ~correct)))
-            ordinary = np.argwhere((image[:, ::8, ::8, ::8] != 0).any(axis=0)) * 8
-            self.cases.append((window, target, error_centers, ordinary))
-            if len(self.cases) % 8 == 0 or len(self.cases) == len(self.patients):
-                print(f"Prepared error-heatmap train windows {len(self.cases)}/{len(self.patients)}", flush=True)
+
+        def prepare(patient):
+            return self.prepare_case(archive, train[patient], truth[patient])
+
+        with ThreadPoolExecutor(max_workers=prepare_workers) as workers:
+            for item in workers.map(prepare, self.patients):
+                self.cases.append(item)
+                if len(self.cases) % 8 == 0 or len(self.cases) == len(self.patients):
+                    print(f"Prepared error-heatmap train windows {len(self.cases)}/{len(self.patients)}", flush=True)
+
+    def prepare_case(self, archive, row, gt):
+        patient = row["case_id"]
+        path = archive / f"{patient}.json"
+        record = read_json(path)
+        binding = record["binding"]
+        if (record["gt_used"] is not False or row["availability"] != [1, 1, 1, 1]
+                or binding["row"] != {**row, "mask_code": 15} or binding["mirroring"] is not True
+                or binding["probabilities_exported"] is not True):
+            raise ValueError(f"{patient}: expected original train320 four-modality probability cache")
+        probability = {**record["probabilities"], "path": str(path.with_suffix(".npz"))}
+        pair = Pair(patient, 15, row["modalities"], row["prediction"], probability, binding["model"])
+        mri, coarse, reference, prior = case_inputs(row, pair, self.checkpoint)
+        target, target_grid = load_mask(gt)
+        same_grid(target_grid, reference)
+        mri = D.zscore_mri(mri, row["availability"])
+        box = D.support_box(mri, prior[0], coarse)
+        channels = (slice(None), *box)
+        image = mri[channels].astype(np.float16)
+        prior = prior[channels].astype(np.float16)
+        native_shape = coarse.shape
+        coarse, target = coarse[box].copy(), target[box].copy()
+        origin = tuple(axis.start for axis in box)
+        window = Window(image, prior, coarse, origin, native_shape, left_right_axis(reference.affine))
+        error_centers = []
+        for head in range(len(HEADS)):
+            present, correct = coarse > head, target > head
+            error_centers.extend((_components(~present & correct), _components(present & ~correct)))
+        ordinary = np.argwhere((image[:, ::8, ::8, ::8] != 0).any(axis=0)) * 8
+        return window, target, error_centers, ordinary
 
     def __len__(self):
         return self.steps
@@ -175,6 +222,7 @@ class ErrorPatches(Dataset):
         x = window.inputs(section)
         truth, coarse = target[section], window.coarse[section]
         valid_voxels = (x[:4] != 0).any(axis=0) | (coarse > 0) | (truth > 0)
+        coarse = augment_prior(x, truth, coarse, rng)
         padding = [(0, self.patch - d) for d in truth.shape]
         return (np.pad(x, [(0, 0), *padding]), np.pad(truth, padding),
                 np.pad(coarse, padding), np.pad(valid_voxels, padding))
@@ -256,7 +304,9 @@ def fit(args):
     started = monotonic()
     torch.manual_seed(args.seed)
     device = torch.device(args.device)
-    dataset = ErrorPatches(args.project, args.cache, args.case_limit, args.patch, args.steps, args.seed)
+    archive = args.training_probabilities or args.project / TRAIN_PROBABILITIES
+    dataset = ErrorPatches(args.project, archive, args.case_limit, args.patch, args.steps, args.seed,
+                           args.prepare_workers)
     loader = DataLoader(dataset, batch_size=1, num_workers=0, pin_memory=device.type == "cuda")
     model = ErrorNet().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=8e-4, weight_decay=1e-3)
@@ -279,7 +329,10 @@ def fit(args):
     metadata = {"schema": SCHEMA, "patch": args.patch, "stride": args.patch * 3 // 4,
                 "signed_heads": list(SIGNED_HEADS), "checkpoint_best": dataset.checkpoint,
                 "training_patients": dataset.patients, "training_manifest": file_identity(args.project / "manifests/train320.json"),
+                "training_probabilities": str(archive), "training_coarse": "canonical train320 mask15",
                 "source": file_identity(__file__), "mask_code": 15, "steps": args.steps, "seed": args.seed,
+                "augmentation": {"prior_coarse_dropout": PRIOR_DROPOUT,
+                                 "ellipsoid_given_no_dropout": ELLIPSOID_PROBABILITY, "radii_voxels": [5, 13]},
                 "validation_gt_used": False, "fit_seconds": monotonic() - started}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     atomic_save({"state_dict": model.state_dict(), "metadata": metadata}, args.output)
@@ -295,7 +348,6 @@ def diagnose(args):
     model = load_error_model(args.model, checkpoint, args.device)
     cases = sorted(validation)
     Random(args.seed).shuffle(cases)
-    cases = cases[:args.case_limit]
     if set(cases) & set(model.metadata["training_patients"]):
         raise ValueError("Training and held-out validation patients overlap")
     pairs = catalog(args.project, "validation", codes=(15,))
@@ -364,17 +416,19 @@ def main():
     for stage in (train, validation):
         stage.add_argument("--project", type=Path, default=PROJECT)
         stage.add_argument("--output", type=Path, required=True)
-        stage.add_argument("--case-limit", type=int, default=32 if stage is train else 8)
+        stage.add_argument("--case-limit", type=int, default=0 if stage is train else 80)
         stage.add_argument("--device", default="cpu")
         stage.add_argument("--seed", type=int, default=SEED)
-    train.add_argument("--cache", type=Path, default=ARCHIVED_R3D)
+    train.add_argument("--training-probabilities", type=Path)
+    train.add_argument("--prepare-workers", type=int, default=6)
     train.add_argument("--patch", type=int, default=48)
-    train.add_argument("--steps", type=int, default=192)
+    train.add_argument("--steps", type=int, default=4096)
     validation.add_argument("--model", type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(2)
-    if (args.case_limit < 0 or args.seed < 0 or (args.command == "fit" and (args.patch < 8 or args.steps < 1))
-            or (args.command == "diagnose" and not 1 <= args.case_limit <= 80)):
+    if (args.case_limit < 0 or args.seed < 0
+            or (args.command == "fit" and (args.patch < 8 or args.steps < 1 or args.prepare_workers < 1))
+            or (args.command == "diagnose" and args.case_limit != 80)):
         parser.error("Invalid patient, patch, or iteration budget")
     {"fit": fit, "diagnose": diagnose}[args.command](args)
 
